@@ -184,6 +184,43 @@ class TestApi(unittest.TestCase):
             read_stats()["events"]["totals"].get("hero_click_lost_bitcoin", 0),
             before + 1)
 
+    def test_step_and_results_events(self):
+        import urllib.request as u
+        def read_stats():
+            req = u.Request(self.base + "/api/stats")
+            req.add_header("X-Stats-Key", "test-secret")
+            with u.urlopen(req, timeout=10) as r:
+                return json.loads(r.read().decode())
+        totals = read_stats()["events"]["totals"]
+        before_step = totals.get("assessment_step_3", 0)
+        before_results = totals.get("results_viewed_lost_bitcoin", 0)
+        status, data = call(self.base, "POST", "/api/event",
+                            {"event": "assessment_step", "kind": "3"})
+        self.assertEqual(status, 200)
+        self.assertTrue(data.get("recorded"))
+        status, data = call(self.base, "POST", "/api/event",
+                            {"event": "results_viewed", "kind": "lost_bitcoin"})
+        self.assertEqual(status, 200)
+        self.assertTrue(data.get("recorded"))
+        after = read_stats()["events"]["totals"]
+        self.assertEqual(after.get("assessment_step_3", 0), before_step + 1)
+        self.assertEqual(after.get("results_viewed_lost_bitcoin", 0),
+                         before_results + 1)
+        # The whitelist stays strict: bad kinds and unknown events are
+        # refused and record nothing.
+        for bad in ({"event": "assessment_step", "kind": "0"},
+                    {"event": "assessment_step", "kind": "11"},
+                    {"event": "assessment_step", "kind": "lost_bitcoin"},
+                    {"event": "results_viewed", "kind": "3"},
+                    {"event": "results_viewed", "kind": "other"},
+                    {"event": "step_viewed", "kind": "3"}):
+            status, _ = call(self.base, "POST", "/api/event", bad)
+            self.assertEqual(status, 400, bad)
+        final = read_stats()["events"]["totals"]
+        self.assertEqual(final.get("assessment_step_3", 0), before_step + 1)
+        self.assertEqual(final.get("results_viewed_lost_bitcoin", 0),
+                         before_results + 1)
+
     def test_health_and_pricing(self):
         status, data = call(self.base, "GET", "/api/health")
         self.assertEqual((status, data["status"]), (200, "ok"))
