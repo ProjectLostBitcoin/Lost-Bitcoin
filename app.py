@@ -605,14 +605,25 @@ class Handler(BaseHTTPRequestHandler):
 
     # -- endpoints
     def _click_event(self, data):
-        """Anonymous click counter (hero buttons only). No personal data:
-        the request body carries just an event name and a button kind, and
-        nothing else is read or stored. Lets us tell a hero click apart
-        from completing the name/email/consent gate that /api/start is."""
-        allowed = {"hero_click"}
+        """Anonymous funnel counters. No personal data: the request body
+        carries just an event name and a kind, and nothing else is read
+        or stored. Strict whitelist:
+        - hero_click (kind: lost_bitcoin / bitcoin_address) — did a
+          visitor reach for the start button at all?
+        - assessment_step (kind: "1".."10", the question being shown) —
+          where do starters drop off?
+        - results_viewed (kind: lost_bitcoin / bitcoin_address) — did a
+          starter reach their free results?
+        Anything else is refused and records nothing."""
         event = str(data.get("event", ""))
         kind = str(data.get("kind", ""))
-        if event not in allowed or kind not in ("lost_bitcoin", "bitcoin_address"):
+        if event in ("hero_click", "results_viewed"):
+            if kind not in ("lost_bitcoin", "bitcoin_address"):
+                return self._send_json(400, {"error": "Unknown event."})
+        elif event == "assessment_step":
+            if kind not in {str(n) for n in range(1, 11)}:
+                return self._send_json(400, {"error": "Unknown event."})
+        else:
             return self._send_json(400, {"error": "Unknown event."})
         _record_event(f"{event}_{kind}")
         self._send_json(200, {"recorded": True})

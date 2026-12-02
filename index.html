@@ -628,15 +628,27 @@ footer {
 
     <p>Maybe you bought Bitcoin years ago. Maybe you lost access to an old wallet or exchange account.</p>
 
-    <p>You don't need to remember everything. Tell us what you can, and we'll help you investigate the rest.</p>
+    <p>You don't need to remember everything. Tell us what you can, and we'll help you investigate the rest. The check is free, takes about two minutes, and you see your results before we ask for anything.</p>
 
-    <button class="button" onclick="startFlow('lost_bitcoin')">I THINK I'VE LOST BITCOIN →</button>
+    <button class="button" style="font-size:19px;padding:18px 30px" onclick="startFlow('lost_bitcoin')">START THE FREE CHECK →</button>
 
     <br>
 
     <button class="button secondary" onclick="startFlow('bitcoin_address')">I HAVE A BITCOIN ADDRESS →</button>
 
     <p style="font-size:14px;margin-top:18px">Not sure you ever had Bitcoin at all? <a href="/guides/did-i-ever-have-bitcoin">Find out for sure →</a></p>
+
+    <div class="report-section" style="margin-top:22px;text-align:left">
+        <h3>What the free check gives you</h3>
+        <span class="sample-tag">SAMPLE — FICTIONAL EXAMPLE</span>
+        <p style="margin-top:10px"><b>"Daniel"</b> bought Bitcoin in 2017, changed computers twice, and still had his old laptop and his purchase emails. His free check came back with:</p>
+        <ul>
+            <li><b>Possible lead:</b> his 2017 laptop is still in his possession — it may hold the original wallet file or a backup.</li>
+            <li><b>Possible lead:</b> purchase confirmation emails from the exchange are still in his inbox.</li>
+            <li><b>First step:</b> preserve the original device — do not wipe, update or keep using it; make a copy first and work from the copy.</li>
+        </ul>
+        <p>Your check works the same way: a few plain questions, then your clues organized — what looks like a real lead, what's still unknown, and what to do first. We never promise recovery, and we only offer a paid report when a credible lead is found.</p>
+    </div>
 
     <div id="resumeBox" style="margin-top:30px">
         <p style="font-size:14px">Already started? Resume with your email — your answers are saved.</p>
@@ -997,17 +1009,22 @@ function renderQuestion() {
 
     if(current>=questions.length) {
 
-        // All questions answered: save before results, so the results
-        // belong to a record the visitor can return to.
-        if (needsSave()) { showSave(() => buildReport()); }
-
-        else { buildReport(); }
+        // All questions answered: show the results FIRST (2026-12-01).
+        // Asking for name/email before showing anything was where
+        // starters stopped. The results view carries the save prompt,
+        // and buying still requires a saved record (enforced by
+        // /api/checkout server-side).
+        buildReport();
 
         return;
 
     }
 
     const q=questions[current];
+
+    // Anonymous per-step counter: which question is being shown, so
+    // /api/stats shows exactly where starters drop off.
+    countEvent("assessment_step", String(current + 1));
 
     document.getElementById("bar").style.width =
 
@@ -1161,6 +1178,14 @@ async function api(path, body) {
     return data;
 }
 
+/* Anonymous funnel counter (no personal data — just an event name and a
+   kind). Fire-and-forget: a failed count must never block the flow. */
+function countEvent(event, kind) {
+    try { fetch("/api/event", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event, kind }) }).catch(() => {}); } catch (e) {}
+}
+
 async function startFlow(kind) {
     pendingStart = kind;
     // Anonymous click counter only: tells us whether visitors reach for
@@ -1199,8 +1224,8 @@ function showSave(next) {
         eb.textContent = "Save your Wallet Report";
         title.textContent = "One last step: make this report yours.";
     } else {
-        eb.textContent = "Save your investigation";
-        title.textContent = "One last step: save your work.";
+        eb.textContent = "Save your results";
+        title.textContent = "Keep your results — save them under your name.";
     }
     show("start");
 }
@@ -1308,6 +1333,7 @@ function setReportHeader(kind) {
 function buildAddressReport(outcome) {
     setReportHeader("wallet");
     show("report");
+    countEvent("results_viewed", "bitcoin_address");
     let html = '<div class="report-section"><h3>Blockchain findings (confirmed)</h3>';
     (outcome.address_results || []).forEach(r => {
         if (r.status === "checked" && r.info) {
@@ -1319,6 +1345,7 @@ function buildAddressReport(outcome) {
     const n = myAddresses.length || (outcome.address_results || []).length;
     const price = n ? (4.99 + 1.99 * (n - 1)).toFixed(2) : "4.99";
     html += `</div><div class="report-section"><h3>Your Wallet Report</h3><p>Full report for ${n} address(es): <b>$${price} USD</b> — complete on-chain history, what the pattern suggests, and the recommended next step for each address.</p><button class="button" id="walletBtn" onclick="buyProduct('wallet_report')">GET MY WALLET REPORT — $${price} →</button><p style="font-size:13px;margin-top:10px">This pays for a written report on the public blockchain record only — not to release or recover coins. Recovery is never guaranteed, and we never ask for seed phrases. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p><div id="reportFile"></div><details class="sample-details"><summary>See what the full report adds (sample)</summary>${sampleWalletHTML()}</details><p style="margin-top:16px"><button class="button secondary" onclick="show('address')">ADD ANOTHER ADDRESS (+$1.99)</button></p></div>`;
+    html += savePromptHTML();
     document.getElementById("reportContent").innerHTML = html;
     refreshPurchases();
 }
@@ -1541,22 +1568,44 @@ async function runBackendAssessment() {
         if (a.credible_lead) {
             html += buildInvestigationOfferHTML(a);
         } else {
-            html += '<div class="report-section"><h3>Your preliminary assessment (saved to your investigation)</h3>';
+            html += '<div class="report-section"><h3>Your preliminary assessment</h3>';
             html += "<p>Based on your answers so far, we haven't found a credible actionable lead yet — your free assessment stays open, and more answers may change that. We won't ask you to pay for a full report until there is a credible lead to investigate.</p>";
             if (a.missing_information && a.missing_information.length) {
                 html += `<p>Still unknown: ${esc(a.missing_information.join(", "))}.</p>`;
             }
             html += "</div>";
+            html += `<div class="report-section" style="border:1px solid #f0b90b">
+                <h3>One thing can change this picture: an address</h3>
+                <p>If you have a Bitcoin address written down anywhere — papers, an old email, a statement — check it free. The check shows what that address has ever done. If it shows activity, a Wallet Report ($4.99) writes it up in plain English for your files.</p>
+                <p style="font-size:13px">An address check cannot prove the Bitcoin was yours or that it can be moved — it only shows what the public record says. <a href="/guides/bitcoin-address-balance-access">What an address balance does and doesn't tell you →</a></p>
+                <button class="button" onclick="startFlow('bitcoin_address')">CHECK AN ADDRESS FREE →</button>
+            </div>`;
         }
         document.getElementById("reportContent").innerHTML += html;
         refreshPurchases();
     } catch (e) { /* local report still stands if the server is unreachable */ }
 }
 
+/* Save prompt shown WITH the results (results come first, email after).
+   Saving ties the results to a name/email so the visitor can return to
+   them, and it is the step that unlocks the paid options — /api/checkout
+   refuses unclaimed records server-side. */
+function savePromptHTML() {
+    if (!needsSave()) return "";
+    const isWallet = session && session.starting_point === "bitcoin_address";
+    const back = isWallet ? "finishAddresses()" : "buildReport()";
+    return `<div class="report-section" style="border:1px solid #f0b90b">
+        <h3>Keep these results — save them under your name</h3>
+        <p>You're seeing your results right now, no strings attached. But until you save, they live only in this browser tab. Saving takes ten seconds: it ties these results to your name and email so you can close this page, come back on any device, and pick up exactly where you left off — and it's the step that unlocks the full-report options below. No spam, no account password, and we never ask for seed phrases, private keys or wallet passwords.</p>
+        <button class="button" onclick="showSave(() => ${back})">SAVE MY RESULTS →</button>
+    </div>`;
+}
+
 function buildReport() {
 
     setReportHeader("investigation");
     show("report");
+    countEvent("results_viewed", "lost_bitcoin");
 
     document.getElementById("bar").style.width="100%";
 
@@ -1657,6 +1706,8 @@ function buildReport() {
     });
 
     html+=`</div>`;
+
+    html+=savePromptHTML();
 
     document.getElementById("reportContent").innerHTML=html;
 
