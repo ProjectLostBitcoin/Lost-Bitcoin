@@ -777,7 +777,7 @@ footer {
 
     <h1 id="reportTitle">Your investigation results</h1>
 
-    <p id="reportIntro">We've organized what you've told us and identified your best starting points. If a credible lead is present, your full report offer appears below with the leads it is based on.</p>
+    <p id="reportIntro">Here's where your case stands — and the clearest next step.</p>
 
     <div id="reportContent"></div>
 
@@ -1326,7 +1326,7 @@ function setReportHeader(kind) {
     } else {
         e.textContent = "Free assessment complete";
         t.textContent = "Your investigation results";
-        i.textContent = "We've organized what you've told us and identified your best starting points. If a credible lead is present, your full report offer appears below with the leads it is based on.";
+        i.textContent = "Here's where your case stands — and the clearest next step.";
     }
 }
 
@@ -1344,8 +1344,9 @@ function buildAddressReport(outcome) {
     });
     const n = myAddresses.length || (outcome.address_results || []).length;
     const price = n ? (4.99 + 1.99 * (n - 1)).toFixed(2) : "4.99";
-    html += `</div><div class="report-section"><h3>Your Wallet Report</h3><p>Full report for ${n} address(es): <b>$${price} USD</b> — complete on-chain history, what the pattern suggests, and the recommended next step for each address.</p><button class="button" id="walletBtn" onclick="buyProduct('wallet_report')">GET MY WALLET REPORT — $${price} →</button><p style="font-size:13px;margin-top:10px">This pays for a written report on the public blockchain record only — not to release or recover coins. Recovery is never guaranteed, and we never ask for seed phrases. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p><div id="reportFile"></div><details class="sample-details"><summary>See what the full report adds (sample)</summary>${sampleWalletHTML()}</details><p style="margin-top:16px"><button class="button secondary" onclick="show('address')">ADD ANOTHER ADDRESS (+$1.99)</button></p></div>`;
+    html += `</div><div class="report-section"><h3>Your Wallet Report</h3><p>Full report for ${n} address(es): <b>$${price} USD</b> — complete on-chain history, what the pattern suggests, and the recommended next step for each address.</p><button class="button" id="walletBtn" onclick="buyProduct('wallet_report')">GET MY WALLET REPORT — $${price} →</button><p style="font-size:13px;margin-top:10px">This pays for a written report on the public blockchain record only — not to release or recover coins. Recovery is never guaranteed, and we never ask for seed phrases. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p><div id="reportFile"></div></div>`;
     html += savePromptHTML();
+    html += `<div class="report-section"><details class="sample-details"><summary>See what the full report adds (sample)</summary>${sampleWalletHTML()}</details><p style="margin-top:16px"><button class="button secondary" onclick="show('address')">ADD ANOTHER ADDRESS (+$1.99)</button></p></div>`;
     document.getElementById("reportContent").innerHTML = html;
     refreshPurchases();
 }
@@ -1436,9 +1437,25 @@ function buildInvestigationOfferHTML(assessment) {
         <span class="badge">CREDIBLE LEAD${cards.length === 1 ? "" : "S"} IDENTIFIED</span>
         <h2>You have ${cards.length} real place${cards.length === 1 ? "" : "s"} to look next.</h2>
         <p>The free assessment names the clues. The full report turns <b>your</b> clues into a case file: what each lead means, what it does not prove, what to check first, and exactly how to work through it without damaging evidence.</p>
+        <div class="price-box">
+            <div>
+                <div class="price">$9.99 <span style="font-size:16px;color:#9aa7bd">USD</span></div>
+                <p>One-time payment · No subscription · Available when payment is confirmed</p>
+            </div>
+            <button class="button" id="reportBtn" onclick="buyProduct('investigation_report')">UNLOCK MY FULL REPORT →</button>
+        </div>
+        <p style="font-size:13px;margin-top:14px">We only offer the paid report when a credible lead is found. It cannot prove ownership or guarantee recovery — its job is to give you the clearest evidence-based route from where you are now. You're paying for a written investigation only — not a fee to release, unlock or recover coins — and we will never ask for your secret words. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p>
+        <div id="reportFile"></div>
+
         <div class="lead-grid">${cardHTML}</div>
 
-        <h3>Why this is more than the summary above</h3>
+        <div class="addon-panel">
+            <h3>Want someone to walk you through the steps?</h3>
+            <p><b>AI Guided Next Steps ($6.99)</b> uses the proposed steps from your investigation and talks you through them one at a time, in plain English.</p>
+            <button class="button secondary" id="walkBtn" onclick="buyProduct('ai_walkthrough')">ADD AI GUIDED NEXT STEPS — $6.99</button>
+        </div>
+
+        <h3>What the full report adds</h3>
         <div class="compare-grid">
             <div class="compare-card">
                 <h4>Your free assessment</h4>
@@ -1465,22 +1482,6 @@ function buildInvestigationOfferHTML(assessment) {
             <div class="preview-row"><div class="lock">🔒</div><div><h4>2. Lead-by-lead assessment</h4><p>${esc(leadTitles || "Your identified leads")} — what each one could establish, and what it cannot prove by itself.</p></div></div>
             <div class="preview-row"><div class="lock">🔒</div><div><h4>3. Prioritized action plan and checklists</h4><p>The order matters: preserve evidence first, then gather records, then test account access. Includes the exact email search terms and device-preservation steps.</p></div></div>
             <div class="preview-row"><div class="lock">🔒</div><div><h4>4. Unknowns, limits and safety rules</h4><p>${missing.length ? `Still to resolve: ${esc(missing.join(", "))}. ` : ""}What remains unknown, what would change the assessment, and the mistakes that can permanently destroy a lead.</p></div></div>
-        </div>
-
-        <div class="price-box">
-            <div>
-                <div class="price">$9.99 <span style="font-size:16px;color:#9aa7bd">USD</span></div>
-                <p>One-time payment · No subscription · Available when payment is confirmed</p>
-            </div>
-            <button class="button" id="reportBtn" onclick="buyProduct('investigation_report')">UNLOCK MY FULL REPORT →</button>
-        </div>
-        <p style="font-size:13px;margin-top:14px">We only offer the paid report when a credible lead is found. It cannot prove ownership or guarantee recovery — its job is to give you the clearest evidence-based route from where you are now. You're paying for a written investigation only — not a fee to release, unlock or recover coins — and we will never ask for your secret words. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p>
-        <div id="reportFile"></div>
-
-        <div class="addon-panel">
-            <h3>Want someone to walk you through the steps?</h3>
-            <p><b>AI Guided Next Steps ($6.99)</b> uses the proposed steps from your investigation and talks you through them one at a time, in plain English.</p>
-            <button class="button secondary" id="walkBtn" onclick="buyProduct('ai_walkthrough')">ADD AI GUIDED NEXT STEPS — $6.99</button>
         </div>
 
         <details class="sample-details">
@@ -1559,20 +1560,18 @@ async function sendWalk() {
 }
 
 async function runBackendAssessment() {
-    if (!session) return;
+    if (!session) { const s0 = document.getElementById("verdictSlot"); if (s0) s0.innerHTML = ""; return; }
     try {
         const outcome = await api("/api/run", { investigation_id: session.investigation_id });
         const a = outcome.assessment;
-        if (!a) return;
+        const slot = document.getElementById("verdictSlot");
+        if (!a) { if (slot) slot.innerHTML = ""; return; }
         let html = "";
         if (a.credible_lead) {
             html += buildInvestigationOfferHTML(a);
         } else {
             html += '<div class="report-section"><h3>Your preliminary assessment</h3>';
             html += "<p>Based on your answers so far, we haven't found a credible actionable lead yet — your free assessment stays open, and more answers may change that. We won't ask you to pay for a full report until there is a credible lead to investigate.</p>";
-            if (a.missing_information && a.missing_information.length) {
-                html += `<p>Still unknown: ${esc(a.missing_information.join(", "))}.</p>`;
-            }
             html += "</div>";
             html += `<div class="report-section" style="border:1px solid #f0b90b">
                 <h3>One thing can change this picture: an address</h3>
@@ -1580,23 +1579,28 @@ async function runBackendAssessment() {
                 <p style="font-size:13px">An address check cannot prove the Bitcoin was yours or that it can be moved — it only shows what the public record says. <a href="/guides/bitcoin-address-balance-access">What an address balance does and doesn't tell you →</a></p>
                 <button class="button" onclick="startFlow('bitcoin_address')">CHECK AN ADDRESS FREE →</button>
             </div>`;
+            if (a.missing_information && a.missing_information.length) {
+                html += `<div class="report-section"><h3>Still unknown</h3><p>${esc(a.missing_information.join(", "))}.</p></div>`;
+            }
         }
-        document.getElementById("reportContent").innerHTML += html;
+        if (slot) { slot.innerHTML = html; }
+        else { document.getElementById("reportContent").innerHTML += html; }
         refreshPurchases();
-    } catch (e) { /* local report still stands if the server is unreachable */ }
+    } catch (e) { const s1 = document.getElementById("verdictSlot"); if (s1) s1.innerHTML = ""; /* local report still stands if the server is unreachable */ }
 }
 
-/* Save prompt shown WITH the results (results come first, email after).
-   Saving ties the results to a name/email so the visitor can return to
-   them, and it is the step that unlocks the paid options — /api/checkout
-   refuses unclaimed records server-side. */
+/* Slim save bar shown WITH the results, directly under the offer
+   (results come first, email after). Saving ties the results to a
+   name/email so the visitor can return to them, and it is the step
+   that unlocks the paid options — /api/checkout refuses unclaimed
+   records server-side. The full why-we-ask copy lives on the save
+   form itself (#start). */
 function savePromptHTML() {
     if (!needsSave()) return "";
     const isWallet = session && session.starting_point === "bitcoin_address";
     const back = isWallet ? "finishAddresses()" : "buildReport()";
-    return `<div class="report-section" style="border:1px solid #f0b90b">
-        <h3>Keep these results — save them under your name</h3>
-        <p>You're seeing your results right now, no strings attached. But until you save, they live only in this browser tab. Saving takes ten seconds: it ties these results to your name and email so you can close this page, come back on any device, and pick up exactly where you left off — and it's the step that unlocks the full-report options below. No spam, no account password, and we never ask for seed phrases, private keys or wallet passwords.</p>
+    return `<div class="report-section" style="border:1px solid #f0b90b;padding:14px 16px;margin-top:18px">
+        <p style="margin:0 0 10px"><b>Keep these results — save them under your name.</b> Until you save, they live only in this browser tab. Saving takes ten seconds, needs no password, and it's the step that unlocks the full-report options. We never ask for seed phrases, private keys or wallet passwords.</p>
         <button class="button" onclick="showSave(() => ${back})">SAVE MY RESULTS →</button>
     </div>`;
 }
@@ -1654,6 +1658,34 @@ function buildReport() {
     }
 
     let html=`
+    <div id="verdictSlot"><div class="report-section"><h3>Checking your leads…</h3><p>One moment — we're assessing your answers for credible leads.</p></div></div>`;
+
+    html+=savePromptHTML();
+
+    html+=`
+    <div class="report-section">
+
+        <h3>Your recommended investigation steps</h3>`;
+
+    steps.slice(0,3).forEach((step,index)=>{
+
+        html+=`<div style="margin:22px 0">
+
+            <span class="badge">PRIORITY ${index+1}</span>
+
+            <h3>${esc(step[0])}</h3>
+
+            <p>${esc(step[1])}</p>
+
+        </div>`;
+
+    });
+
+    html+=`</div>`;
+
+    html+=`
+    <details class="sample-details">
+        <summary>Your answers — what you told us</summary>
 
     <div class="report-section">
 
@@ -1687,27 +1719,7 @@ function buildReport() {
 
     </div>
 
-    <div class="report-section">
-
-        <h3>Your recommended investigation steps</h3>`;
-
-    steps.slice(0,3).forEach((step,index)=>{
-
-        html+=`<div style="margin:22px 0">
-
-            <span class="badge">PRIORITY ${index+1}</span>
-
-            <h3>${esc(step[0])}</h3>
-
-            <p>${esc(step[1])}</p>
-
-        </div>`;
-
-    });
-
-    html+=`</div>`;
-
-    html+=savePromptHTML();
+    </details>`;
 
     document.getElementById("reportContent").innerHTML=html;
 
