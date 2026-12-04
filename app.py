@@ -502,6 +502,7 @@ class Handler(BaseHTTPRequestHandler):
                     "- How much Bitcoin is lost forever?: https://lostbitcoin.org/guides/how-much-bitcoin-is-lost-forever\n"
                     "- Guaranteed Bitcoin recovery is a lie — here's why: https://lostbitcoin.org/guides/bitcoin-recovery-guarantee-scam\n"
                     "- Executor found crypto on the statements? First steps: https://lostbitcoin.org/guides/executor-finds-crypto-statements\n"
+                    "- Had Bitcoin on Mt. Gox? What happened and what you can still do: https://lostbitcoin.org/guides/mt-gox-era-bitcoin\n"
                     "## Tools\n"
                     "- Is this a Bitcoin recovery scam? Free checker: https://lostbitcoin.org/scam-check\n\n"
                     "## Contact\n"

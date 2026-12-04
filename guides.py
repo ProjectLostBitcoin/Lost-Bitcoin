@@ -301,6 +301,9 @@ GUIDES = [
         "body": """
 <h2>What happened, briefly</h2>
 <p>QuadrigaCX stopped withdrawals, its founder was reported dead, and the exchange entered court-supervised bankruptcy in 2019 with roughly 76,000 users owed money. The court-appointed trustee (EY) investigated, recovered what could be recovered, ran a claims process for users, and made partial distributions to creditors whose claims were accepted. For most users who filed claims, that process — not the full balance — was the recovery. This is general information, not legal advice; the trustee's published materials are the authority on the claims process itself.</p>
+<h2>Update (November 2026): a second dividend is being paid</h2>
+<p>On September 25, 2026, the trustee declared a <b>second interim dividend</b> of 3.214844 cents per dollar of proven claim, and payments began on <b>November 2, 2026</b>. Added to the first dividend paid in 2023 (13.094156 cents per dollar), creditors with accepted claims have now received <b>16.309 cents on every dollar</b> claimed — against 17,823 accepted claims totalling about $305 million. Each payment is reduced by the bankruptcy levy, and the trustee says a final distribution is still to come, with no amount or date set yet.</p>
+<p>If your claim was already accepted, there is no new claim to file for this dividend — the trustee pays against the claim already on its register. If you are not sure whether your claim was accepted, or your mailing address has changed since 2019, the trustee's published case materials are the place to check; they are the authority on the claims process. And if someone contacts you offering to "release" your dividend for a fee, that is a scam — the trustee does not charge creditors to be paid.</p>
 <h2>What your own records can still prove</h2>
 <ul>
 <li><b>QuadrigaCX emails</b> — account confirmations, deposit and withdrawal notices. Withdrawal emails matter most: they may contain the address your Bitcoin was sent to.</li>
@@ -317,7 +320,7 @@ GUIDES = [
 """,
         "faq": [
             ("Did QuadrigaCX users get anything back?",
-             "Creditors with accepted claims received partial distributions through the bankruptcy — a portion of what was owed, not the whole amount. The trustee's process is the complete and only official channel."),
+             "Yes — two interim dividends so far. The first (2023) paid 13.094156 cents per dollar of proven claim; the second, declared September 25, 2026 with payments from November 2, 2026, adds 3.214844 cents, for a running total of 16.309 cents on the dollar. A final distribution is still to come. The trustee's process is the complete and only official channel."),
             ("I never filed a claim. Can someone reopen it for a fee?",
              "Claims deadlines passed years ago, and no third party can reopen them. Anyone charging a fee to do so is running a scam — keep your records, and don't pay."),
             ("I withdrew Bitcoin from QuadrigaCX to my own wallet before it collapsed. Where is it?",
@@ -667,6 +670,41 @@ GUIDES = [
              "Pass what you find to the executor and let the executor act for the estate. A will grants the executor authority, not access, and exchanges expect to deal with the estate's lawful representative through their deceased-account process. Acting separately can complicate the estate file."),
             ("What should I give the estate's accountant?",
              "The statements, tax returns, and any known Bitcoin addresses, plus a dated record of each address's balance and value at the date of death. A Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents an address's public history and balance in plain English. This is general information, not tax advice — your accountant makes the tax calls."),
+        ],
+    },
+    {
+        "slug": "mt-gox-era-bitcoin",
+        "title": "Had Bitcoin on Mt. Gox? What Happened — and What You Can Still Do",
+        "description": "Mt. Gox collapsed in 2014 with about 850,000 Bitcoin missing, and its trustee is still repaying creditors — the current deadline is October 31, 2027. What happened, where repayments stand, and what former users and executors should do now.",
+        "dek": "If you bought Bitcoin in the early 2010s, there's a real chance it sat on Mt. Gox — the Tokyo exchange that handled most of the world's Bitcoin trading before it collapsed in February 2014. More than a decade later, its court-appointed trustee is still paying creditors back. Here's the honest picture: what happened, where repayments stand, and what may still be worth doing.",
+        "body": """
+<h2>What happened, briefly</h2>
+<p>Mt. Gox was a Tokyo-based exchange that, in 2013, handled most of the world's Bitcoin trading. In February 2014 it halted withdrawals and collapsed, reporting that about 850,000 BTC were missing; about 200,000 BTC were later found in an old wallet, leaving a shortfall of roughly 650,000 BTC. The case began as a bankruptcy and became a court-supervised <b>civil rehabilitation</b> in June 2018, which allowed creditors to be repaid in Bitcoin and Bitcoin Cash rather than only in cash. The rehabilitation trustee is Nobuaki Kobayashi, a Tokyo lawyer appointed by the court; creditors approved the rehabilitation plan in October 2021. This is general information, not legal advice — the trustee's published notices at mtgox.com are the authority on the process itself.</p>
+<h2>Where repayments stand now</h2>
+<p>Repayments in Bitcoin and Bitcoin Cash began in <b>July 2024</b>, paid through designated exchanges; by March 2025, more than 19,500 creditors had been repaid that way. The plan has three repayment types — a base repayment, an optional early lump-sum repayment, and an intermediate repayment. The deadline for those repayments has been extended several times with the court's permission; the trustee's notice of <b>October 16, 2026</b> moved it to <b>October 31, 2027</b> (Japan time), because many creditors still have not completed the procedures required to be paid, or ran into problems during the process. Wallets attributed to the estate still held roughly 34,400 BTC in October 2026.</p>
+<p>One thing the extensions do not change: the window to file a claim closed years ago. The current process pays creditors whose claims were accepted and who complete the trustee's procedures. If your claim was accepted, the work left is procedural — complete it through the trustee's official channels only. If you are not sure whether a claim was ever filed, start with your own records (below) before trusting anyone's answer.</p>
+<h2>What to do now</h2>
+<ul>
+<li><b>Find your old Mt. Gox emails.</b> Search every mailbox you have ever had for Mt. Gox account confirmations, deposit notices, and especially withdrawal notices — a withdrawal email may contain the address your Bitcoin was sent to, which is the single most useful record there is.</li>
+<li><b>Work out whether a claim was filed.</b> The trustee ran an online claims system; old emails, screenshots, or paperwork from 2014–2018 may show whether you (or the person whose estate you are settling) registered. The trustee's own published materials are the place to verify — not a service offering to check for a fee.</li>
+<li><b>If you are an executor:</b> preserve the deceased's email and devices before anything is tidied away, and act for the estate yourself rather than letting family members try passwords. An estate's Mt. Gox claim, if one exists, is an estate asset like any other — document it in the estate file.</li>
+<li><b>Keep everything.</b> Bank records of transfers to Mt. Gox, tax filings that mention it, and any account statements create a dated paper trail even where the exchange's own records are gone.</li>
+</ul>
+<h2>What may still be possible</h2>
+<ul>
+<li><b>Bitcoin you withdrew before the collapse.</b> If you ever moved coins off Mt. Gox to your own wallet, that Bitcoin was never part of the estate — it sits at the address you withdrew to, on the public blockchain, to this day. Finding that address (in a withdrawal email, an old wallet, a notebook) turns a Mt. Gox story into a checkable one: a Wallet Report ($4.99) documents exactly what that address holds and what happened to it.</li>
+<li><b>Other accounts from the same era.</b> Many Mt. Gox users also bought or held elsewhere — another exchange, a wallet app, a wallet file on an old computer. An investigation inventories the whole trail, not just the famous collapse, and classifies each finding honestly: CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN.</li>
+<li><b>A documented record.</b> For tax and estate purposes, a written record of what was held, what was claimed, and what was repaid can matter. Your accountant is the right call on how to use it.</li>
+</ul>
+<div class="warn"><p><b>Beware fake "Mt. Gox repayment" services:</b> phishing emails and look-alike websites imitating the trustee and the claims system are a long-running scam pattern, as are "agents" offering to file, reopen, or "release" a claim for an upfront fee. The trustee does not charge creditors to be paid, and the only official source is mtgox.com — type the address yourself rather than following a link you were sent. Lost Bitcoin does not file claims for anyone, and recovery is never guaranteed.</p></div>
+""",
+        "faq": [
+            ("Are Mt. Gox creditors actually getting Bitcoin back?",
+             "Yes — repayments in Bitcoin and Bitcoin Cash have been paid since July 2024 to creditors with accepted claims who complete the trustee's procedures, through designated exchanges. The current deadline for the base, early lump-sum, and intermediate repayments is October 31, 2027. What any one creditor receives depends on their accepted claim and the plan; the trustee's notices at mtgox.com are the authority."),
+            ("I never filed a claim. Can someone file or reopen one for me for a fee?",
+             "The claims window closed years ago, and no third party can reopen it. Anyone charging a fee to file, reopen, or 'release' a Mt. Gox claim is running a scam — keep your records, and don't pay. What may still be worth checking is whether you withdrew Bitcoin to your own wallet before the collapse; that Bitcoin was never the exchange's."),
+            ("I withdrew Bitcoin from Mt. Gox to my own wallet before it collapsed. Where is it?",
+             "At the address you withdrew to — withdrawals are permanent public records. Find the address in your withdrawal email or old wallet and it can be checked today. That is one of the most promising Mt. Gox-era leads there is, and a Wallet Report ($4.99) documents exactly what the address shows."),
         ],
     },
 ]
