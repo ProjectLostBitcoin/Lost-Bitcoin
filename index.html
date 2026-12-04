@@ -64,6 +64,8 @@ body {
 
     margin: 0;
 
+    font-size: 17px;
+
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
     background: radial-gradient(1100px 520px at 50% -120px, rgba(240,185,11,.09), rgba(240,185,11,0) 60%), linear-gradient(180deg, #0a1526 0%, #060b16 55%);
@@ -264,9 +266,57 @@ a { color: #f0b90b; }
 
     cursor: pointer;
 
-    font-size: 15px;
+    font-size: 17px;
 
     color: #eaecef;
+
+}
+
+.q-step {
+
+    font-size: 13px;
+
+    letter-spacing: .08em;
+
+    text-transform: uppercase;
+
+    color: #f0b90b;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+}
+
+.q-help {
+
+    font-size: 15px;
+
+    color: #9aa7bd;
+
+    margin: 6px 0 14px;
+
+    line-height: 1.55;
+
+}
+
+.q-intro {
+
+    font-size: 14px;
+
+    color: #9aa7bd;
+
+    margin: 8px 0 0;
+
+}
+
+.buy-note {
+
+    font-size: 14px;
+
+    color: #eaecef;
+
+    margin-top: 12px;
 
 }
 
@@ -624,9 +674,9 @@ footer {
 
     <div class="eyebrow">Project Lost Bitcoin</div>
 
-    <h1>Think you might have <span class="gold">Bitcoin</span> you've forgotten about?</h1>
+    <h1 id="heroTitle">Think you might have <span class="gold">Bitcoin</span> you've forgotten about?</h1>
 
-    <p>Maybe you bought Bitcoin years ago. Maybe you lost access to an old wallet or exchange account.</p>
+    <p id="heroSub">Maybe you bought Bitcoin years ago. Maybe you lost access to an old wallet or exchange account.</p>
 
     <p>You don't need to remember everything. Tell us what you can, and we'll help you investigate the rest. The check is free, takes about two minutes, and you see your results before we ask for anything.</p>
 
@@ -707,6 +757,8 @@ footer {
 <section class="card hidden" id="questions">
 
     <div class="eyebrow">Your investigation</div>
+
+    <p class="q-intro">About 2 minutes · Plain questions, no wrong answers · We never ask for seed phrases or passwords.</p>
 
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
 
@@ -817,21 +869,23 @@ const questions = [
 
         key:"source",
 
-        title:"Where do you think your Bitcoin originally came from?",
+        title:"How did the Bitcoin come into your life?",
+
+        help:"Pick the closest one. It's okay if you're not sure — most people aren't, at first.",
 
         options:[
 
-            "I bought it through an exchange",
+            {label:"I bought it on a website or app (like Coinbase)", value:"I bought it through an exchange"},
 
-            "I stored it in a wallet on a computer",
+            {label:"It was in a wallet program on my computer", value:"I stored it in a wallet on a computer"},
 
-            "I used a mobile or online wallet",
+            {label:"I used a wallet app on my phone, or a website", value:"I used a mobile or online wallet"},
 
-            "Someone sent Bitcoin to me",
+            {label:"Someone sent it to me", value:"Someone sent Bitcoin to me"},
 
-            "I mined Bitcoin",
+            {label:"I mined it (my computer created it)", value:"I mined Bitcoin"},
 
-            "I'm not sure"
+            {label:"I'm honestly not sure", value:"I'm not sure"}
 
         ]
 
@@ -839,9 +893,35 @@ const questions = [
 
     {
 
+        key:"email",
+
+        title:"Can you still get into the email account you used back then?",
+
+        help:"Old purchase emails are one of the best clues there is. It's fine if the answer is no.",
+
+        options:["Yes","No","I'm not sure"]
+
+    },
+
+    {
+
+        key:"device",
+
+        title:"Do you still have the computer, phone, or backup drive from back then?",
+
+        help:"Even if it won't turn on, keep it — don't wipe it or throw it out. It may hold the key clue.",
+
+        options:["Yes","No","I have an external drive or backup","I'm not sure"]
+
+    },
+
+    {
+
         key:"year",
 
-        title:"Approximately when did you acquire your Bitcoin?",
+        title:"Roughly when was that?",
+
+        help:"A guess is fine. Pick the closest range — or \"I don't remember\".",
 
         options:[
 
@@ -859,13 +939,65 @@ const questions = [
 
         key:"exchange",
 
-        title:"Do you remember the exchange or website name?",
+        title:"Do you remember the name of the website or app where you bought it?",
 
         condition:()=>answers.source==="I bought it through an exchange",
 
         type:"text",
 
-        placeholder:"For example, Mt. Gox, Coinbase or Bitstamp"
+        placeholder:"For example, Mt. Gox, Coinbase or Bitstamp",
+
+        help:"Type what you remember — or type \"not sure\". If a name below rings a bell, you can tap it."
+
+    },
+
+    {
+
+        key:"records",
+
+        title:"Do you have any old records from back then?",
+
+        help:"Emails, bank statements, screenshots — anything at all helps. It's fine if you have none.",
+
+        options:[
+
+            "Purchase confirmation emails",
+
+            "Bank or credit card statements",
+
+            {label:"Transaction IDs or wallet addresses (long codes from back then)", value:"Transaction IDs or wallet addresses"},
+
+            "Several of these",
+
+            "None that I know of",
+
+            "I'm not sure"
+
+        ]
+
+    },
+
+    {
+
+        key:"account",
+
+        title:"Can you still log in to that old account?",
+
+        help:"If you haven't tried yet, that's fine — just say so.",
+
+        options:["Yes","No","I haven't tried","The service may no longer exist"]
+
+    },
+
+    {
+
+        key:"withdrawal",
+
+        title:"Did you ever move the Bitcoin somewhere else?",
+
+        help:"For example, from the website to a wallet app or a small device like a Ledger. \"I don't remember\" is a fine answer.",
+
+        options:["Yes","No","Possibly","I don't remember"]
 
     },
 
@@ -873,11 +1005,13 @@ const questions = [
 
         key:"amount",
 
-        title:"Do you remember approximately how much Bitcoin you had?",
+        title:"Roughly how much was it?",
 
         type:"text",
 
-        placeholder:"For example, 2 BTC, $500 worth, or I don't know"
+        placeholder:"For example, 2 BTC, $500 worth, or I don't know",
+
+        help:"A rough guess is plenty. If you have no idea, type \"I don't know\"."
 
     },
 
@@ -885,7 +1019,9 @@ const questions = [
 
         key:"purchase",
 
-        title:"How did you originally acquire it?",
+        title:"Last one — just to double-check, how did you get the Bitcoin?",
+
+        help:"This helps us double-check the trail. \"I don't remember\" is fine.",
 
         options:[
 
@@ -900,70 +1036,6 @@ const questions = [
             "I don't remember"
 
         ]
-
-    },
-
-    {
-
-        key:"email",
-
-        title:"Can you still access the email account you used back then?",
-
-        options:["Yes","No","I'm not sure"]
-
-    },
-
-    {
-
-        key:"device",
-
-        title:"Do you still have the original computer, phone or backup?",
-
-        options:["Yes","No","I have an external drive or backup","I'm not sure"]
-
-    },
-
-    {
-
-        key:"records",
-
-        title:"Do you have any old purchase records or transaction evidence?",
-
-        options:[
-
-            "Purchase confirmation emails",
-
-            "Bank or credit card statements",
-
-            "Transaction IDs or wallet addresses",
-
-            "Several of these",
-
-            "None that I know of",
-
-            "I'm not sure"
-
-        ]
-
-    },
-
-    {
-
-        key:"withdrawal",
-
-        title:"Do you remember ever moving Bitcoin out of the original exchange or wallet?",
-
-        options:["Yes","No","Possibly","I don't remember"]
-
-    },
-
-    {
-
-        key:"account",
-
-        title:"Can you still access the original exchange or wallet account?",
-
-        options:["Yes","No","I haven't tried","The service may no longer exist"]
 
     }
 
@@ -1030,13 +1102,27 @@ function renderQuestion() {
 
         (current/questions.length*100)+"%";
 
-    let html=`<h2>${q.title}</h2>`;
+    let html=`<div class="q-step">Question ${current + 1} of ${questions.length}</div><h2>${q.title}</h2>`;
+
+    if(q.help) {
+
+        html+=`<p class="q-help">${q.help}</p>`;
+
+    }
 
     if(q.options) {
 
         q.options.forEach(option=>{
 
-            html+=`<button class="option" data-key="${q.key}" data-value="${encodeURIComponent(option)}">${option}</button>`;
+            // Options may be plain strings, or {label, value} where the
+            // label is plainer wording for the same stored value. The
+            // stored values must stay identical — server-side lead
+            // detection and the results page match on them.
+            const label = (typeof option === "object") ? option.label : option;
+
+            const value = (typeof option === "object") ? option.value : option;
+
+            html+=`<button class="option" data-key="${q.key}" data-value="${encodeURIComponent(value)}">${label}</button>`;
 
         });
 
@@ -1140,6 +1226,11 @@ async function submitText(key) {
 
     }
 
+    // Save to the server like answer() does — without this, typed
+    // answers (exchange name, amount) never reached the record, so
+    // the server-side "exchange_named" lead could never fire.
+    try { await saveAnswerToServer(key, value); } catch(e) { return; }
+
     answers[key]=value;
 
     current++;
@@ -1185,6 +1276,55 @@ function countEvent(event, kind) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ event, kind }) }).catch(() => {}); } catch (e) {}
 }
+
+/* Message match: when a visitor arrives from one of our videos, the
+   link carries utm_campaign=<video slug>. Swap the homepage headline
+   to echo that video's story, so the page feels like the next step
+   of what they just watched — not a generic landing page. Unknown or
+   missing campaigns keep the default headline. */
+(function matchHeroToCampaign() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        let campaign = (params.get("utm_campaign") || params.get("utm_content") || "").toLowerCase();
+        campaign = campaign.replace(/-female$/, "");
+        const matched = {
+            "old-laptop": ["Found an old laptop that might hold <span class=\"gold\">Bitcoin</span>?", "Don't wipe it. This free check shows you what to preserve and where to look first."],
+            "balance-not-access": ["You can see a <span class=\"gold\">Bitcoin</span> balance but can't move it?", "A balance and access are two different things. This free check explains what you actually have."],
+            "quadrigacx": ["Bought <span class=\"gold\">Bitcoin</span> on QuadrigaCX?", "The exchange is gone, but the paper trail may not be. This free check shows you where to look."],
+            "seed-phrase-scam": ["Someone asking for your seed phrase?", "Stop — that's a scam. This free check shows you the safe way to investigate."],
+            "deceased-spouse": ["After a spouse dies, where's the <span class=\"gold\">Bitcoin</span> trail?", "Don't delete their email or wipe their computer. This free check shows families where to look first."],
+            "wallet-file-password": ["Found an old wallet file but forgot the password?", "Don't experiment on the only copy. This free check shows you the safe first steps."],
+            "seniors-start": ["Bought <span class=\"gold\">Bitcoin</span> years ago and not sure where it went?", "It's not a technology test. This free check starts with the clues you still have."],
+            "purchase-email": ["Still have the email from when you bought <span class=\"gold\">Bitcoin</span>?", "That email is a real clue. This free check shows you what it can tell us."],
+            "hardware-wallet": ["Found a Ledger or Trezor in a drawer?", "Don't guess the PIN — a few wrong tries can wipe it. This free check shows you the safe first steps."],
+            "why-free": ["Why is the first check free?", "Because most cases can be sorted out from your own records. This free check shows you where yours stands."],
+            "the-problem": ["Can't get into the account where you bought <span class=\"gold\">Bitcoin</span>?", "You're not alone — and there are still routes worth checking. This free check maps them."],
+            "canada-2017": ["Bought <span class=\"gold\">Bitcoin</span> in Canada in 2016 or 2017?", "Those years left a paper trail. This free check shows you how to follow it."],
+            "no-guarantee": ["Promised guaranteed <span class=\"gold\">Bitcoin</span> recovery?", "That's the #1 scam sign. This free check shows you what's honestly possible."],
+            "executor-statements": ["Found crypto on an estate statement?", "That statement is a lead. This free check shows executors what to document next."],
+            "nine-red-flags": ["Someone says they can get your <span class=\"gold\">Bitcoin</span> back?", "Run the 9 red-flag checks first — starting with this free check."],
+            "scam-stories": ["<span class=\"gold\">Bitcoin</span> scams are everywhere. Know the signs?", "This free check investigates your case — without ever asking for your secret words."],
+            "lost-forever-1": ["Millions of <span class=\"gold\">Bitcoin</span> are lost forever. Is yours one of them?", "This free check looks at your clues and tells you honestly where you stand."],
+            "lost-forever-2": ["Millions of <span class=\"gold\">Bitcoin</span> are lost forever. Is yours one of them?", "This free check looks at your clues and tells you honestly where you stand."],
+            "mt-gox": ["Had <span class=\"gold\">Bitcoin</span> on Mt. Gox?", "There's still a claims process — and a paper trail. This free check shows you where to start."],
+            "bank-statement": ["Found an old bank charge to a <span class=\"gold\">Bitcoin</span> exchange?", "That charge is a clue with a date on it. This free check shows you what to do with it."],
+            "backup-drive": ["Found an old backup drive?", "It may hold a wallet backup. Don't wipe it — this free check shows you the safe first steps."],
+            "old-phone": ["Old phone with a wallet app on it?", "Don't reset it. This free check shows you what to preserve first."],
+            "mined-bitcoin": ["Mined <span class=\"gold\">Bitcoin</span> on an old computer?", "The wallet file may still be on that machine. This free check shows you where to look."],
+            "will-mentions-bitcoin": ["The will mentions <span class=\"gold\">Bitcoin</span>, but no passwords?", "That's more common than you'd think. This free check shows the family where the trail usually is."],
+            "executor-tax-return": ["Found crypto on a tax return you're handling?", "That line item is a lead. This free check shows executors what to document next."],
+            "partial-paper-backup": ["Found part of a paper backup?", "Don't type those words into any website. This free check shows you the safe way to think about it."],
+            "cloud-backup": ["Wallet backup in an old cloud account?", "It may still be there. This free check shows you how to look without risking it."],
+            "dm-scam": ["Got a DM offering to recover your <span class=\"gold\">Bitcoin</span>?", "That's almost always a scam. This free check shows you the honest route."],
+            "dad-said": ["Dad said he bought <span class=\"gold\">Bitcoin</span> years ago?", "Family stories often leave a paper trail. This free check shows you where to look."]
+        };
+        const hit = matched[campaign];
+        if (hit) {
+            document.getElementById("heroTitle").innerHTML = hit[0];
+            document.getElementById("heroSub").textContent = hit[1];
+        }
+    } catch (e) { /* headline stays default — never block the page */ }
+})();
 
 async function startFlow(kind) {
     pendingStart = kind;
@@ -1344,7 +1484,7 @@ function buildAddressReport(outcome) {
     });
     const n = myAddresses.length || (outcome.address_results || []).length;
     const price = n ? (4.99 + 1.99 * (n - 1)).toFixed(2) : "4.99";
-    html += `</div><div class="report-section"><h3>Your Wallet Report</h3><p>Full report for ${n} address(es): <b>$${price} USD</b> — complete on-chain history, what the pattern suggests, and the recommended next step for each address.</p><button class="button" id="walletBtn" onclick="buyProduct('wallet_report')">GET MY WALLET REPORT — $${price} →</button><p style="font-size:13px;margin-top:10px">This pays for a written report on the public blockchain record only — not to release or recover coins. Recovery is never guaranteed, and we never ask for seed phrases. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p><div id="reportFile"></div></div>`;
+    html += `</div><div class="report-section"><h3>Your Wallet Report</h3><p>Full report for ${n} address(es): <b>$${price} USD</b> — complete on-chain history, what the pattern suggests, and the recommended next step for each address.</p><button class="button" id="walletBtn" onclick="buyProduct('wallet_report')">GET MY WALLET REPORT — $${price} →</button><p class="buy-note">$${price} USD total · No subscription · No other charges.</p><p style="font-size:13px;margin-top:10px">This pays for a written report on the public blockchain record only — not to release or recover coins. Recovery is never guaranteed, and we never ask for seed phrases. <a href="/guides/when-we-refuse-your-money">When we will refuse your money →</a></p><div id="reportFile"></div></div>`;
     html += savePromptHTML();
     html += `<div class="report-section"><details class="sample-details"><summary>See what the full report adds (sample)</summary>${sampleWalletHTML()}</details><p style="margin-top:16px"><button class="button secondary" onclick="show('address')">ADD ANOTHER ADDRESS (+$1.99)</button></p></div>`;
     document.getElementById("reportContent").innerHTML = html;
@@ -1440,7 +1580,7 @@ function buildInvestigationOfferHTML(assessment) {
         <div class="price-box">
             <div>
                 <div class="price">$9.99 <span style="font-size:16px;color:#9aa7bd">USD</span></div>
-                <p>One-time payment · No subscription · Available when payment is confirmed</p>
+                <p>$9.99 USD total · No subscription · No other charges</p>
             </div>
             <button class="button" id="reportBtn" onclick="buyProduct('investigation_report')">UNLOCK MY FULL REPORT →</button>
         </div>
@@ -1453,6 +1593,7 @@ function buildInvestigationOfferHTML(assessment) {
             <h3>Want someone to walk you through the steps?</h3>
             <p><b>AI Guided Next Steps ($6.99)</b> uses the proposed steps from your investigation and talks you through them one at a time, in plain English.</p>
             <button class="button secondary" id="walkBtn" onclick="buyProduct('ai_walkthrough')">ADD AI GUIDED NEXT STEPS — $6.99</button>
+            <p class="buy-note">$6.99 USD total · No subscription · No other charges</p>
         </div>
 
         <h3>What the full report adds</h3>
