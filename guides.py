@@ -707,6 +707,93 @@ GUIDES = [
              "At the address you withdrew to — withdrawals are permanent public records. Find the address in your withdrawal email or old wallet and it can be checked today. That is one of the most promising Mt. Gox-era leads there is, and a Wallet Report ($4.99) documents exactly what the address shows."),
         ],
     },
+    {
+        "slug": "multibit-electrum-old-wallet-software",
+        "title": "Old Wallet Software — MultiBit, Electrum, Bitcoin-Qt: What You Have and What to Preserve",
+        "description": "Found MultiBit, Electrum, Bitcoin-Qt or Armory on an old computer? How to recognize which wallet you have, where its files live, what to copy before touching anything, and what is (and isn't) possible without the password or seed words.",
+        "dek": "If you bought Bitcoin between 2011 and 2017, your wallet probably wasn't an app on your phone — it was a program on a desktop: MultiBit, Electrum, Bitcoin-Qt (later Bitcoin Core), Armory, or an early mobile wallet like Breadwallet. Most of that software is discontinued now, which sounds alarming and isn't. The coins were never in the program. Here's how to work out what you're looking at, and how to preserve it before anything else happens.",
+        "body": """
+<h2>First, the reassuring part</h2>
+<p>Discontinued software does not mean lost Bitcoin. Coins live on the public blockchain; wallet software only held the keys. MultiBit's keys, Electrum's seed words, and a Bitcoin-Qt wallet.dat from 2013 are all still valid today — the question is never "does the old program still run?" but "do the keys, the seed words, or the wallet file still exist, and can they be opened?"</p>
+<h2>Which wallet do you have? The files tell you</h2>
+<ul>
+<li><b>MultiBit Classic (2011–2017)</b> — files ending in <b>.wallet</b>, usually with <b>.key</b> backup files beside them (often named with a date, like multibit-20140512093015.key). Classic stored individual private keys — there is <b>no seed phrase</b> for a Classic wallet. The .wallet file (and its .key backups) <i>is</i> the wallet. Look in <b>%APPDATA%\\MultiBit</b> on Windows, <b>~/Library/Application Support/MultiBit</b> on a Mac, or a MultiBit folder in your home directory on Linux.</li>
+<li><b>MultiBit HD (2014–2017)</b> — a file called <b>mbhd.wallet.aes</b>, inside a folder whose name starts with <b>mbhd-</b> followed by a long random ID. Look in <b>%APPDATA%\\MultiBitHD</b> on Windows or <b>~/Library/Application Support/MultiBitHD</b> on a Mac. HD wallets <i>did</i> have seed words (12, 18 or 24), and the words are the real backup — the .aes file is encrypted under the wallet password.</li>
+<li><b>Electrum (2011–present)</b> — a file usually named <b>default_wallet</b> (no extension), in a <b>wallets</b> folder: <b>%APPDATA%\\Electrum\\wallets</b> on Windows, <b>~/.electrum/wallets</b> on Mac and Linux. Electrum is still maintained, and old wallet files generally open in current versions — but make a copy first (below) before letting any software touch the original. Electrum wallets are backed by seed words, though very old ones predate the modern word-list standard, which can make restoration fiddly.</li>
+<li><b>Bitcoin-Qt / Bitcoin Core (2009–present)</b> — the famous <b>wallet.dat</b>. Look in <b>%APPDATA%\\Bitcoin</b> on Windows (very old installs keep it right there; newer ones use a <b>wallets</b> subfolder), <b>~/Library/Application Support/Bitcoin</b> on a Mac, <b>~/.bitcoin</b> on Linux. The earliest versions (Bitcoin-Qt, pre-2014) had no seed words at all — the file and its password were everything.</li>
+<li><b>Armory (2012–2016 as a company product)</b> — files named like <b>armory_XXXXX_.wallet</b> in an <b>.armory</b> folder in your home directory. Armory Technologies stopped development in February 2016 and handed the project to a community maintainer; there has been no binary release since December 2018. Armory also offered paper backups and "fragmented" backups — if you find printed Armory backup sheets, treat them like cash.</li>
+<li><b>Breadwallet / BRD (mobile, 2014–2023)</b> — no accessible file; the wallet lived inside the app. Coinbase acquired BRD in November 2021 and shut the app down by early 2023. The 12 seed words were the only backup — if you have them, they restore in a current wallet; if you don't, the app on an old phone may be the only copy of the keys, so don't wipe or factory-reset that phone.</li>
+</ul>
+<h2>Preserve first — before you open anything</h2>
+<ul>
+<li><b>Copy the whole wallet folder, twice</b> — one copy on a USB stick, one somewhere else safe. Copy the folder, not just the obvious file: MultiBit and Armory kept automatic backups (.key files, wallet-backup folders) that are sometimes the only surviving copy of the keys.</li>
+<li><b>Never experiment on the only copy.</b> Don't run forum scripts, "recovery tools," or a freshly downloaded wallet program against the original files. Anything anyone does happens to a copy.</li>
+<li><b>Don't install new software over the old installation</b> until the files are copied. A well-meaning reinstall or "upgrade" can overwrite the very data you're trying to save.</li>
+<li><b>Note where you found it</b> — which computer, which folder, what else was nearby. Context is evidence, and it helps identify the wallet type and era.</li>
+<li><b>Write down password fragments on paper</b> — patterns you used in that era, old email passwords, anything close. Guesses belong on paper, not typed into the only copy of a wallet.</li>
+</ul>
+<div class="warn"><p><b>Do not download "MultiBit" (or any discontinued wallet) from a search result.</b> The original multibit.org domain was repurposed after the 2017 shutdown and is not the project's archive; sites offering old wallet downloads are a known malware channel — fake wallet software that steals keys. The same goes for anyone who messages you offering to "open" your old wallet for a fee. <b>We never ask for seed phrases, private keys, or wallet passwords</b> — and you should never send wallet files to anyone who contacts you first.</p></div>
+<h2>What can and can't be done without the password or seed words</h2>
+<ul>
+<li><b>File + password, or seed words:</b> the straightforward case. The keys can be imported into current wallet software and the coins moved. (This is a job to do carefully, on copies, with software from the project's real source — an investigation can lay out the exact steps.)</li>
+<li><b>MultiBit Classic file, no password:</b> if a password was set, the .wallet and .key files are encrypted (AES-256) and there is no seed phrase to fall back on. Whether anything is possible depends entirely on what you remember about the password. Anyone who promises otherwise is lying.</li>
+<li><b>MultiBit HD or Electrum file, no password, but seed words exist:</b> the words are enough — the password only locked that one file. This is the most common good-news case with old software.</li>
+<li><b>Neither password nor words:</b> the file cannot be opened, and no honest service can change that. What <i>can</i> still be done is documentation: identify the wallet type and era, check any addresses you can find (in old emails, screenshots, or withdrawal records) against the public blockchain, and establish what the wallet likely held. A Wallet Report ($4.99) documents an address's full history either way.</li>
+<li><b>Old phone with Breadwallet/BRD still installed:</b> do not wipe it, do not let the battery die for months, and don't "update" anything. An installed app with its data intact may still hold the keys even though the company is gone.</li>
+</ul>
+<h2>Where an investigation fits</h2>
+<p>An investigation doesn't crack passwords and doesn't promise recovery. It identifies exactly which wallet and era you're dealing with, inventories every surviving file and backup (the automatic .key and wallet-backup copies people don't know they have), checks any addresses against the blockchain, and classifies each finding honestly — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — so you know whether you're holding a live lead or a museum piece before you spend anything.</p>
+""",
+        "faq": [
+            ("MultiBit shut down in 2017. Is my Bitcoin gone?",
+             "No — the shutdown ended the software, not the coins. MultiBit was discontinued in July 2017 after KeepKey acquired it, but the private keys in a Classic .wallet/.key file and the seed words from MultiBit HD are still valid Bitcoin keys today. What matters is whether the files or words survive."),
+            ("How do I tell MultiBit Classic from MultiBit HD?",
+             "By the files. A .wallet file (with .key backups) is Classic — individual keys, no seed phrase. A file called mbhd.wallet.aes inside an mbhd- folder is HD — and HD wallets had 12, 18 or 24 seed words, which are the real backup."),
+            ("I have the wallet file but no password and no seed words. Is there any point?",
+             "The file itself can't be opened, and nobody can honestly promise otherwise. But the case isn't necessarily closed: automatic backup files, old emails with addresses, and withdrawal records often survive separately, and any address you can find can be checked on the blockchain today. A free assessment will tell you honestly which of those leads you actually have."),
+        ],
+    },
+    {
+        "slug": "lost-bitcoin-tax-loss-documentation",
+        "title": "Lost or Stolen Bitcoin: Documenting the Loss for Your Tax Records (Canada)",
+        "description": "Lost access to Bitcoin, or had it stolen? The tax question isn't only whether a loss can be claimed — it's whether you can prove what you held, what it cost, and when it was lost. What documentation to gather (Canada-first), and the honest limits.",
+        "dek": "When Bitcoin is stolen, scammed away, or locked in a wallet nobody can open, the tax question comes up fast: can this loss be claimed? The honest answer is 'sometimes — and it depends on your paperwork.' Tax authorities don't accept 'I had some Bitcoin once' as evidence. This guide is about the documentation: what to gather now, while records still exist, so an accountant can actually do something with your case. It is general information, not tax advice.",
+        "body": """
+<h2>How Canada treats Bitcoin, in one paragraph</h2>
+<p>The Canada Revenue Agency treats cryptocurrency as a <b>commodity — property, not currency</b>. For most individuals who bought and held, that means capital property: gains and losses are capital gains and capital losses (reported on Schedule 3), calculated from your <b>adjusted cost base (ACB)</b> — what you paid, including fees — not from what the coins were worth on the day things went wrong. If your activity amounted to a trading business, the same loss may instead be a business loss. Which side of that line you're on is a question of fact, and it's exactly the kind of thing an accountant decides — but both routes run on the same fuel: records.</p>
+<h2>When a loss can be claimed — and the catch</h2>
+<p>Canadian tax law does recognize some crypto losses, but none of them are automatic:</p>
+<ul>
+<li><b>Theft:</b> CRA's guidance on losses from theft (Income Tax Folio S3-F9-C1) treats stolen capital property as disposed of on the date the loss was <i>discovered</i>, where no compensation is received. That can produce a capital loss — but you must be able to show the property was yours, that it was actually taken, and that recovery isn't realistically coming.</li>
+<li><b>Scams:</b> money lost to a fraudulent "investment" platform may also be claimable as a capital loss (and in some exchange-collapse cases, a bad-debt election under paragraph 50(1)(a) is the route). Again: evidence first, claim second.</li>
+<li><b>Lost access (forgotten password, lost seed words, dead hardware):</b> this is the murkiest category. CRA has not published a neat rule for "the coins exist but I can't reach them," and a loss generally has to be real and final in the year claimed. Documentation is what lets a professional argue your case at all — and it's also what proves the negative if the answer is no.</li>
+<li><b>The limits:</b> an allowable capital loss is one-half of the actual loss, it only offsets capital gains (carry back three years, forward indefinitely), and losses on personal-use property aren't deductible at all. A loss on paper is not a refund in hand.</li>
+</ul>
+<h2>The evidence file: what to gather now</h2>
+<ul>
+<li><b>Proof you owned it:</b> exchange purchase confirmations, account statements, bank or card records showing transfers to an exchange, and withdrawal records showing coins sent to an address you controlled.</li>
+<li><b>Your cost base:</b> dates, amounts, and prices paid, including fees — the ACB calculation your accountant will need. Old exchange CSV exports and confirmation emails are gold here.</li>
+<li><b>The addresses and their blockchain history:</b> every address you can identify, with a dated record of what it held and what happened to it. The blockchain is a permanent public record, and a Wallet Report ($4.99 for the first address) documents an address's full history in writing — including, for estates, its balance and value on a specific date.</li>
+<li><b>The loss event:</b> for theft or scams, a police report and a Canadian Anti-Fraud Centre report (keep the report numbers), plus emails, screenshots, and communications with the scammer or platform. For lost access, a dated note of when you discovered it and what you've tried.</li>
+<li><b>Recovery efforts:</b> records of reasonable steps taken to recover the funds — CRA may ask. Even unsuccessful efforts, documented, strengthen the file.</li>
+<li><b>Any compensation:</b> insurance, exchange reimbursements, or trustee distributions (QuadrigaCX and Mt. Gox creditors, for example) count as proceeds and change the calculation. Keep those records too.</li>
+</ul>
+<h2>Estates: the deemed disposition problem</h2>
+<p>When a Canadian dies, subsection 70(5) of the Income Tax Act deems their capital property — including Bitcoin held as capital property — to have been disposed of at <b>fair market value immediately before death</b>, with any gain reported on the final return (a spousal rollover under subsection 70(6) can defer this where property passes to a surviving spouse). The estate or heir then takes that same value as their cost. Two consequences for executors: the estate needs a defensible <b>date-of-death valuation</b> for every holding it can identify, and inaccessible coins don't stop being a tax question just because nobody can move them. A documented inventory — what's confirmed on-chain, what's a lead, what's honestly unknown, valued as of the date of death — is what the estate's accountant needs. This is general information, not tax or legal advice; estates should work with their own accountant and lawyer.</p>
+<h2>A brief note for US readers</h2>
+<p>The IRS also treats cryptocurrency as property (Notice 2014-21). Personal theft and casualty losses were largely suspended for 2018–2025 under the Tax Cuts and Jobs Act (federally declared disasters aside), though theft from an investment-motivated holding may still be deductible under section 165(c)(2) — the IRS's 2025 guidance (CCA 202511015) applied that route to scam victims. Simply losing keys or access is generally not deductible, and under Revenue Ruling 2023-27 a theft is not a "sale or exchange" that produces a capital loss. The documentation list above serves a US file just as well — a US tax professional makes the call.</p>
+<h2>Why document a loss you can't undo?</h2>
+<p>Because the file outlives the coins. A documented loss can support a tax claim, answer an executor's or beneficiary's questions, satisfy a bank or insurer, and close the matter honestly instead of leaving it as family folklore. An investigation produces exactly that record — what was held, what the blockchain shows, what was tried, and what remains unknown — classified CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN, with no recovery promised. Whether any of it is deductible is your accountant's call; having nothing to show them guarantees the answer.</p>
+""",
+        "faq": [
+            ("My Bitcoin was stolen. Can I claim the loss on my Canadian taxes?",
+             "Possibly. CRA's theft guidance can treat stolen capital property as disposed of when the loss was discovered, producing a capital loss based on your adjusted cost base — but only with evidence of ownership, the theft, and no realistic recovery. Whether your case qualifies is a question for an accountant, and this guide is general information, not tax advice."),
+            ("I didn't lose it to theft — I lost access (password/seed words). Is that claimable?",
+             "That's the grey area. CRA has no published rule that neatly covers 'the coins exist but I can't reach them,' and a loss generally must be real and final in the year claimed. The stronger your documentation — what you held, what it cost, when access was lost, what you tried — the stronger any professional argument on your behalf."),
+            ("What does an executor need for Bitcoin in an estate?",
+             "A date-of-death inventory and valuation: subsection 70(5) deems capital property disposed of at fair market value immediately before death, so the estate needs to know what holdings existed and what they were worth that day — including holdings nobody can currently access. A Wallet Report with a valuation date documents an address's balance and value on a specific date; the estate's accountant handles the return."),
+        ],
+    },
 ]
 
 

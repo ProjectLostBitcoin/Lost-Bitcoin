@@ -503,6 +503,8 @@ class Handler(BaseHTTPRequestHandler):
                     "- Guaranteed Bitcoin recovery is a lie — here's why: https://lostbitcoin.org/guides/bitcoin-recovery-guarantee-scam\n"
                     "- Executor found crypto on the statements? First steps: https://lostbitcoin.org/guides/executor-finds-crypto-statements\n"
                     "- Had Bitcoin on Mt. Gox? What happened and what you can still do: https://lostbitcoin.org/guides/mt-gox-era-bitcoin\n"
+                    "- Old wallet software (MultiBit, Electrum, Bitcoin-Qt, Armory) — what you have and what to preserve: https://lostbitcoin.org/guides/multibit-electrum-old-wallet-software\n"
+                    "- Lost or stolen Bitcoin — documenting the loss for tax records (Canada): https://lostbitcoin.org/guides/lost-bitcoin-tax-loss-documentation\n"
                     "## Tools\n"
                     "- Is this a Bitcoin recovery scam? Free checker: https://lostbitcoin.org/scam-check\n\n"
                     "## Contact\n"
