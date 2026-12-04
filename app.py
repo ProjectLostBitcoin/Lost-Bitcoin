@@ -505,6 +505,8 @@ class Handler(BaseHTTPRequestHandler):
                     "- Had Bitcoin on Mt. Gox? What happened and what you can still do: https://lostbitcoin.org/guides/mt-gox-era-bitcoin\n"
                     "- Old wallet software (MultiBit, Electrum, Bitcoin-Qt, Armory) — what you have and what to preserve: https://lostbitcoin.org/guides/multibit-electrum-old-wallet-software\n"
                     "- Lost or stolen Bitcoin — documenting the loss for tax records (Canada): https://lostbitcoin.org/guides/lost-bitcoin-tax-loss-documentation\n"
+                    "- Missing words from your seed phrase? What's actually possible: https://lostbitcoin.org/guides/partial-seed-phrase-missing-words\n"
+                    "- Sent Bitcoin to the wrong address? What can (and can't) be done: https://lostbitcoin.org/guides/sent-bitcoin-to-wrong-address\n"
                     "## Tools\n"
                     "- Is this a Bitcoin recovery scam? Free checker: https://lostbitcoin.org/scam-check\n\n"
                     "## Contact\n"
