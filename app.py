@@ -465,6 +465,9 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self._send_json(200, _stats_summary())
             elif parsed.path == "/llms.txt":
+                guide_lines = "".join(
+                    f"- {g['title']}: https://lostbitcoin.org/guides/{g['slug']}\n"
+                    for g in guides.GUIDES)
                 self._send_text(200,
                     "# Lost Bitcoin\n\n"
                     "> Lost Bitcoin (lostbitcoin.org) is a Canadian investigation "
@@ -483,30 +486,7 @@ class Handler(BaseHTTPRequestHandler):
                     "A blockchain balance never by itself proves ownership or recoverability.\n\n"
                     "## Guides\n"
                     "- Guides index: https://lostbitcoin.org/guides\n"
-                    "- Found a wallet.dat but forgot the password: https://lostbitcoin.org/guides/wallet-dat-forgot-password\n"
-                    "- A spouse or parent passed away and had Bitcoin (executors and families): https://lostbitcoin.org/guides/spouse-parent-passed-away-bitcoin\n"
-                    "- Bitcoin recovery service scams — 9 red flags: https://lostbitcoin.org/guides/bitcoin-recovery-service-scams\n"
-                    "- Did I ever have Bitcoin? How to find out: https://lostbitcoin.org/guides/did-i-ever-have-bitcoin\n"
-                    "- Lost Bitcoin on an old laptop — don't wipe it: https://lostbitcoin.org/guides/old-laptop-lost-bitcoin\n"
-                    "- Your address shows a balance — can you access it?: https://lostbitcoin.org/guides/bitcoin-address-balance-access\n"
-                    "- QuadrigaCX lost Bitcoin — what's still possible: https://lostbitcoin.org/guides/quadrigacx-lost-bitcoin\n"
-                    "- When we will refuse your money: https://lostbitcoin.org/guides/when-we-refuse-your-money\n"
-                    "- Restored your wallet and it shows zero?: https://lostbitcoin.org/guides/restored-bitcoin-wallet-shows-zero\n"
-                    "- Bought Bitcoin on Shakepay? Find an address that's actually yours: https://lostbitcoin.org/guides/shakepay-find-your-bitcoin-address\n"
-                    "- Bought Bitcoin years ago — where to start: https://lostbitcoin.org/guides/bought-bitcoin-years-ago-where-to-start\n"
-                    "- That old purchase confirmation email is evidence: https://lostbitcoin.org/guides/bitcoin-purchase-confirmation-email\n"
-                    "- Found a hardware wallet? Don't guess the PIN: https://lostbitcoin.org/guides/found-hardware-wallet-pin\n"
-                    "- Why our Bitcoin assessment is free: https://lostbitcoin.org/guides/why-bitcoin-assessment-is-free\n"
-                    "- Remember the exchange? Try logging in first: https://lostbitcoin.org/guides/remember-exchange-try-logging-in\n"
-                    "- Bought Bitcoin in Canada in 2016–2017? Where it likely went: https://lostbitcoin.org/guides/bought-bitcoin-canada-2016-2017\n"
-                    "- How much Bitcoin is lost forever?: https://lostbitcoin.org/guides/how-much-bitcoin-is-lost-forever\n"
-                    "- Guaranteed Bitcoin recovery is a lie — here's why: https://lostbitcoin.org/guides/bitcoin-recovery-guarantee-scam\n"
-                    "- Executor found crypto on the statements? First steps: https://lostbitcoin.org/guides/executor-finds-crypto-statements\n"
-                    "- Had Bitcoin on Mt. Gox? What happened and what you can still do: https://lostbitcoin.org/guides/mt-gox-era-bitcoin\n"
-                    "- Old wallet software (MultiBit, Electrum, Bitcoin-Qt, Armory) — what you have and what to preserve: https://lostbitcoin.org/guides/multibit-electrum-old-wallet-software\n"
-                    "- Lost or stolen Bitcoin — documenting the loss for tax records (Canada): https://lostbitcoin.org/guides/lost-bitcoin-tax-loss-documentation\n"
-                    "- Missing words from your seed phrase? What's actually possible: https://lostbitcoin.org/guides/partial-seed-phrase-missing-words\n"
-                    "- Sent Bitcoin to the wrong address? What can (and can't) be done: https://lostbitcoin.org/guides/sent-bitcoin-to-wrong-address\n"
+                    + guide_lines +
                     "## Tools\n"
                     "- Is this a Bitcoin recovery scam? Free checker: https://lostbitcoin.org/scam-check\n\n"
                     "## Contact\n"
