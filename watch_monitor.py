@@ -8,10 +8,11 @@ takes a valuation snapshot of each address (balance now, CAD value
 that day, transaction count, most recent activity) using the estate
 valuation engine, compares it with the previous month's snapshot,
 and — when coins moved — queues a plain-English email alert saying
-what changed. Nothing is ever sent automatically: email delivery
-needs Resend, which is a founder-side setup still to do, so alerts
-sit in an outbox table (status "queued") until a sender is wired in
-(see send_queued_alerts).
+what changed. Alerts sit in an outbox table (status "queued") until
+they are sent through Resend (see send_queued_alerts_resend). The
+Resend API key comes from the RESEND_API_KEY environment variable;
+with no key set, alerts stay queued and nothing is sent, so nothing
+can go out before the founder has set Resend up.
 
 Watch-only by design:
   - Inputs are public Bitcoin addresses only. Every address is
@@ -41,10 +42,11 @@ Honesty rules (same as the kit and the guides):
     only — not legal or tax advice. Recovery is never promised.
 
 This module is pure logic plus a small store: it makes no HTTP
-calls of its own — the fetchers are injected (defaulting to the
-real estate_valuation / historical_price functions) so tests can
-stub them. It is NOT wired into app.py. To expose it, one route
-is enough, e.g. in app.py:
+calls of its own except the Resend sender (send_alert_email_resend,
+which posts to api.resend.com) — the fetchers are injected
+(defaulting to the real estate_valuation / historical_price
+functions) so tests can stub them. It is NOT wired into app.py. To
+expose it, one route is enough, e.g. in app.py:
 
     from watch_monitor import add_watch, list_watches, run_monthly_check
     # POST /api/watch/add {"email": ..., "address": ..., "label": ...}
@@ -53,7 +55,11 @@ That wiring is deliberately left undone here — this build is
 dev-only, nothing is deployed, nothing is live, nothing is for sale.
 """
 
+import json
+import os
 import sqlite3
+import urllib.error
+import urllib.request
 import uuid
 from datetime import date, datetime, timezone
 
@@ -76,6 +82,21 @@ MONITOR_CURRENCY = "cad"
 
 def price_label():
     return f"${MONITOR_PRICE_CENTS // 100} {MONITOR_CURRENCY.upper()} per year"
+
+
+# Resend (email delivery for the alert outbox). The API key comes
+# from the environment — RESEND_API_KEY in Railway — and is never
+# stored in code or in the database. Sending is from the verified
+# domain, hello@lostbitcoin.org. The key is "Sending access" only:
+# it can send email and nothing else.
+RESEND_API_URL = "https://api.resend.com/emails"
+RESEND_FROM = "hello@lostbitcoin.org"
+RESEND_ENV_VAR = "RESEND_API_KEY"
+# Resend sits behind Cloudflare, which blocks bare Python clients
+# ("error code: 1010"), so the sender identifies as a browser.
+RESEND_USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 
 
 # ------------------------------------------------------------------ tables
@@ -503,18 +524,92 @@ def list_queued_alerts():
         conn.close()
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        raise RuntimeError("redirect refused, verify the endpoint")
+
+
+def _default_resend_post(url, payload, api_key):
+    """POST one JSON payload to Resend. Returns (status, body dict)."""
+    body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(url, data=body, method="POST")
+    request.add_header("Content-Type", "application/json")
+    request.add_header("Accept", "application/json")
+    request.add_header("User-Agent", RESEND_USER_AGENT)
+    request.add_header("Authorization", f"Bearer {api_key}")
+    try:
+        opener = urllib.request.build_opener(_NoRedirect())
+        with opener.open(request, timeout=30) as response:
+            return response.status, json.loads(
+                response.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        raw = error.read().decode("utf-8", errors="replace")
+        try:
+            detail = json.loads(raw)
+        except json.JSONDecodeError:
+            detail = {"raw": raw}
+        return error.code, detail
+    except (urllib.error.URLError, TimeoutError) as error:
+        raise RuntimeError(f"Could not reach Resend: {error}.") from error
+
+
+def send_alert_email_resend(email, subject, body, *, api_key=None,
+                            _post=None):
+    """
+    Send one alert email through Resend. The API key comes from the
+    RESEND_API_KEY environment variable (set in Railway); pass
+    api_key explicitly only in tests. Sends from hello@lostbitcoin.org.
+    Returns the Resend message id. Raises RuntimeError when the key
+    is missing or Resend refuses the email — send_queued_alerts
+    catches that and leaves the alert queued, so a missing key never
+    crashes the monthly check and never loses an alert.
+    """
+    key = api_key or os.environ.get(RESEND_ENV_VAR)
+    if not key:
+        raise RuntimeError(
+            "RESEND_API_KEY is not set — the alert stays queued "
+            "until Resend is configured.")
+    post = _post or _default_resend_post
+    status, data = post(
+        RESEND_API_URL,
+        {"from": RESEND_FROM, "to": [email],
+         "subject": subject, "text": body},
+        key)
+    if status >= 400:
+        message = ""
+        if isinstance(data, dict):
+            message = data.get("message") or ""
+        raise RuntimeError(
+            f"Resend refused the alert email (HTTP {status})"
+            f"{': ' + message if message else ''}.")
+    if not isinstance(data, dict) or not data.get("id"):
+        raise RuntimeError(
+            "Resend did not return a message id for the alert email.")
+    return data["id"]
+
+
+def send_queued_alerts_resend():
+    """
+    Production entry point: send the queued alerts through Resend.
+    With no RESEND_API_KEY set, nothing is sent and the alerts stay
+    queued — the same graceful behaviour as send_queued_alerts()
+    with no sender. Returns (sent, failed, still_queued).
+    """
+    return send_queued_alerts(send_alert_email_resend)
+
+
 def send_queued_alerts(send_fn=None):
     """
-    Send hook for the alert outbox. RESEND IS NOT WIRED IN YET.
+    Send hook for the alert outbox.
 
     Call with no argument and nothing is sent — the alerts stay
     queued and the count of still-queued alerts is returned, so
-    nothing can be sent by accident before Resend is set up.
-
-    To wire Resend later, pass a function send_fn(email, subject,
-    body) that sends one email and raises on failure; each alert it
-    sends is marked 'sent', each failure stays 'queued' with the
-    failure noted. That one call site is the whole integration.
+    nothing can be sent by accident. To send through Resend, call
+    send_queued_alerts_resend(), or pass a function
+    send_fn(email, subject, body) that sends one email and raises
+    on failure; each alert it sends is marked 'sent', each failure
+    stays 'queued' with the failure noted. That one call site is
+    the whole integration.
     Returns (sent, failed, still_queued).
     """
     queued = list_queued_alerts()
