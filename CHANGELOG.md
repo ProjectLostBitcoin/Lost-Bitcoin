@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-11 — Free executor checklist gets its own page (code side only, NOT deployed)
+
+- New `executor_checklist.py`: `/checklist` renders the approved
+  one-page checklist in the site's midnight-navy/gold style —
+  plain-English intro, a clear download button, and one line
+  pointing onward to the watch-only monitor at `/watch`. Free, no
+  email gate, no payment, no recovery promises, and never a seed
+  phrase / private key / password ask. The approved PDF is served
+  as a plain public file at `/checklist/download`
+  (`checklist/free-executor-checklist.pdf`, byte-identical to the
+  founder-approved render in the goal workspace).
+- `app.py`: `/checklist` and `/checklist/download` routes; the
+  checklist is a free public resource, so it IS in the sitemap
+  and llms.txt (like `/scam-check`), unlike the unlaunched `/kit`
+  and `/watch` pages.
+- `guides.py`: the executor's first steps guide and the
+  watch-only monitor guide now link to `/checklist`.
+- Copy was approved as-is by Mark on 2026-12-11 ("this checklist
+  is really good") and he chose its own page on lostbitcoin.org.
+- Tests: `tests/test_executor_checklist.py` (7 new) — page content
+  and honesty lines, PDF byte-identical to the approved render,
+  live routes, download headers, sitemap/llms listing, guide
+  links.
+
 ## 2026-12-11 — Resend wired into the watch-only monitor (code side only, NOT deployed)
 
 - `watch_monitor.py`: new Resend sender `send_alert_email_resend`
