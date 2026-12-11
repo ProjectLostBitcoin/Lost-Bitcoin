@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-12-11 — Resend wired into the watch-only monitor (code side only, NOT deployed)
+
+- `watch_monitor.py`: new Resend sender `send_alert_email_resend`
+  (email, subject, body) — reads `RESEND_API_KEY` from the
+  environment, posts to `https://api.resend.com/emails` from
+  `hello@lostbitcoin.org`, returns the Resend message id, and raises
+  a plain-English RuntimeError when the key is missing or Resend
+  refuses the email. New production entry point
+  `send_queued_alerts_resend()` wires the sender into the existing
+  `send_queued_alerts` hook: with no key set, nothing is sent and
+  the alerts stay queued, so a missing key never crashes the
+  monthly check and never loses an alert. The sender identifies as
+  a browser user-agent — Resend sits behind Cloudflare, which
+  blocks bare Python clients ("error code: 1010"). No seed phrases,
+  private keys, or passwords anywhere; no recovery promised.
+- Proof the key works: one test email sent through the
+  `custom.resend` connector to the founder (jmwflooring@gmail.com),
+  subject "Lost Bitcoin monitor — test alert", HTTP 200, message id
+  `01a2675b-f0b5-7611-bf96-ec64d07a1496`. The key is "Sending
+  access" only — a harmless `GET /domains` read correctly returns
+  401 "This API key is restricted to only send emails". The
+  connector helper is
+  `~/workspace/custom-connectors/custom.resend/bin/resend.py`
+  (`send` / `list-domains`); the key lives in the vault, never in a
+  file. The first API key was shown once and could not be
+  retrieved; the founder created a second key and re-saved it into
+  the vault, so the stored credential now matches the key that
+  goes into Railway.
+- Tests: 160/160 pass (7 new in `tests/test_watch_monitor.py`:
+  sender needs a key, payload shape, key from environment,
+  refusal raises, missing message id raises, wrapper sends queued
+  alerts, wrapper without a key keeps them queued). All stubbed,
+  no network.
+- Still blocking the monitor going live: the founder pastes
+  `RESEND_API_KEY` into Railway env vars, the deploy (GitHub is
+  unblocked since the Dec 11 deploy landed), and Mark's go-live
+  word. No deploy, no Railway change, and no live-site change in
+  this pass.
+
 ## 2026-12-08 — Watch-only monitor wired into the site in dev (NOT deployed, nothing on sale)
 
 - New module `watch_site.py` (mirrors the estate-kit sales path):
