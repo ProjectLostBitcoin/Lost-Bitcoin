@@ -59,6 +59,7 @@ import exchange_guide
 import estate_kit
 import watch_site
 import watch_monitor
+import executor_checklist
 
 BASE_DIR = Path(__file__).resolve().parent
 REPORTS_DIR = Path(os.environ.get("LOST_BITCOIN_REPORTS_DIR")
@@ -477,6 +478,29 @@ class Handler(BaseHTTPRequestHandler):
                 self._count_view(parsed)
                 self._send_text(200, watch_site.render_product_page(),
                                 "text/html; charset=utf-8")
+            elif parsed.path == "/checklist":
+                # Free executor checklist page — approved copy, its
+                # own page (Mark 2026-12-11). A free public resource,
+                # so it IS in the sitemap and llms.txt, like /scam-check.
+                self._count_view(parsed)
+                self._send_text(200, executor_checklist.render_page(),
+                                "text/html; charset=utf-8")
+            elif parsed.path == "/checklist/download":
+                # The approved checklist PDF, served as a plain public
+                # file — free, no email gate, no payment, no token
+                # (unlike the paid kit download).
+                if not executor_checklist.CHECKLIST_PDF_PATH.exists():
+                    self._send_json(500, {"error": "The checklist file is not available yet."})
+                else:
+                    body = executor_checklist.CHECKLIST_PDF_PATH.read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/pdf")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.send_header("Content-Disposition",
+                                     f'attachment; filename="{executor_checklist.CHECKLIST_PDF_FILENAME}"')
+                    self._security_headers()
+                    self.end_headers()
+                    self.wfile.write(body)
             elif parsed.path == "/api/watch/status":
                 # Paid-return check: has the verified webhook recorded
                 # this Stripe session yet? Never trusts the redirect
@@ -559,7 +583,8 @@ class Handler(BaseHTTPRequestHandler):
                     "- Guides index: https://lostbitcoin.org/guides\n"
                     + guide_lines +
                     "## Tools\n"
-                    "- Is this a Bitcoin recovery scam? Free checker: https://lostbitcoin.org/scam-check\n\n"
+                    "- Is this a Bitcoin recovery scam? Free checker: https://lostbitcoin.org/scam-check\n"
+                    "- Free executor's checklist (one-page printable PDF): https://lostbitcoin.org/checklist\n\n"
                     "## Contact\n"
                     "hello@lostbitcoin.org\n",
                     "text/plain; charset=utf-8")
@@ -578,6 +603,7 @@ class Handler(BaseHTTPRequestHandler):
                     "<url><loc>https://lostbitcoin.org/</loc></url>"
                     "<url><loc>https://lostbitcoin.org/guides</loc></url>"
                     "<url><loc>https://lostbitcoin.org/scam-check</loc></url>"
+                    "<url><loc>https://lostbitcoin.org/checklist</loc></url>"
                     + guide_urls +
                     "<url><loc>https://lostbitcoin.org/privacy</loc></url>"
                     "<url><loc>https://lostbitcoin.org/terms</loc></url>"

@@ -917,6 +917,7 @@ GUIDES = [
 <li>Document what existed — including what cannot be accessed — before memories fade and accounts are closed.</li>
 </ul>
 <p>If you are earlier in this than an executor's first week — a spouse or parent has just died — start with our gentler <a href="https://lostbitcoin.org/guides/spouse-parent-passed-away-bitcoin">first steps for families guide</a> instead. It can wait until you are ready.</p>
+<p><b>Want this as a one-page printable?</b> Our <a href="https://lostbitcoin.org/checklist">free executor's checklist</a> turns the steps above into a single page you can print and tick off — first 72 hours, first week, first month, and the scams to expect. No email needed, no payment.</p>
 """,
         "faq": [
             ("The will mentions Bitcoin but we can't find any. What now?",
@@ -1503,7 +1504,7 @@ GUIDES = [
 </ul>
 <h2>Who it is for</h2>
 <ul>
-<li><b>Executors.</b> You found an address in the estate papers and need to know if anything moves while the estate is being settled — and you need a dated record of the balance. Pair it with our <a href="https://lostbitcoin.org/guides/executor-bitcoin-first-steps">executor's first steps guide</a> and, where a value on the date of death is needed for tax, a Wallet Report with a valuation date. The estate valuation pack turns the same watching into a formal date-of-death valuation for the estate's records.</li>
+<li><b>Executors.</b> You found an address in the estate papers and need to know if anything moves while the estate is being settled — and you need a dated record of the balance. Pair it with our <a href="https://lostbitcoin.org/guides/executor-bitcoin-first-steps">executor's first steps guide</a> and, where a value on the date of death is needed for tax, a Wallet Report with a valuation date. The estate valuation pack turns the same watching into a formal date-of-death valuation for the estate's records. For the first-days order of operations on one printable page, see our <a href="https://lostbitcoin.org/checklist">free executor's checklist</a>.</li>
 <li><b>Families settling an estate.</b> A late relative's known addresses, watched quietly while the paperwork runs its course. Our <a href="https://lostbitcoin.org/guides/leave-bitcoin-instructions-for-family">leaving-instructions guide</a> covers the other half of the job: making sure the next person can find the addresses at all.</li>
 <li><b>Anyone with an old address they care about.</b> An address from years ago that you check \"just in case\" — the monitor does the checking for you.</li>
 <li><b>Anyone keeping records for the estate kit.</b> The kit — our Canadian digital-estate and crypto-inheritance guide — tells you what to write down and where to keep it. The monitor watches what you wrote down.</li>
