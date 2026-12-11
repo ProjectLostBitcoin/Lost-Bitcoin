@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-12-11 — Two new guides for the "lost bitcoin" related searches (code side only, NOT deployed)
+
+- New guide `lost-bitcoin-wallet` ("Lost Bitcoin Wallet: How to Work
+  Out What Happened — and What to Do Next"): hub page for the
+  "lost bitcoin wallet" query. Sorts the four situations the phrase
+  covers (wallet you can't open / wallet or device gone / exchange
+  account / found address with a balance) and links each one to the
+  existing specific guide (wallet.dat, restored-shows-zero,
+  no-seed-phrase, missing words, old software, old laptop, deleted
+  file, hardware wallet, paper wallet, exchange login, Shakepay,
+  Canada 2016–2017, QuadrigaCX / Mt. Gox / defunct exchanges,
+  address-balance, watch-only monitor). Ends with the "what never
+  to do" list and the free-assessment honesty lines.
+- New guide `lost-bitcoin-free` ("Free Ways to Check for Lost
+  Bitcoin — What's Actually Free, and What Isn't"): every genuinely
+  free option — the free assessment, checking an address yourself
+  on a block explorer, the free /scam-check tool, the free
+  executor's checklist at /checklist, and searching your own
+  records — then the paid reports named honestly with their prices
+  (Investigation $9.99, Wallet $4.99/$1.99, AI Guided Next Steps
+  $6.99, monitor $50 CAD/year) and the "free recovery" release-fee
+  trap. No fake-free framing.
+- Targeting note: built for the two real related searches from
+  Google ("lost bitcoin wallet", "lost bitcoin free"). The other
+  related searches (game, Steam, trainer, cracked, factory setup)
+  are a video game of the same name — wrong audience, deliberately
+  not targeted.
+- Tests: `tests/test_lost_bitcoin_search_guides.py` (6 new) — both
+  render and appear in the index, no duplicate slugs, every
+  internal guide link resolves, honesty lines, free guide names
+  the free options and the paid prices.
+
 ## 2026-12-11 — Free executor checklist gets its own page (code side only, NOT deployed)
 
 - New `executor_checklist.py`: `/checklist` renders the approved

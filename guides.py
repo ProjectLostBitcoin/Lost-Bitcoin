@@ -1515,7 +1515,7 @@ GUIDES = [
 <li><b><a href="https://lostbitcoin.org/watch">Give us the addresses and an email on the watch page</a>.</b> The email is only for the snapshots and the alerts — nothing else.</li>
 <li><b>That is all.</b> The first snapshot arrives with the next monthly run, and the alerts start the moment anything moves.</li>
 </ul>
-<p>One honest note: the watching and the monthly snapshots are ready; the email alerts are the last piece being connected. If you sign up before that piece is live, your watches still run and your snapshots still build — the alert emails start as soon as the email connection is on. We would rather tell you that now than let you find out later.</p>
+<p>One honest note: the watching, the monthly snapshots, and the email alerts are all live. Your watches run, your snapshots build, and the alert emails go out the moment anything moves.</p>
 <div class="warn"><p><b>Watching never needs your keys.</b> If any service offering \"monitoring\" or \"protection\" asks for a seed phrase, a private key, or a wallet password, it is a scam — full stop. A balance check needs only the public address, and so does our monitor. Run any such message through our free <a href="https://lostbitcoin.org/scam-check">scam checker</a> first.</p></div>
 <h2>The short version</h2>
 <ul>
@@ -1534,7 +1534,110 @@ GUIDES = [
             ("Can the monitor help me recover Bitcoin I lost access to?",
              "No. Watching is read-only: it cannot move, spend, or recover coins, and it cannot find addresses you do not already have. If you have lost access, the free assessment is the right starting point — it works from evidence and will tell you plainly when nothing can be recovered."),
             ("How does the $50 a year work?",
-             "One payment of $50 CAD covers a full year: every address on your watch list, a monthly snapshot of each one, and an email alert whenever coins move in or out. There is no monthly billing and no per-address charge. The email alerts are the last piece being connected — your watches and snapshots run from day one, and the alerts start as soon as the email connection is on."),
+             "One payment of $50 CAD covers a full year: every address on your watch list, a monthly snapshot of each one, and an email alert whenever coins move in or out. There is no monthly billing and no per-address charge. The email alerts are live — your watches, snapshots, and alerts all run from day one."),
+        ],
+    },
+    {
+        "slug": "lost-bitcoin-wallet",
+        "title": "Lost Bitcoin Wallet: How to Work Out What Happened — and What to Do Next",
+        "description": "Lost your Bitcoin wallet? First work out which situation you're in — a wallet you can't open, a device that's gone, or coins that moved. The calm, plain-English paths to each answer, with links to the detailed guides.",
+        "dek": "You typed \"lost bitcoin wallet\" into a search box, and here you are — probably worried, possibly in a hurry, and almost certainly unsure which of several very different problems you actually have. Slow down for one minute. \"Lost wallet\" covers at least four different situations, and each one has a different answer. This page sorts them out and points you at the right next step for yours — nothing here asks for a seed phrase, a private key, or a password, and nothing here is for sale until there is a real lead to investigate.",
+        "body": """
+<h2>First, the one idea that sorts everything out</h2>
+<p>Bitcoin does not live inside a wallet. It lives on the public blockchain — a public record anyone can look at — and a wallet is simply the thing that holds the keys to move it. So when people say they "lost a Bitcoin wallet," they usually mean one of four very different things, and the answer depends entirely on which one you are in:</p>
+<ul>
+<li><b>You have the wallet but can't open it.</b> A wallet file on an old computer and a forgotten password, or a wallet app and a lost seed phrase.</li>
+<li><b>The wallet itself is gone.</b> The laptop was wiped, sold, or recycled; the phone was lost; the file was deleted; the hardware wallet is broken.</li>
+<li><b>The "wallet" was an exchange account.</b> The Bitcoin was never in a wallet you controlled — it sat on an exchange like Coinbase, Kraken, Shakepay, or QuadrigaCX.</li>
+<li><b>You found an address with a balance, but no wallet.</b> An address in an old email, a screenshot, or a notebook — and no idea which wallet it belonged to.</li>
+</ul>
+<p>Work out which of those you are before doing anything else. The wrong first step in one situation is the right first step in another — and the most expensive mistakes happen when people act before they know which problem they have.</p>
+<h2>If you have the wallet but can't open it</h2>
+<p>This is the most common case, and the starting rule is the same in all its versions: <b>preserve the wallet before you experiment on it.</b> Copy any wallet file twice, to two separate places, and work on copies from then on. Write password guesses down on paper instead of typing them into the only copy. And never send the file — or your guesses — to anyone who offers to open it.</p>
+<ul>
+<li><b>Found a wallet.dat file but forgot the password:</b> our <a href="/guides/wallet-dat-forgot-password">wallet.dat guide</a> covers what to do — and what never to do — with the only copy.</li>
+<li><b>Restored the wallet from its seed phrase and it shows zero:</b> that usually means the wallet is looking at the wrong addresses, not that the coins are gone. The four causes, in order, are in our <a href="/guides/restored-bitcoin-wallet-shows-zero">restored-wallet-shows-zero guide</a>.</li>
+<li><b>No seed phrase at all:</b> that is not automatically the end — wallet files, hardware devices, and exchange accounts are separate routes. Our <a href="/guides/bitcoin-wallet-recovery-without-seed-phrase">recovery-without-a-seed-phrase guide</a> sorts the six situations honestly.</li>
+<li><b>Most of the seed phrase survived, but a word or two is missing:</b> the maths decides this one, and it is sometimes good news. See our <a href="/guides/partial-seed-phrase-missing-words">missing-words guide</a>.</li>
+<li><b>An old wallet program — MultiBit, Electrum, Bitcoin-Qt, Armory:</b> the files tell you which wallet you have and where its backups hide. Our <a href="/guides/multibit-electrum-old-wallet-software">old wallet software guide</a> walks through each one.</li>
+</ul>
+<h2>If the wallet or the device is gone</h2>
+<p>When the wallet itself is missing, the question changes from "how do I open it?" to "what survived somewhere else?" — because the trail usually runs through records, not the device.</p>
+<ul>
+<li><b>An old laptop that might hold a wallet:</b> don't wipe it, reset it, or recycle it — read our <a href="/guides/old-laptop-lost-bitcoin">old laptop guide</a> first.</li>
+<li><b>A wallet file that was deleted:</b> deletion is not always the end, but the next steps are time-sensitive. Our <a href="/guides/deleted-bitcoin-wallet-file-hard-drive">deleted wallet file guide</a> covers what can still be done.</li>
+<li><b>A hardware wallet you found, with no PIN:</b> do not guess the PIN — a few wrong tries wipes the device. Our <a href="/guides/found-hardware-wallet-pin">found hardware wallet guide</a> explains why, and where the real backup is.</li>
+<li><b>A hardware wallet that is broken:</b> a dead device is not necessarily a dead wallet. Our <a href="/guides/broken-hardware-wallet-recovery">broken hardware wallet guide</a> covers what to check before giving up.</li>
+<li><b>A paper wallet — a printed private key or QR code:</b> that paper is the wallet, so handle it like cash and never photograph it. Our <a href="/guides/found-paper-wallet-private-key">paper wallet guide</a> covers what to do with it.</li>
+</ul>
+<h2>If it was on an exchange</h2>
+<p>If the Bitcoin was bought on an exchange, there may never have been a wallet of yours at all — the exchange held the coins, and you held a login. That is often good news: logins can be recovered.</p>
+<ul>
+<li><b>You remember the exchange:</b> try logging in before anything else — the coins may simply be sitting there. Our <a href="/guides/remember-exchange-try-logging-in">exchange login guide</a> covers safe sign-in, password resets, and 2FA lockouts.</li>
+<li><b>You bought on Shakepay:</b> the deposit address in the app is Shakepay's, not yours — the address that matters is in a past send. Our <a href="/guides/shakepay-find-your-bitcoin-address">Shakepay guide</a> shows where to find it.</li>
+<li><b>You bought in Canada in 2016–2017:</b> a short list of exchanges, ATMs, and marketplaces handled almost everyone. Our <a href="/guides/bought-bitcoin-canada-2016-2017">Canada 2016–2017 guide</a> narrows it down.</li>
+<li><b>The exchange is gone:</b> QuadrigaCX, Mt. Gox, Einstein, and others each have their own story — and their own honest limits. Our <a href="/guides/quadrigacx-lost-bitcoin">QuadrigaCX guide</a>, <a href="/guides/mt-gox-era-bitcoin">Mt. Gox guide</a>, and <a href="/guides/defunct-bitcoin-exchanges-claims-status">defunct exchanges guide</a> cover them.</li>
+</ul>
+<h2>If you found an address with a balance</h2>
+<p>An address with a balance is a lead, not a conclusion. A balance on the public blockchain proves the coins exist at that address — it never proves they are yours, and it never proves you can access them. Before you conclude anything, read our <a href="/guides/bitcoin-address-balance-access">address-shows-a-balance guide</a>: it explains the difference between seeing Bitcoin and being able to spend it, and the trap of "recovery" services that show you a public balance and charge a fee to "release" it. If the address turns out to matter to you, a Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents its full public history in plain English — and our <a href="/guides/watch-only-bitcoin-monitor">watch-only monitor</a> ($50 CAD a year) will email you if the coins ever move.</p>
+<h2>What never to do, in any of these situations</h2>
+<ul>
+<li><b>Never share a seed phrase, private key, or wallet password with anyone</b> — not a "recovery service," not a support agent, not us. We will never ask for them, and anyone who does is trying to steal the wallet.</li>
+<li><b>Never type a seed phrase into a website</b> — no "validator," no "sync tool," no chat window. Anything typed into a website must be assumed stolen.</li>
+<li><b>Never pay an upfront "release," "unlock," or "tax" fee</b> to free Bitcoin someone claims to have found. There is nothing to release; the fee is the scam.</li>
+<li><b>Never let anyone remote into your computer</b> to "fix" a wallet. No legitimate helper needs to drive your machine.</li>
+<li><b>Never experiment on the only copy</b> of a wallet file or device. Copies first, always.</li>
+<li><b>Never act on a DM.</b> No legitimate service contacts you first about your Bitcoin — if they did, they found you because you posted about losing it, and that is exactly who scammers look for.</li>
+</ul>
+<p>If a message you received trips any of those, paste it into our free <a href="/scam-check">scam checker</a> before replying — it runs in your browser and nothing you paste is sent or stored.</p>
+<h2>What a check can honestly tell you</h2>
+<p>Start with our free assessment: it organizes what you remember — an old exchange, a device, a wallet file, an address, a date — and checks any address against the public blockchain, then tells you in plain English what is CONFIRMED, what is a STRONG POSSIBILITY, what is a POSSIBLE LEAD, and what is honestly UNKNOWN. A full Investigation Report ($9.99) is only offered when a credible lead is found. A Wallet Report ($4.99) documents what a single address shows. The $6.99 AI-guided walkthrough talks you through the next steps — again, only when there is a real lead. Recovery is never guaranteed, and if the honest answer is "we can't find anything," that answer comes from the free assessment, not from a purchase. Our <a href="/guides/when-we-refuse-your-money">when we will refuse your money</a> page lists every situation where we will not take your money at all.</p>
+""",
+        "faq": [
+            ("I lost my Bitcoin wallet. Is the Bitcoin gone forever?",
+             "Not necessarily — and not knowing is not the same as gone. Whether anything is reachable depends on what survived: a wallet file, a backup, a device, an exchange account, or an address in your records. Coins live on the public blockchain, not in the wallet, so the question is always what else exists. An honest check classifies each finding as CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — and if the keys really are gone, it says so instead of selling hope."),
+            ("I don't remember which wallet I used. Where do I start?",
+             "With records, not guesses. Search old email for exchange names and purchase confirmations, check bank statements for transfers to exchanges, and look at any old device before wiping it. One confirmation email or one address found in your records can identify the wallet type and era — and that is usually enough to know which guide on this page is yours."),
+            ("Someone is offering to recover my wallet for a fee. Should I pay?",
+             "No — not before you have checked them against the red flags. No legitimate service contacts you first, guarantees recovery, asks for a seed phrase or wallet file, or charges an upfront 'release' fee. Run their message through our free scam checker and read the 9 Red Flags guide before paying anyone in this space — including us."),
+        ],
+    },
+    {
+        "slug": "lost-bitcoin-free",
+        "title": "Free Ways to Check for Lost Bitcoin — What's Actually Free, and What Isn't",
+        "description": "Looking for a free way to check for lost Bitcoin? Every genuinely free option: the free assessment, the free scam checker, the free executor checklist, and checking an address yourself — plus what the paid reports add, in the open.",
+        "dek": "You searched for a free way to check for lost Bitcoin, and the honest answer is that the most useful checks really are free — and the ones that aren't are clearly priced before you pay anything. This page lists every genuinely free option we offer, what each one can and can't tell you, and exactly where the paid reports begin, so you can check as much as possible without spending a cent.",
+        "body": """
+<h2>Free check 1: the free assessment</h2>
+<p>The most useful free check is the one on this site. Our <a href="https://lostbitcoin.org/">free assessment</a> takes what you remember — an old exchange, a device, a wallet file, an address, a date — organizes it into one investigation record, and checks any address against the public blockchain: has it ever been used, what moved through it, and does it hold a balance today? Everything found is classified honestly, in plain language: CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN. There is no card, no signup wall, and no charge at any point — a paid report is only offered afterwards, and only when the assessment finds a credible lead. If there is no lead, you pay nothing and still leave knowing where you stand. Read why it is free, in full, in our <a href="/guides/why-bitcoin-assessment-is-free">why the assessment is free guide</a>.</p>
+<h2>Free check 2: look an address up yourself</h2>
+<p>A Bitcoin address is public information, and checking one is free — no account, no permission, no fee. Paste the address (a string starting with 1, 3, or bc1q) into any public block explorer and you will see its complete history: when it was first and last used, how much it received and sent in total, and what it holds now. That is the same public record every service in this space starts from — including us. Two honest limits: a balance proves the coins exist, never who owns them; and an address can only be checked if you have one. If you do not have an address yet, the search for one starts in your own records — see free check 5 below. And never "check" by typing a seed phrase or password into any website: that is not a check, it is how wallets get emptied.</p>
+<h2>Free check 3: the scam checker</h2>
+<p>If someone is already offering to recover your Bitcoin — by DM, email, or a website — paste their message into our free <a href="/scam-check">scam checker</a> before you reply. It scans for the classic recovery-scam patterns (seed-phrase asks, release fees, guaranteed recovery, fake official authority) and tells you what was flagged and why. It runs entirely in your browser, and what you paste is never sent or stored anywhere. One critical flag — a seed-phrase ask, a private-key ask, a "release fee" — is enough on its own: stop, do not pay, do not reply. The full breakdown is in our <a href="/guides/bitcoin-recovery-service-scams">9 Red Flags guide</a>.</p>
+<h2>Free check 4: the executor's checklist</h2>
+<p>If you are settling an estate that may include Bitcoin, our <a href="https://lostbitcoin.org/checklist">free executor's checklist</a> is a one-page printable: first 72 hours, first week, first month, and the scams to expect. No email needed, no payment, no account. It is deliberately short — the detailed steps are in our <a href="/guides/executor-bitcoin-first-steps">executor's first steps guide</a> — and it points onward to the monitor and the valuation help an estate's accountant usually needs.</p>
+<h2>Free check 5: search your own records</h2>
+<p>The search itself costs nothing but time, and it is where most leads actually come from. Search every old mailbox for exchange names (Coinbase, Kraken, QuadrigaCX, Coinsquare, Newton, Shakepay) and for "purchase confirmation" and "withdrawal." Check bank and card statements for transfers to an exchange — a transfer names the company and the date, even years later. Look at old devices before wiping them. Our <a href="/guides/did-i-ever-have-bitcoin">did-I-ever-have-Bitcoin guide</a> and <a href="/guides/bought-bitcoin-years-ago-where-to-start">where to start guide</a> walk through this search step by step, and our <a href="/guides/bitcoin-purchase-confirmation-email">purchase-confirmation-email guide</a> explains what a single old email can prove.</p>
+<h2>What the paid reports add — and what they don't</h2>
+<p>Free checks can tell you whether a lead exists and what an address holds. The paid reports exist for the next step: documentation and guidance, in writing, when there is something real to document.</p>
+<ul>
+<li><b>Investigation Report — $9.99.</b> A written investigation of a credible lead: records, devices, and blockchain evidence, classified CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN, with the next steps that follow. Only offered when the free assessment finds a credible lead — if there is none, no offer appears at all, and checkout refuses one if it is attempted.</li>
+<li><b>Wallet Report — $4.99 for the first address, $1.99 for each additional address.</b> One address's complete public history, written up in plain English — including, if you choose a date, its balance and Canadian-dollar value on that date, which estates use for date-of-death records.</li>
+<li><b>AI Guided Next Steps — $6.99.</b> A guided walkthrough of the next steps for a real lead. Like the Investigation Report, it is gated to cases with a lead.</li>
+<li><b>Watch-only monitor — $50 CAD a year.</b> Watches the public addresses you give it, sends a monthly snapshot of each one, and emails you the moment coins move. No seed phrases, no keys, no passwords — watching a public address needs nothing secret.</li>
+</ul>
+<p>What none of them can do is open a wallet, reset a password, or move coins — and none of them guarantees recovery. The full list of situations where we will not take your money at all is published on our <a href="/guides/when-we-refuse-your-money">when we will refuse your money</a> page, and it is enforced by the site, not just promised in words.</p>
+<div class="warn"><p><b>Beware "free recovery" that isn't.</b> The most common trap aimed at people searching for a free check is the service that finds your Bitcoin for free — then charges a "release," "unlock," or "tax" fee to hand it over, or asks for your seed phrase to "verify" it. There is nothing to release, and no legitimate service needs your keys to tell you what an address holds. Free means free: no fee at the end, no keys asked for, no DM that found you first.</p></div>
+<h2>The honest limit of "free"</h2>
+<p>Free checks can tell you whether a lead exists, what an address holds, and whether a message is a scam. They cannot open a wallet, reset a password, or move coins — and if the keys are truly gone, no free tool, and no paid one, changes that. What you get for free is the truth about where you stand, which is the thing most worth having before you spend anything at all.</p>
+""",
+        "faq": [
+            ("Is the free assessment really free, or is there a catch?",
+             "It is free. No card is asked for before it, and if it finds no credible lead, no paid report is offered at all — checkout refuses one if it is attempted. The reason is published in full on our why-the-assessment-is-free page: charging someone to hear 'there is nothing here' would be wrong, and it is exactly what the scam services do in reverse."),
+            ("Can I check a Bitcoin address for free without signing up anywhere?",
+             "Yes. A Bitcoin address is public — paste it into any public block explorer and you will see its full history and balance, with no account and no fee. An address is safe to share and safe to check. What is never safe to share is a seed phrase, a private key, or a wallet password — and no website needs those to check an address."),
+            ("A 'free recovery service' found my Bitcoin and wants a fee to release it. Is that real?",
+             "No. Locating a public balance is free and instant — anyone can do it — and it proves nothing about access. The fee is the product being sold. Real recovered money never needs a toll booth, and no legitimate service asks for a seed phrase or charges a 'release,' 'unlock,' or 'tax' fee. Paste their message into our free scam checker before replying."),
         ],
     },
 ]
