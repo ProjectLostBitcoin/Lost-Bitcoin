@@ -1091,6 +1091,451 @@ GUIDES = [
              "Do not choose from history at all — that is the trap. Go back to the source: the recipient, the exchange deposit screen, or your own receive screen, and compare the full address character by character, especially the middle, which is where look-alikes differ. Save the verified address in your wallet address book so future sends never depend on copying from history again."),
         ],
     },
+    {
+        "slug": "defunct-bitcoin-exchanges-claims-status",
+        "title": "Your Bitcoin Exchange Is Gone: Where Claims Actually Stand (Checked December 2026)",
+        "description": "Mt. Gox, QuadrigaCX, FTX, Cryptopia, Bittrex, BTC-e, Einstein Exchange, LocalBitcoins — which dead exchanges still have a claims or withdrawal route, which don't, and how to tell a real process from a scam.",
+        "dek": "\"The exchange is gone\" is not one situation — it is four. Some dead exchanges have a trustee still paying people. Some have a liquidator and a shrinking window. One closed years ago but still lets old customers withdraw. And for some, no claims process exists at all, and anyone offering to get your coins back for a fee is lying. This page sorts the big names into those four boxes, checked December 2026, with the official channel for each.",
+        "body": """
+<h2>First: which of the four situations are you in?</h2>
+<ul>
+<li><b>A trustee or liquidator is paying</b> — Mt. Gox, QuadrigaCX, FTX, Cryptopia. There is a real process, with deadlines and paperwork. Your job is to be in it, through the official channel only.</li>
+<li><b>A liquidator, with a shrinking window</b> — the Bittrex Global entities. Balances may still be withdrawable, but fees and closed windows mean waiting costs money.</li>
+<li><b>Closed, but withdrawals still open</b> — LocalBitcoins. The business ended; leftover balances can still be withdrawn by old account holders.</li>
+<li><b>No process exists</b> — BTC-e/WEX and Einstein Exchange. Preserve your records, document what happened, and treat every \"recovery\" offer as a scam, because there is nobody legitimate to recover from.</li>
+</ul>
+<h2>Mt. Gox (collapsed February 2014) — trustee paying, deadline moved to 2027</h2>
+<p>The rehabilitation trustee (Nobuaki Kobayashi) has been repaying creditors in Bitcoin, Bitcoin Cash, and cash. In a notice dated 16 October 2026, with the court's permission, the deadline for the base, early lump-sum, and intermediate repayments moved from 31 October 2026 to <b>31 October 2027 (Japan time)</b>, because many creditors have not completed the required procedures and others ran into problems during repayment. The trustee says repayments are largely complete for creditors who finished the steps without problems. Official channel only: <b>mtgox.com</b> and <b>claims.mtgox.com</b> — the trustee has warned repeatedly about fake Mt. Gox sites and emails, so type the address yourself and never arrive from a link someone sent you. Our <a href="/guides/mt-gox-era-bitcoin">Mt. Gox era guide</a> covers the records side.</p>
+<h2>QuadrigaCX (Canada, shut down 2019) — trustee paying</h2>
+<p>Canada's best-known collapse is still paying out through the EY-monitored bankruptcy process: a second interim dividend was declared in September 2026, with payments starting 2 November 2026, bringing total distributions so far to about 16.3 cents on the dollar, with a final distribution still to come. If QuadrigaCX is your exchange, start with our dedicated <a href="/guides/quadrigacx-lost-bitcoin">QuadrigaCX guide</a> — it is kept current against EY's own notices.</p>
+<h2>FTX (collapsed November 2022) — distributions ongoing, paid in 2022 dollars</h2>
+<p>FTX's Chapter 11 plan has paid five distribution rounds through 31 July 2026. Two things people misunderstand: recoveries above 100% are percentages of allowed claims converted to US dollars at <b>11 November 2022 petition-date prices</b> (Bitcoin at $16,871.63 in the court table) — so \"105%\" is 2022 dollars, not your coins back. And there is a clock: FTX's own Distributions Dashboard FAQs state that a holder of an Allowed Claim who does not successfully onboard with a distribution service provider <b>within six months from the 31 July 2026 distribution date may forfeit</b> their distributions. FTX states no calendar date for that window; by count it lands around the end of January 2027. Official channels: <b>claims.ftx.com</b> and the Kroll case site. FTT token holders receive no recovery under the plan.</p>
+<h2>Cryptopia (New Zealand, hacked January 2019) — distributions started, liquidation ongoing</h2>
+<p>Cryptopia's liquidators (David Ruscoe and Malcolm Russell Moore of Grant Thornton New Zealand) began the first distributions in December 2024, returning Bitcoin and Dogecoin to more than 10,000 verified account holders. The liquidation is not finished: Grant Thornton's 15th liquidators' report (12 June 2026) and its May 2026 claimant update describe ongoing High Court applications about late and incomplete claims (the final cut-off was 30 September 2025), unclaimed trust assets, and how to complete distributions and wind the trusts up. Official channel: <b>Grant Thornton New Zealand's Cryptopia pages</b> — go there directly, not through anyone who contacts you.</p>
+<h2>Bittrex — three separate estates; do not merge them</h2>
+<ul>
+<li><b>Bittrex Inc. (US)</b> went through Chapter 11 in Delaware (filed May 2023). The claims deadline was 31 August 2023, and the confirmed liquidation plan let customers with allowed claims withdraw crypto held at the filing date, subject to identity and legal checks. Notices run through the claims agent, Omni Agent Solutions.</li>
+<li><b>Bittrex Global GmbH (Liechtenstein)</b> is in liquidation, and withdrawals were re-enabled by the liquidator — but since <b>1 September 2026, a monthly default fee of 5.5% per asset (minimum $175 per asset per month)</b> is deducted from remaining balances. If you still have a balance there, waiting is expensive. Official site: <b>bittrexglobal.com</b>.</li>
+<li><b>Bittrex Global (Bermuda) Ltd.</b> — the final dividend window closed 7 April 2025, and in a 3 December 2026 update the company states it has <b>ceased operations and is no longer accepting support requests</b>; inquiries go to the Joint Liquidators through their creditor portal. The same official page warns: the real Bittrex never DMs first on Telegram and only emails from @bittrex.li, @bittrex.bm, @bittrexglobal.com, or @bittrex.com addresses.</li>
+</ul>
+<h2>LocalBitcoins (closed February 2023) — the happy case</h2>
+<p>LocalBitcoins ended trading in February 2023, but its official site remains up for old accounts: the homepage confirms it has ceased all services and offers a \"log in to access your old account\" route. The operator's FAQ and fees pages (as described in October–November 2026) say old account holders can complete identity verification and withdraw their full balance to a personal wallet, with a standard network fee and no maintenance fee since 1 July 2025. Closed does not always mean gone — if you ever traded there, it is worth checking for a leftover balance, on the official site only: <b>localbitcoins.com</b>.</p>
+<h2>BTC-e / WEX (seized July 2017) — no customer claims process</h2>
+<p>US authorities seized BTC-e in July 2017. Its successor, WEX, promised repayment through tokens, froze withdrawals in July 2018, and closed later that year. No trustee or liquidator claims process for customers exists in any source we can find. A US civil forfeiture case filed in 2025 over BTC-e operating-wallet assets is the government seeking forfeiture — it is not a customer repayment scheme, and anyone presenting it as one is misleading you. Honest line: preserve your records, and treat any offer to recover BTC-e funds for a fee as a scam.</p>
+<h2>Einstein Exchange (Vancouver, seized November 2019) — receiver found almost nothing</h2>
+<p>Einstein Exchange is the Canadian cautionary tale. The BC Securities Commission had an interim receiver (Grant Thornton) appointed on 1 November 2019; the receiver reported the group held <b>less than $45,000 in cash and cryptocurrency</b> against customer liabilities reported at more than US$18 million, and the Einstein corporations were dissolved in 2020 with no assets. The BCSC later announced the sole director admitted responsibility for the companies' fraud and agreed to pay the BCSC $1 million — a regulatory penalty, not a customer repayment fund. No ongoing distribution process exists. For Einstein customers, the realistic work is documentation: records for tax and estate files, and an honest classification of what can still be proven.</p>
+<h2>What to preserve, whichever box you are in</h2>
+<ul>
+<li>Account and purchase emails, deposit and withdrawal notices, and any claim IDs or creditor codes.</li>
+<li>Bank and card statements showing transfers to the exchange — they name the company and the dates.</li>
+<li>Screenshots of balances and account pages, if you have them, plus any tax slips or returns that mention the account.</li>
+<li>For estates: keep the deceased's email and devices intact. Exchange accounts are usually found through email long before any trustee writes to the family.</li>
+</ul>
+<div class="warn"><p><b>Dead exchanges attract live scams.</b> Fake \"claims agents,\" look-alike trustee websites, and \"release fees\" target exactly the people on this page. Real processes never DM you first, never charge a fee to release your own distribution, and never ask for a seed phrase, private key, or wallet password. <b>We never ask for those either.</b> Run any pitch through our free <a href="/scam-check">scam checker</a> and read the <a href="/guides/bitcoin-recovery-service-scams">9 Red Flags guide</a> before paying anyone — including us. Our <a href="/guides/when-we-refuse-your-money">when-we-refuse-your-money page</a> explains what we will not take money for.</p></div>
+<h2>Where Lost Bitcoin fits — and where it doesn't</h2>
+<p>We do not file claims for anyone, and we cannot recover coins from a dead exchange. What an investigation does: work out from your records which exchange and era you are actually dealing with, document any public addresses and balances, and classify the lead honestly — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN. An Investigation Report ($9.99) is only offered when a credible lead exists; a Wallet Report ($4.99) documents a single address. If your exchange is in the \"no process\" box, that written record is often the most useful thing left to have — for taxes, for an estate file, or simply for a straight answer.</p>
+""",
+        "faq": [
+            ("My exchange shut down years ago. Is it automatically too late?",
+             "No — it depends which exchange. Mt. Gox, QuadrigaCX, FTX, and Cryptopia all have live processes with deadlines; LocalBitcoins still allows old-account withdrawals. BTC-e/WEX and Einstein Exchange have no customer process at all. The exchange's name and era decide everything, which is why records come first."),
+            ("Someone emailed me saying they can release my Mt. Gox / FTX / QuadrigaCX money for a fee. Real?",
+             "No. Real trustees and liquidators do not charge release fees, do not DM or email you out of nowhere with offers, and publish everything on their official sites. Type the official address yourself (mtgox.com, claims.ftx.com, the EY QuadrigaCX page, Grant Thornton NZ) and ignore anyone who contacted you first."),
+            ("I only remember buying Bitcoin \"somewhere\" around 2016. Where do I start?",
+             "With the trail, not the exchange's website: old email (search for purchase confirmations and exchange names), bank statements showing transfers out, and tax records. Those records usually name the exchange and the dates — and the dates decide which claims process, if any, you belong in. That identification work is exactly what the free assessment is for."),
+        ],
+    },
+    {
+        "slug": "exchange-deceased-account-process-canada",
+        "title": "Exchange Account After a Death: The Executor's Process, Exchange by Exchange (Canada)",
+        "description": "The deceased held Bitcoin on an exchange — Shakepay, Bitbuy, Newton, NDAX, Wealthsimple, Coinbase, or Kraken. What each exchange asks for, how to start the claim, how long it takes, and what to do when the exchange publishes no process at all.",
+        "dek": "When Bitcoin sits on an exchange, the exchange holds the keys — and that is good news for an executor. There is no password to guess and no seed phrase to find. There is a process: a death certificate, proof you are the executor, your ID, and a form or an email. This guide walks through it exchange by exchange, Canada-first, checked December 2026 — including the two big Canadian platforms that publish no process at all, and what to do about them. General information, not legal advice; your estate lawyer and accountant handle the specifics of your case.",
+        "body": """
+<h2>The one idea that changes everything</h2>
+<p>Exchange-held Bitcoin is the easiest kind of crypto for an executor to deal with, because the exchange is a company with a process — the same way a bank is. The exchange holds the private keys; the estate holds the paperwork. So the work is not technical. It is: notify the exchange, prove the death, prove you are the executor, and follow their deceased-account process to a transfer or a liquidation. Do <b>not</b> log in as the deceased, reset their password, or move coins quietly. That breaches the exchange's terms, can freeze the account in a worse state, and can complicate the estate's position. Notify first, and let the process run. The account is normally frozen the moment the exchange is told — that is protection, not a problem.</p>
+<h2>The document pack: assemble once, send everywhere</h2>
+<p>Every exchange on this page asks for the same core documents, with small variations. Assemble the pack once and you can work through several exchanges without starting over:</p>
+<ul>
+<li><b>Death certificate</b> — a certified or notarized copy, not a funeral-home certificate (Kraken says so explicitly, and other exchanges apply the same standard). Get several copies: the CRA, the bank, the court, and each exchange all want one.</li>
+<li><b>Proof of your authority</b> — the grant of probate, or in Ontario the Certificate of Appointment of Estate Trustee; in Quebec, the liquidator's appointment. If there is no will, the court-appointed administrator's letters serve the same role.</li>
+<li><b>The will</b> — the document that names you executor, where one exists.</li>
+<li><b>Your government-issued photo ID</b> — current, and matching the name on the authority document.</li>
+<li><b>The account details, if you know them</b> — the email address the deceased used for the account, and any statements or purchase emails. Found in their email and bank records, never by logging in. Our <a href="https://lostbitcoin.org/guides/executor-finds-crypto-statements">executor statements guide</a> covers reading those records as leads.</li>
+<li><b>Your own account at the same exchange</b> — Coinbase requires the claim to be filed from the claimant's own Coinbase account, so you may need to open one.</li>
+</ul>
+<p>A death certificate alone is almost never enough. Authority is the gate: the exchange needs a court-backed reason to believe you — not just a relative — are the person entitled to act. And be ready for the slow part to be probate, not the exchange: the court document can take months to obtain, and no exchange process starts properly without it.</p>
+<h2>Bitbuy — publishes the process, by email</h2>
+<p>Bitbuy's support page ("What happens if I pass away?") is the clearest of the Canadian exchanges. The executor emails <b>service@bitbuy.zendesk.com</b> with three attachments: proof of executor (letters probate or certificate of appointment), a notarized death certificate, and a picture of the executor's Canadian photo ID. Bitbuy says it may ask for additional KYC or supporting documents after review. The exchange supports both cash distribution to the estate bank account and, on a documented executor request, an in-kind transfer to an estate-controlled wallet — which matters if the beneficiaries want to hold the coins rather than sell them.</p>
+<h2>Coinsquare — same three documents, by support ticket</h2>
+<p>Coinsquare's support page ("What happens if I pass away?") asks for the identical pack: proof of executor (letters probate or certificate of appointment), a notarized death certificate, and a picture of the executor's Canadian photo ID — submitted by opening a ticket with their support team. As with Bitbuy, expect a request for additional KYC or supporting documentation after the first review.</p>
+<h2>Wealthsimple Crypto — one bereavement intake, cash out</h2>
+<p>Wealthsimple's Help Centre ("What happens to a deceased person's account?") runs a single bereavement intake covering Cash, Trade, Managed, and Crypto together. It requires a notarized death certificate, the grant of probate where applicable, and the will appointing the executor. One difference to plan around: as documented in 2026, the workflow liquidates the crypto positions and distributes cash to the estate — no in-kind transfer of coins to an estate wallet is documented. If the beneficiaries wanted to keep the Bitcoin itself, that is a conversation to have with the estate's lawyer before the liquidation happens, because it cannot easily be undone.</p>
+<h2>Newton — death certificate, probate, executor documents</h2>
+<p>Newton (Newton Crypto Ltd., a CSA-registered restricted dealer) accepts a death certificate, probate where the will is non-holograph or contested, and executor authority documents. The pattern matches the other Canadian platforms: notify support, submit the pack, the account is disabled on receipt of the documents, and the estate-administration team handles the disposition.</p>
+<h2>Shakepay — no published process; go through support chat</h2>
+<p>Shakepay publishes no deceased-account page we could find, and that is itself the information: there is no form to fill in, so the route is Shakepay's support chat (in the app, or on their Help Centre website). Have the standard pack ready — death certificate, probate, and your ID — because the same documents other Canadian exchanges ask for are what their team will need to verify. Two warnings specific to Shakepay: it offers <b>no phone support</b> — its own help page says so, and says it will never ask you to call. Search results full of "Shakepay support" phone numbers are not Shakepay. Never call a number from a search result, and never hand documents to anyone who contacted you first.</p>
+<h2>NDAX — no published process; one useful exception</h2>
+<p>NDAX likewise publishes no deceased-account page. For an individual account, contact support and ask for the estate process, with the standard pack ready. But NDAX's User Agreement contains one genuine exception worth knowing: <b>joint accounts carry a right of survivorship</b> — on one joint holder's death, the balance passes to the surviving joint holder, and NDAX's obligations continue to them. If the deceased held a joint NDAX account, the surviving holder is the route, not the estate process. (No other exchange on this page offers a beneficiary designation — Coinbase and Kraken both say so explicitly — so a joint account is the closest thing to a built-in transfer that exists here.)</p>
+<h2>Coinbase — Executor Services form, from your own account</h2>
+<p>Coinbase runs the most documented process of the international exchanges, through its <b>Executor Services</b> form. The claimant signs in to — or creates — their own Coinbase account and files from there, never from the deceased's account. Coinbase asks for: the death certificate; probate documents (letters testamentary, letters of administration, or a small-estate affidavit where applicable); a current government-issued photo ID for each person named in those documents; and a signed letter directing Coinbase where to transfer the assets, naming the destination Coinbase account and its email address. Coinbase says it does not currently support naming a beneficiary on individual accounts — ownership transfer is governed by estate documents and inheritance law instead. Expect about <b>four to eight weeks</b> from complete documents to completed transfer, longer if anything has to be corrected and resubmitted.</p>
+<h2>Kraken — deceased-client claims, Compliance team</h2>
+<p>Kraken's deceased-client claims page (updated 17 March 2026) also says it does not currently offer a way to add a beneficiary to an account — there is only the after-the-fact claim process. It asks for: a complete colour image of the <b>official</b> death certificate (certificates issued by funeral homes are not accepted); legal documentation confirming your appointment as legal representative, such as probate or letters of administration; a current colour copy of government-issued photo ID; and a signed, dated letter confirming the account holder is deceased and identifying you as the legal representative. Kraken's Compliance team reviews the claim and may ask for more documents. One quirk to know in advance: Kraken's security rules do not allow a withdrawal to a bank account whose holder's name differs from the name on the Kraken account, so the destination account needs planning, not improvisation.</p>
+<h2>What to expect after you file</h2>
+<ul>
+<li><b>The account freezes on notification.</b> Expect it. Nothing moves until the documents are reviewed, and that protects the estate.</li>
+<li><b>Timelines run two to six weeks</b> for the exchange's part once the documents are complete — Coinbase's four-to-eight-week figure is the published example. Foreign-based exchanges tend to be slower than Canadian ones, and anything that has to be corrected and resubmitted restarts the clock.</li>
+<li><b>Cash or coins?</b> Some exchanges liquidate and pay cash to the estate bank account; others will transfer the coins in-kind to an estate-controlled wallet on a documented request. Decide with the estate's lawyer and accountant <i>before</i> the transfer, because the choice has tax consequences.</li>
+<li><b>The exchange's records are the tax starting point.</b> In Canada, death generally triggers a deemed disposition at fair market value immediately before death (subsection 70(5) of the Income Tax Act), so the estate needs a dated valuation. The exchange's own records give the cost basis, and custodial holdings typically produce a T5008 at year-end. A Wallet Report with a valuation date documents an address's balance and its Canadian-dollar value on a specific date — the record the estate's accountant works from. What the estate must report is a question for that accountant; this guide is general information, not tax advice.</li>
+<li><b>Crypto is not covered like a brokerage account.</b> CIPF coverage does not attach to cryptocurrency held at CSA-registered restricted dealers — so do not assume the estate has the same protections a securities account would. And there is no Ontario statute written squarely for crypto-exchange estates: an executor's authority comes from general estate law (the Trustee Act and Estates Act in Ontario; the Wills, Estates and Succession Act in B.C.), which is why each exchange sets its own process and why they vary.</li>
+</ul>
+<h2>If the exchange itself is gone</h2>
+<p>Then there is no deceased-account process to file — there is a trustee or liquidator process, or nothing at all. QuadrigaCX is still paying through its EY-monitored bankruptcy (a second interim dividend started 2 November 2026), and Mt. Gox repayments run to 31 October 2027. Our <a href="https://lostbitcoin.org/guides/defunct-bitcoin-exchanges-claims-status">defunct exchanges guide</a> sorts every major dead exchange into what still has a route and what does not, and the <a href="https://lostbitcoin.org/guides/quadrigacx-lost-bitcoin">QuadrigaCX guide</a> is kept current against EY's own notices.</p>
+<h2>If there is no exchange account at all</h2>
+<p>Then the Bitcoin, if it exists, is self-custodied — a hardware device, a wallet file, a written seed phrase — and there is no company to apply to. That is a different road, and it starts with preservation, not access: our <a href="https://lostbitcoin.org/guides/executor-bitcoin-first-steps">executor's first steps guide</a> covers the order of operations, and the <a href="https://lostbitcoin.org/guides/wallet-dat-forgot-password">wallet file guide</a> and <a href="https://lostbitcoin.org/guides/found-hardware-wallet-pin">hardware wallet guide</a> cover the two most common finds. Never type a found seed phrase into a website or send it to anyone — including us. <b>We never ask for seed phrases, private keys, or wallet passwords.</b></p>
+<div class="warn"><p><b>Expect scam contact, and ignore all of it.</b> Executors who mention inherited crypto anywhere public are targeted within hours by fake "recovery services," fake exchange support, and fake law firms — all asking for upfront fees, "release" payments, or seed phrases. No legitimate exchange contacts you first, charges a fee to release your own distribution, or needs the deceased's keys to tell you what an account holds. A phone number from a search result claiming to be Shakepay (or any exchange) support is not that exchange. Run any such message through our free <a href="https://lostbitcoin.org/scam-check">scam checker</a>, and read the <a href="https://lostbitcoin.org/guides/bitcoin-recovery-service-scams">9 Red Flags guide</a> before paying anyone in this space — including us.</p></div>
+<h2>The executor's checklist for exchange accounts</h2>
+<ul>
+<li>Confirm who the executor (or, in Quebec, the liquidator) is; only they act.</li>
+<li>Assemble the document pack once: death certificate (several copies), probate or certificate of appointment, will, your photo ID.</li>
+<li>Find the exchanges first — email and bank statements name them. Do not log in as the deceased.</li>
+<li>Notify each exchange through its own process (form, email, or support chat) and let the account freeze.</li>
+<li>Decide cash vs. in-kind with the lawyer and accountant before the transfer.</li>
+<li>Record the date-of-death value for the estate's tax file, from the exchange's records or a dated Wallet Report.</li>
+<li>If an exchange is gone, switch to its trustee/liquidator process — never to a "recovery" offer.</li>
+<li>Document what existed — including accounts with nothing left in them — before memories fade and accounts are closed.</li>
+</ul>
+<p>If you are earlier in this than an executor's paperwork stage — a spouse or parent has just died — start with our gentler <a href="https://lostbitcoin.org/guides/spouse-parent-passed-away-bitcoin">first steps for families guide</a> instead. It can wait until you are ready. And if the estate includes crypto more broadly, our <a href="https://lostbitcoin.org/guides/leave-bitcoin-instructions-for-family">leaving instructions for family guide</a> and the <a href="https://lostbitcoin.org/guides/executor-bitcoin-first-steps">executor's first steps guide</a> sit alongside this one.</p>
+""",
+        "faq": [
+            ("Do I need probate, or is the will enough?",
+             "It depends on the exchange and the province. Some exchanges accept the will plus a death certificate for small or straightforward estates; most want the grant of probate or certificate of appointment before they release anything. The exchange's own process decides, and your estate lawyer can advise on whether a small-estate procedure applies in your province. Plan on probate being the slow part — the court document can take months, and the exchange process cannot properly start without it."),
+            ("Can I just log in with the deceased's password and move the coins myself?",
+             "No — that is the one shortcut that makes things worse. Logging in as the deceased breaches the exchange's terms, can trigger a freeze that is harder to clear than a normal claim, and puts the executor in the position of having moved estate assets outside the documented process. The lawful route is the exchange's deceased-account process, even when it is slower. If you already have login access, tell the exchange and your lawyer rather than using it."),
+            ("We don't know which exchange they used. Where do we start?",
+             "With the trail, not the exchanges' websites: the deceased's email (search for purchase confirmations, withdrawal notices, and exchange names), bank and card statements showing transfers to an exchange, and prior tax returns (a T5008 or Schedule 3 entry names the platform). Those records usually name the exchange and the dates. Our executor statements guide and the did-they-ever-have-Bitcoin guide walk through that search from the family's side — and if the trail points to an exchange that no longer exists, the defunct exchanges guide picks it up from there."),
+        ],
+    },
+    {
+        "slug": "satoshi-era-bitcoin-2009-2010",
+        "title": "Satoshi-Era Bitcoin (2009–2010): What It Is, Who Holds It, and Why Old Coins Keep Moving",
+        "description": "Bitcoin mined in 2009 and 2010 — the Satoshi era. How much Satoshi is estimated to hold, how to tell if coins are from that era, why dormant wallets move after 15 years, and what the December 2026 wave of moving 50 BTC rewards actually means.",
+        "dek": "Every few months a headline says Satoshi's Bitcoin moved — and the market jumps. Almost every time, it didn't. This guide explains what Satoshi-era Bitcoin actually is, where the famous 1.1 million figure comes from and what it does not prove, how to check whether coins are genuinely from 2009–2010, and why early coins are moving again in December 2026. Checked December 2026.",
+        "body": """
+<h2>What \"Satoshi-era\" means</h2>
+<p>\"Satoshi-era\" usually means Bitcoin mined or received in <b>2009 and 2010</b>, the network's first two years — sometimes stretched to early 2011, when Satoshi was last heard from. The coins have a distinctive shape: each block paid its miner <b>50 BTC</b> (the reward did not halve to 25 until 28 November 2012), mining ran on ordinary CPUs, and rewards sat in <b>pay-to-public-key (P2PK)</b> outputs tied to old-style addresses starting with <b>1</b>. There were no exchanges as we know them, no hardware wallets, and no seed phrases — the original software kept keys in a <b>wallet.dat</b> file on the miner's computer.</p>
+<p>The timeline that matters:</p>
+<ul>
+<li><b>3 January 2009</b> — the genesis block is mined. Its 50 BTC reward can never be spent, by design.</li>
+<li><b>12 January 2009</b> — the first Bitcoin transaction: Satoshi sends 10 BTC to Hal Finney (block 170 spends the block 9 reward).</li>
+<li><b>22 May 2010</b> — \"Bitcoin Pizza Day\": 10,000 BTC buys two pizzas, the first known real-world purchase.</li>
+<li><b>December 2010</b> — Satoshi's last public forum post. <b>April 2011</b> — his last known private emails. Then silence.</li>
+<li><b>July 2011</b> — MyBitcoin, one of the first wallet services, collapses after a hack.</li>
+</ul>
+<p>Most Satoshi-era coins that still exist have not moved since they were mined. That stillness is the whole story — and the reason every movement makes news.</p>
+<h2>The 1.1 million: where the number comes from, and what it does not prove</h2>
+<p>The most quoted figure in Bitcoin is that Satoshi holds about <b>1.1 million BTC</b>, roughly 5% of all Bitcoin that will ever exist, worth tens of billions of dollars. It is a forensic estimate, not a counted balance. Nobody has published an official figure, and no address is proven to be Satoshi's.</p>
+<p>The estimate comes from researcher <b>Sergio Demian Lerner</b>. In 2013 he noticed a fingerprint in the earliest blocks — the <b>Patoshi pattern</b>, a distinctive behaviour in the ExtraNonce field of the coinbase transaction that let him link blocks to a single dominant miner. His 2019 refinement attributed about <b>22,000 blocks</b> from January 2009 to April 2010 to that miner: 22,000 × 50 BTC ≈ 1.1 million BTC, almost none of it ever spent. The pattern stops around block 54,000, in mid-2010 — consistent with Satoshi stepping away.</p>
+<p>What the number does <b>not</b> prove:</p>
+<ul>
+<li><b>It identifies a mining pattern, not a person.</b> The evidence that the Patoshi miner <i>is</i> Satoshi is circumstantial — strong, but circumstantial. Lerner himself says there is no mathematical proof. Cryptographer Adam Back has rejected the pattern as proof of identity.</li>
+<li><b>The total depends on how strictly the fingerprint is applied.</b> A 2026 rebuild by Bitquery put the range at roughly 0.9 to 1.17 million BTC depending on the strictness of the test, with the widely published 1.0–1.13 million figures sitting inside that range.</li>
+<li><b>\"Satoshi's coins never moved\" is about the Patoshi set.</b> Bitquery's 2026 study found no coin in its Patoshi set had moved between December 2017 and 1 September 2026. Other early miners' coins move regularly — which is exactly where the false alarms come from.</li>
+</ul>
+<p>So the honest sentence is: <i>one dominant early miner accumulated roughly a million Bitcoin in 2009–2010, almost certainly Satoshi, and those coins have not moved.</i> Anything stronger than that is overclaiming.</p>
+<h2>How to tell if coins are genuinely Satoshi-era</h2>
+<p>Age is a fact on the blockchain, not a claim in a headline. Anyone can check it in a minute, free, with no account:</p>
+<ul>
+<li><b>Find the coinbase.</b> Every block's first transaction pays the miner. On mempool.space, search the block number, open its first transaction, and look at the date and the output: a 50 BTC reward from a 2009 or 2010 block is Satoshi-era by definition.</li>
+<li><b>Check whether it is spent.</b> The same page shows \"unspent\" or a link to the transaction that spent it. The genesis block's reward and the rewards of blocks 1–3 are still unspent — a headline claiming otherwise is wrong on its face.</li>
+<li><b>Look at the address type.</b> Satoshi-era rewards sit in P2PK outputs with old \"1\" addresses. A coin that arrived in a SegWit (\"bc1q\") or Taproot (\"bc1p\") address is not a 2009 reward — though it may be a later hop of one.</li>
+<li><b>Trace, don't trust a label.</b> Analytics firms tag early wallets \"Satoshi\" as a heuristic. Arkham Intelligence, which tracks about 1.1 million BTC to its Satoshi entity, has had to correct its own tags more than once. A label is a guess; the block height is a fact.</li>
+</ul>
+<p>And the limit that matters most: <b>age proves when coins were created, never who owns them.</b> An early miner, an early buyer, a thief, and Satoshi all hold coins that look identical on-chain.</p>
+<h2>Why old coins move after 15 years</h2>
+<p>When a wallet that has sat still since 2009 or 2011 suddenly moves, there are only a few plausible reasons — and \"Satoshi is back\" is the least likely of them:</p>
+<ul>
+<li><b>An early miner is consolidating or migrating.</b> The commonest real explanation. Someone who mined hundreds of 50 BTC rewards on a laptop in 2009 moves them into modern wallets, often in identical batches. In May 2020 a 50 BTC reward mined in February 2009 moved for the first time; it was attributed to an early miner, not Satoshi.</li>
+<li><b>Estate planning.</b> The largest known example: in July 2025 Galaxy Digital sold more than 80,000 BTC — over $9 billion — for a client it called a \"Satoshi-era investor,\" as part of the client's estate-planning strategy. The coins had been dormant since April 2011. Analysts noted the wallets overlapped with the collapsed MyBitcoin service, and the true origin remains disputed — Galaxy has not endorsed the hack theory. The lesson is the opposite of the headlines: even an $9 billion move can have an unresolved origin.</li>
+<li><b>Security migration.</b> P2PK outputs publish the full public key on-chain — the exact input a future quantum computer would need to derive a private key. Moving old coins to a newer address type hides the key until the coins are spent. That is prudent housekeeping, not a hack, and it is one reason developers made post-quantum signatures a top priority in late 2026.</li>
+<li><b>The keys were lost.</b> This is the fate of most Satoshi-era coins, and why they never move at all. Our <a href=\"https://lostbitcoin.org/guides/how-much-bitcoin-is-lost-forever\">lost-forever guide</a> covers the scale of it: millions of Bitcoin are estimated permanently inaccessible, and early coins are a large share.</li>
+</ul>
+<h2>December 2026: the wave of moving 50 BTC rewards — what actually happened</h2>
+<p>Between 3 and 6 December 2026, more than 130 dormant 50 BTC block rewards mined in 2009 and 2010 moved for the first time — at least 6,500 BTC in total, mostly in identical transactions. One move, a reward from block 30,178 (December 2009), was briefly tagged \"Satoshi Nakamoto\" by Arkham's explorer, and the market sold off sharply on the scare before Arkham clarified the transfer was likely an early miner, not Satoshi — the same entity behind the other recent moves of old rewards. Claims that the reward from block 1 had been spent were checked against the chain and debunked the same day: it has not moved.</p>
+<p>Three lessons from that week, worth keeping:</p>
+<ul>
+<li><b>Check the explorer before believing the headline.</b> mempool.space shows spent-or-unspent for any early reward in seconds. The chain is public and everyone sees the same data.</li>
+<li><b>A Patoshi-pattern tag is not an identity.</b> The fingerprint links blocks to one dominant miner; it does not prove who holds the keys today.</li>
+<li><b>Old coins moving is normal now.</b> Early holders are ageing, estates are being settled, and security migration is rational. Expect more of these moves, not fewer — and expect most of them to be someone other than Satoshi.</li>
+</ul>
+<h2>If you think you hold Satoshi-era Bitcoin</h2>
+<p>It happens more often than you would think: an old hard drive, a laptop from 2010, a wallet.dat file found in a backup, an account at an exchange that no longer exists. If that is your situation:</p>
+<ul>
+<li><b>Preserve first, access second.</b> Stop using the drive. Image it before any repair attempt. Our <a href=\"https://lostbitcoin.org/guides/old-laptop-lost-bitcoin\">old-laptop guide</a> and <a href=\"https://lostbitcoin.org/guides/deleted-bitcoin-wallet-file-hard-drive\">deleted-wallet-file guide</a> walk through the order of operations, and the <a href=\"https://lostbitcoin.org/guides/wallet-dat-forgot-password\">wallet-file guide</a> covers the forgotten-password case.</li>
+<li><b>Check the address before you celebrate.</b> Paste the address into a block explorer (or run it through our free assessment). If the coins arrived in 2009–2010 and are still unspent, you have something real to investigate. If the address has never held Bitcoin, the search moves to finding an address that actually did — our <a href=\"https://lostbitcoin.org/guides/did-i-ever-have-bitcoin\">did-I-ever-have-Bitcoin guide</a> covers that honestly, including the case where no personal address exists.</li>
+<li><b>Remember the date-of-death and tax angles.</b> Early coins in an estate need a valuation on the date of death, not today's price — our <a href=\"https://lostbitcoin.org/guides/executor-bitcoin-first-steps\">executor's first steps guide</a> covers that, and a Wallet Report with a valuation date documents it.</li>
+<li><b>Do not announce it.</b> Anyone who says publicly they hold early Bitcoin is targeted within hours by fake \"recovery\" services, fake buyers, and fake exchange support. Keep it private, and verify every helper through our <a href=\"https://lostbitcoin.org/guides/bitcoin-recovery-service-scams\">9 Red Flags guide</a> before paying anyone — including us.</li>
+</ul>
+<div class=\"warn\"><p><b>\"Satoshi's wallet\" is a scam magnet.</b> No legitimate service can unlock Satoshi's coins, recover them for a fee, or sell you access to them. Anyone offering to do so — or claiming a quantum computer has cracked them and you must \"migrate\" your coins through their link — is running a scam. The December 2026 scare showed how the quantum story is already being used to frighten holders. We never ask for seed phrases, private keys, or wallet passwords, and neither should anyone else. Run any such message through our free <a href=\"https://lostbitcoin.org/scam-check\">scam checker</a> first.</p></div>
+<h2>The short version</h2>
+<ul>
+<li>Satoshi-era means mined or received in 2009–2010: 50 BTC rewards, CPU mining, P2PK addresses starting with 1.</li>
+<li>About 1.1 million BTC is attributed to one dominant early miner — almost certainly Satoshi — via the Patoshi pattern. It is a forensic estimate (range roughly 0.9–1.17M), not a proven balance, and those coins have not moved.</li>
+<li>Other early coins move regularly, for ordinary reasons: consolidation, estate planning, security migration. Age proves when coins were created, never who owns them.</li>
+<li>When a headline says Satoshi moved, check the block on mempool.space first. In December 2026 the scare was an early miner, not Satoshi — and the market's reaction was the real story.</li>
+</ul>
+<p>If you have an old wallet, an old drive, or an old address and you want to know what is actually there, our <a href=\"https://lostbitcoin.org/\">free assessment</a> is the place to start — it works from evidence, and it will tell you plainly when the answer is \"nothing can be recovered.\"</p>
+""",
+        "faq": [
+            ("How much Bitcoin does Satoshi actually own?",
+             "The best estimate is about 1.1 million BTC, from Sergio Demian Lerner's Patoshi-pattern analysis of the earliest blocks — roughly 22,000 blocks mined by one dominant miner in 2009–2010. It is a forensic estimate, not a counted balance: depending on how strictly the fingerprint is applied, later rebuilds put the range at roughly 0.9 to 1.17 million BTC. No address is proven to be Satoshi's, and almost none of the attributed coins have ever moved."),
+            ("Did Satoshi's Bitcoin move in December 2026?",
+             "No — as far as the chain shows. Between 3 and 6 December 2026, more than 130 dormant 50 BTC rewards from 2009 and 2010 moved, and one was briefly tagged as Satoshi's by an analytics firm's explorer. The firm clarified the move was likely an early miner, not Satoshi, and the earliest block rewards (blocks 0–3) remain unspent. The episode is a reminder to check the explorer before believing a headline."),
+            ("I mined Bitcoin in 2009–2010 and lost the wallet. Can it be recovered?",
+             "It depends entirely on what survives: a wallet.dat file, a hard drive that can be imaged, a written seed phrase (early software did not use them), or an address you can prove is yours. If the drive or file still exists, recovery is often possible — our old-laptop and deleted-wallet-file guides cover the steps. If nothing survives except a memory of mining, there is no way back: without the keys, the coins are unspendable, and anyone promising otherwise is a scammer."),
+            ("Why would someone move Bitcoin that sat still for 15 years?",
+             "The usual reasons are consolidation into modern wallets, estate planning (the July 2025 Galaxy sale of 80,000 BTC dormant since 2011 was disclosed as estate planning), and security migration away from old P2PK outputs, which expose the public key on-chain. A move proves someone holds the keys and chose to act — it proves nothing about who they are."),
+        ],
+    },
+    {
+        "slug": "found-paper-wallet-private-key",
+        "title": "Found a Paper Wallet or a Written-Down Private Key?",
+        "description": "A piece of paper with a long string of letters and numbers — a private key, a WIF key, or a BIP38-encrypted key — may control Bitcoin. How to check the balance without exposing the key, how to sweep it safely, and the scams to avoid.",
+        "dek": "A paper wallet is just a private key printed on paper — and whoever holds the key controls the coins. This guide explains how to tell what kind of key you have, how to check whether it holds anything without putting the key at risk, and how to move the coins to a safe wallet. The golden rule throughout: the key itself never goes into a website.",
+        "body": """
+<h2>What you might be holding</h2>
+<p>A paper wallet is usually one or two long strings of letters and numbers, often with a QR code beside each. What matters is which kind of string it is:</p>
+<ul>
+<li><b>A private key (WIF).</b> The most common form. About 51 characters starting with <b>5</b>, or 52 characters starting with <b>K</b> or <b>L</b>. Whoever holds this string can spend the Bitcoin at its address. It is the key itself — treat it like cash.</li>
+<li><b>A BIP38-encrypted key.</b> Starts with <b>6P</b>. The key is locked with a passphrase, so the paper alone is not enough — you also need the passphrase that was chosen when the paper wallet was made. Without it, the coins are locked.</li>
+<li><b>A Casascius coin.</b> A physical metal coin with a private key hidden under a tamper-evident hologram on the back. These were sold between 2011 and 2013 in denominations from 0.1 to 1,000 BTC. The hologram must be peeled to read the key — and peeling it is a one-way step, so only do it when you are ready to move the coins.</li>
+<li><b>A mini private key.</b> A shorter format, 22 characters starting with <b>S</b>, used by some early paper wallets. It works the same way as a WIF key.</li>
+<li><b>A public address.</b> Usually printed next to the key, starting with <b>1</b>, <b>3</b>, or <b>bc1q</b>. The address is safe to share — it can only receive Bitcoin, never spend it. If the paper has an address but no private key, it is a receipt, not a wallet: it proves nothing on its own.</li>
+</ul>
+<p>If the paper has only a seed phrase — 12 or 24 ordinary words — that is a different thing: a recovery phrase for a wallet, not a paper wallet. Our <a href="https://lostbitcoin.org/guides/partial-seed-phrase-missing-words">partial seed phrase guide</a> covers that case.</p>
+<h2>Step 1: check the balance without touching the key</h2>
+<p>Do this before you do anything else, and do it in a way that never exposes the private key:</p>
+<ul>
+<li><b>If the paper shows a public address, paste only the address</b> into a block explorer such as mempool.space. You will see the balance and the full transaction history in seconds, free, with no account. That tells you whether there is anything to move.</li>
+<li><b>If there is no public address, only a private key, do not paste the key anywhere online.</b> The safe way to find its address is to derive it offline: use a trusted offline tool on a computer disconnected from the internet (for example, a saved copy of a reputable paper-wallet generator run offline), then check the resulting address on an explorer. If that sounds beyond you, stop and get help from someone you trust — do not type the key into a website to find out.</li>
+<li><b>Check the balance before you celebrate.</b> Many paper wallets were emptied years ago, or were never funded at all. A zero balance is a common, honest answer — and it is better to learn it from an explorer than from a scammer who charges you to find out.</li>
+</ul>
+<h2>Step 2: if there is a balance, sweep it — all of it, now</h2>
+<p>A private key that has sat on paper for years may have been seen, photographed, or copied. Once you use it, assume it is no longer secret. So the move is a <b>sweep</b>, not an import:</p>
+<ul>
+<li><b>Set up a new wallet first</b> — a reputable wallet downloaded from its official site, with a fresh seed phrase you write down and store safely. This is where the coins are going.</li>
+<li><b>Sweep, don't import.</b> Sweeping sends the entire balance from the old key to your new wallet in one transaction. Importing would leave the coins sitting under the old key, which may no longer be secret. Electrum, BlueWallet, and Sparrow all have a sweep function; use a wallet you downloaded from the official source, never a link someone sent you.</li>
+<li><b>Move everything at once.</b> Do not sweep half and leave the rest \"for later\" — the moment the key has been typed into a device, the remaining balance is at risk. One sweep, whole balance, done.</li>
+<li><b>For a BIP38 key, decrypt it first</b> with its passphrase, using a trusted offline tool. If the passphrase is lost, the coins are locked: no service can decrypt a BIP38 key without it, and anyone who says they can is a scammer.</li>
+<li><b>For a Casascius coin, peel the hologram only when you are ready to sweep immediately.</b> The coin also has a collector's value above the Bitcoin it holds — check with a reputable coin dealer before peeling, because peeling removes the premium. Never peel it just to look.</li>
+</ul>
+<h2>The scams built around paper wallets</h2>
+<p>Paper wallets are a favourite target because the victim arrives holding the key and looking for a tool. The traps:</p>
+<ul>
+<li><b>\"Check your balance\" websites that ask for the private key.</b> A balance check needs only the public address. Any site asking for the key is stealing it.</li>
+<li><b>Fake sweep tools and fake wallet downloads.</b> Search results and ads are full of lookalike wallet sites. Download wallets only from the official site, and check the address bar yourself.</li>
+<li><b>Fake support.</b> Someone in a forum or chat offers to sweep the coins for you, or asks you to send the key \"to verify it.\" There is no verification that needs your key. Our <a href="https://lostbitcoin.org/guides/bitcoin-recovery-service-scams">9 Red Flags guide</a> covers the pattern.</li>
+<li><b>Clipboard malware.</b> Malicious software watches for copied private keys and swaps receiving addresses. Type keys by hand where possible, and sweep on a clean device.</li>
+</ul>
+<div class="warn"><p><b>Never type a private key into a website.</b> No legitimate service — including us — ever needs your private key, seed phrase, or wallet password. A balance check needs only the public address. If a site, an app, or a person asks for the key, stop: that is the scam, not the help. Run the message through our free <a href="https://lostbitcoin.org/scam-check">scam checker</a> first.</p></div>
+<h2>The short version</h2>
+<ul>
+<li>A WIF key (51 characters starting with 5, or 52 starting with K or L) controls the coins at its address. A 6P key is encrypted and needs its passphrase. A Casascius coin hides its key under a hologram.</li>
+<li>Check the balance with the public address only, on a block explorer, free. Never paste the private key into a website.</li>
+<li>If there is a balance, sweep all of it at once into a fresh wallet you control. The old key is compromised the moment it is used.</li>
+<li>BIP38 without the passphrase, and a paper wallet with a zero balance, are honest dead ends — and anyone promising to fix either for a fee is a scammer.</li>
+</ul>
+<p>If you found a paper wallet and you want to know what is actually there — or what to do next — our <a href="https://lostbitcoin.org/">free assessment</a> is the place to start. It works from evidence, and it will tell you plainly when the answer is \"nothing can be recovered.\"</p>
+""",
+        "faq": [
+            ("I found a piece of paper with a long string of characters. Is it a private key?",
+             "Probably, if it is about 51 characters starting with 5, or 52 starting with K or L — that is a WIF private key. A string starting with 6P is an encrypted (BIP38) key and also needs a passphrase. A 22-character string starting with S is a mini private key. The public address, if printed alongside, starts with 1, 3, or bc1q. If you are unsure, do not type the string into any website — check it against the descriptions in this guide first."),
+            ("Can I check the balance without risking the key?",
+             "Yes — if the paper shows a public address, paste only the address into a block explorer such as mempool.space. That shows the balance and history without exposing anything. If there is no address, only a private key, the safe route is to derive the address offline with a trusted tool on a computer disconnected from the internet. Never paste a private key into a website to check a balance."),
+            ("What is the difference between sweeping and importing a key?",
+             "Sweeping sends the entire balance from the old key to a new wallet in one transaction. Importing leaves the coins under the old key, which may have been seen or copied over the years. Always sweep — all of it, at once — because the moment a paper-wallet key has been used, it should be treated as no longer secret."),
+            ("My BIP38 paper wallet needs a passphrase I can't remember. Can it be recovered?",
+             "No. BIP38 encryption is designed so the key cannot be used without its passphrase, and there is no back door and no reset. If the passphrase is truly lost, the coins are locked. Anyone offering to decrypt it for a fee is running a scam."),
+        ],
+    },
+    {
+        "slug": "bitcoin-fork-coins-bch-claim",
+        "title": "Did Your Old Bitcoin Come With Free Fork Coins?",
+        "description": "If you held Bitcoin in your own wallet on 1 August 2017, you also own Bitcoin Cash — and possibly other fork coins. How to check, the safe order for claiming them, and the scams built around free coins.",
+        "dek": "Bitcoin split in August 2017, and everyone who held their own keys got an equal amount of a new coin, Bitcoin Cash. If your coins sat in your own wallet that day, the fork coins may still be waiting. This guide explains what you own, how to claim it without risking your Bitcoin, and why the claim sites asking for your seed phrase are scams.",
+        "body": """
+<h2>What a fork is, in plain English</h2>
+<p>Bitcoin's rules are set by the software people run. When part of the community disagrees about a rule change and neither side backs down, the chain splits in two: from the split block onwards, there are two separate blockchains with a shared history. Your private keys control coins on <b>both</b> chains, because both chains share everything up to the split. That is why fork coins feel \"free\" — you did nothing, and a second balance appeared beside your Bitcoin.</p>
+<p>The split that matters most:</p>
+<ul>
+<li><b>1 August 2017, block 478,558</b> — Bitcoin Cash (BCH) splits from Bitcoin (BTC). Everyone who held Bitcoin in their own wallet at that moment received an equal amount of BCH: 1 BTC became 1 BTC plus 1 BCH.</li>
+<li><b>November 2018</b> — Bitcoin Cash itself splits, and Bitcoin SV (BSV) appears. If you held BCH at that split, you also hold BSV.</li>
+<li><b>October 2017</b> — Bitcoin Gold (BTG) splits off. Several smaller forks followed. Most are worth very little, and several exist mainly as vehicles for scams.</li>
+</ul>
+<p>One condition decides everything: <b>the coins must have been in a wallet you controlled</b> — your own keys, your own wallet file, your own paper wallet. If your Bitcoin sat on an exchange at the split, the exchange decided whether to credit you, and many did not. Check with the exchange if that is your situation.</p>
+<h2>How to check what you own</h2>
+<ul>
+<li><b>Find an address that held Bitcoin at the split.</b> An old address from 2017 or earlier is the starting point — our <a href="https://lostbitcoin.org/guides/did-i-ever-have-bitcoin">did-I-ever-have-Bitcoin guide</a> covers finding one honestly.</li>
+<li><b>Look it up on a Bitcoin Cash explorer</b> (for example, blockchair.com/bitcoin-cash). If the address shows a BCH balance, the fork coins are still there. If it shows nothing, they were already claimed or spent — or the coins had already moved before the split.</li>
+<li><b>Do the same for BSV</b> if you held BCH in November 2018, and for Bitcoin Gold if you want to be thorough — but check the value first. Most minor fork coins are worth a few dollars at most, and claiming them is rarely worth the risk or the effort.</li>
+</ul>
+<h2>The safe order for claiming — never skip step 1</h2>
+<p>Claiming fork coins means using your old private keys on a second chain. Done wrong, that puts your real Bitcoin at risk. The order is the whole safety lesson:</p>
+<ul>
+<li><b>Step 1: move your Bitcoin to a brand-new wallet first.</b> Before your old keys touch any fork software, send your BTC to a fresh wallet with a new seed phrase. Once the BTC is safe somewhere new, the old keys are worth only the fork coins — nothing else can be stolen through them.</li>
+<li><b>Step 2: only then sweep the old keys into a fork wallet.</b> For Bitcoin Cash, the standard wallet is <b>Electron Cash</b> — download it only from electroncash.org. Import or sweep the old keys, and the BCH appears. Never enter your seed phrase or private key on a website: claiming happens in a wallet you installed, not in a browser.</li>
+<li><b>Step 3: decide whether it is worth it.</b> Bitcoin Cash trades at a small fraction of Bitcoin's price, and an old wallet that held a little BTC in 2017 holds a little BCH now. Check the current price before you spend an afternoon on it. If the amount is tiny, leaving it is a reasonable choice.</li>
+</ul>
+<h2>The scams built around \"free\" coins</h2>
+<ul>
+<li><b>Fake claim websites.</b> Sites promising to \"check your fork balance\" or \"claim your BCH\" that ask for your seed phrase or private key are stealing both. A balance check needs only a public address.</li>
+<li><b>Fake wallet downloads.</b> Lookalike copies of Electron Cash and other fork wallets are a classic trap — they send your keys to the attacker. Download only from the official site, and check the address bar yourself.</li>
+<li><b>Fake support and fake buyers.</b> Anyone offering to claim the coins for you, or to buy your fork coins at a generous price if you send them first, is running a confidence trick. Our <a href="https://lostbitcoin.org/guides/bitcoin-recovery-service-scams">9 Red Flags guide</a> covers the pattern.</li>
+</ul>
+<div class="warn"><p><b>Move your Bitcoin first — always.</b> The single most common way people lose real Bitcoin while claiming fork coins is doing it in the wrong order: entering old keys into fork software while the Bitcoin is still sitting under those keys. New wallet first, fork wallet second. And never type a seed phrase or private key into a website: we never ask for them, and neither should anyone else. Run any such message through our free <a href="https://lostbitcoin.org/scam-check">scam checker</a> first.</p></div>
+<h2>The short version</h2>
+<ul>
+<li>If you held your own keys on 1 August 2017, you also own Bitcoin Cash, 1:1. A further split in November 2018 means you may also own Bitcoin SV.</li>
+<li>Check the old address on a Bitcoin Cash explorer — public address only, no keys needed.</li>
+<li>Claim safely: move your BTC to a fresh wallet first, then sweep the old keys into Electron Cash (from electroncash.org only).</li>
+<li>Check the value before you bother — BCH is worth a fraction of BTC, and most minor fork coins are worth almost nothing.</li>
+</ul>
+<p>If you have an old wallet or address and you want to know what is actually there — Bitcoin, fork coins, or nothing — our <a href="https://lostbitcoin.org/">free assessment</a> is the place to start. It works from evidence, and it will tell you plainly when the answer is \"nothing can be recovered.\"</p>
+""",
+        "faq": [
+            ("I held Bitcoin on an exchange in August 2017. Do I have Bitcoin Cash?",
+             "Maybe — it depends on the exchange. Some exchanges credited BCH to customers, some did not, and some only did so after pressure or a later policy change. Check the exchange's fork announcements, or ask their support. If the exchange no longer exists, the fork coins are almost certainly out of reach along with the Bitcoin itself."),
+            ("Is Electron Cash safe to use?",
+             "Electron Cash, downloaded from electroncash.org, is the long-standing standard wallet for Bitcoin Cash. The danger is not the real software but lookalike download sites, which are a classic scam. Download only from the official site, verify the address bar, and — critically — move your BTC to a fresh wallet before your old keys touch any fork software."),
+            ("How much are my fork coins worth?",
+             "Far less than the Bitcoin they came from. Bitcoin Cash has consistently traded at a small fraction of Bitcoin's price, and Bitcoin SV and Bitcoin Gold at less again. Check the current market price for the amount you hold before deciding whether claiming is worth your time — for small old balances, it often is not."),
+            ("I already entered my seed phrase on a fork-claim website. What do I do?",
+             "Act immediately: move your Bitcoin to a brand-new wallet with a fresh seed phrase, right now, before anything else. Your old keys are compromised. Do not wait to see whether anything happens — the theft, if it comes, comes fast. Then check the new wallet's balance on a block explorer and change the passwords on any account that shared credentials."),
+        ],
+    },
+    {
+        "slug": "broken-hardware-wallet-recovery",
+        "title": "Your Hardware Wallet Broke or Was Lost — What Now?",
+        "description": "A Ledger, Trezor, or Coldcard is replaceable. Your seed phrase is the wallet. How to restore on a new device, the PIN-wipe limits, the passphrase trap, and what to do when there is no seed at all.",
+        "dek": "A hardware wallet is a locked box, not the money itself. The 12 or 24 words you wrote down when you set it up are the wallet — the device can break, get lost, or wipe itself and your Bitcoin is still recoverable. This guide explains how to restore it, the mistakes that lose coins, and the one situation where nothing can be done.",
+        "body": """
+<h2>The one idea that matters</h2>
+<p>A hardware wallet — Ledger, Trezor, Coldcard, or any other — does not hold your Bitcoin. Bitcoin lives on the blockchain. The device holds your <b>private keys</b>, and those keys are derived from the <b>seed phrase</b>: the 12, 18, or 24 ordinary words the device showed you when you first set it up. Lose the device and the coins are fine. Lose the seed phrase and the device is a paperweight. That single fact decides almost every situation in this guide.</p>
+<p>This is a different problem from forgetting the device's PIN. The PIN only unlocks the device in your hand — our <a href="https://lostbitcoin.org/guides/found-hardware-wallet-pin">found-hardware-wallet guide</a> covers the forgotten-PIN case. This guide is for when the device itself is broken, lost, or wiped.</p>
+<h2>If you have the seed phrase: restore, and stop worrying</h2>
+<ul>
+<li><b>Check the balance first, free.</b> If you know a receiving address from the old device, paste it into a block explorer such as mempool.space. That confirms the coins are still there before you spend money on a replacement.</li>
+<li><b>Get a replacement device — from the manufacturer only.</b> Order direct from Ledger, Trezor, or Coldcard. Never buy second-hand, and never buy from a marketplace or a reseller: a tampered device is a classic attack. Check the tamper-evident packaging when it arrives.</li>
+<li><b>Choose \"restore\" during setup and enter your words.</b> The new device rebuilds the same keys, and your balances reappear. It does not matter that the brand or model is different — a seed phrase follows the open BIP39 standard, so a Ledger seed restores on a Trezor and vice versa.</li>
+<li><b>As a last resort, a reputable software wallet can restore the same words</b> — Electrum, Sparrow, or BlueWallet, downloaded from the official site. Understand the trade-off first: typing your seed into a computer exposes it to anything running on that computer. A new hardware device is the safer route; a software restore is for when you cannot wait.</li>
+<li><b>Test before you trust it.</b> After restoring, check the balance on the device against the block explorer. If the numbers match, you are done. Then write the seed down again in a second safe place — the scare you just had is the argument for a backup.</li>
+</ul>
+<h2>The PIN-wipe limits — a wipe is not a loss</h2>
+<p>Hardware wallets defend themselves against guessing by wiping after too many wrong PINs. The limits differ by maker:</p>
+<ul>
+<li><b>Ledger:</b> wipes itself after <b>3</b> wrong PIN attempts.</li>
+<li><b>Trezor:</b> wipes itself after <b>16</b> wrong PIN attempts — <b>10</b> on the Safe 7.</li>
+<li><b>Coldcard:</b> bricks itself after <b>13</b> wrong PIN attempts.</li>
+</ul>
+<p>A wipe sounds catastrophic and it is not: the device is blank, but your seed phrase restores everything onto it (or onto a replacement). The danger is the opposite — <b>do not keep guessing the PIN.</b> Three wrong guesses on a Ledger and the device is wiped; you will still recover from the seed, but you will have added a needless step. If you are unsure of the PIN, stop, find the seed phrase, and restore instead.</p>
+<h2>The passphrase trap (the \"25th word\")</h2>
+<p>Many hardware wallets offer an optional extra word — a <b>passphrase</b> — on top of the seed phrase. It creates a completely separate, hidden wallet. This is the single most common reason a restore \"shows zero\":</p>
+<ul>
+<li><b>A different passphrase opens a different wallet.</b> The same seed with no passphrase, with the right passphrase, and with a wrong passphrase each open a different, valid-looking, empty-or-not wallet. There is no error message — a wrong passphrase just shows the wrong wallet.</li>
+<li><b>If your restored balance is zero, check the passphrase before panicking.</b> Try the exact passphrase you set — spelling, spacing, capitals — and try it empty. If the coins reappear under one of them, that was the problem.</li>
+<li><b>If you never set a passphrase, restore with the passphrase field empty.</b> Entering anything there, even by accident, opens a different wallet.</li>
+</ul>
+<h2>If the device is broken but the seed is lost</h2>
+<p>This is the hard case, and honesty matters more than comfort:</p>
+<ul>
+<li><b>If the device still powers on, even with a dead screen, the manufacturer may be able to help</b> — contact their support and describe the fault before you throw it away. Some failures are repairable, and a repaired device with a known PIN gives you your coins back.</li>
+<li><b>If the device is dead and there is no seed phrase, the coins are gone.</b> There is no back door, no master key, and no service that can extract keys from a dead device. Anyone who says otherwise is a scammer. Our <a href="https://lostbitcoin.org/guides/bitcoin-wallet-recovery-without-seed-phrase">no-seed guide</a> covers the limits honestly, including the rare cases where something can still be done.</li>
+<li><b>Before you give up, search properly.</b> Seed phrases turn up in desk drawers, safes, password managers, photos, and the boxes devices arrived in. Our <a href="https://lostbitcoin.org/guides/old-laptop-lost-bitcoin">old-laptop guide</a> has a room-by-room search order that has found more than one \"lost\" seed.</li>
+</ul>
+<h2>Buying a replacement without getting robbed</h2>
+<ul>
+<li><b>Only from the manufacturer.</b> No marketplaces, no auction sites, no \"new, sealed\" deals from strangers.</li>
+<li><b>Check the packaging.</b> If the tamper-evident seal is broken or the box looks opened, do not use the device — return it.</li>
+<li><b>Always generate a fresh seed — unless you are restoring.</b> A new device should show you new words. If a device arrives with a seed phrase already written down, or a card with words already filled in, it has been tampered with: do not use it, and do not send coins to it.</li>
+<li><b>Never buy a device that someone else set up \"for your convenience.\"</b> If they set it up, they hold the keys.</li>
+</ul>
+<div class="warn"><p><b>No service can recover coins from a dead device with no seed — including us.</b> Anyone offering to do so for a fee, or asking you to send them the device, is running a scam. And no legitimate helper ever needs your seed phrase: if you restore onto a new device yourself, your words never leave your hands. Run any such offer through our free <a href="https://lostbitcoin.org/scam-check">scam checker</a> first.</p></div>
+<h2>The short version</h2>
+<ul>
+<li>The seed phrase is the wallet; the device is replaceable. With the seed, a broken or lost device is an inconvenience, not a loss.</li>
+<li>A PIN wipe is not a loss either: Ledger wipes after 3 wrong PINs, Trezor after 16 (10 on the Safe 7), Coldcard bricks after 13. Restore from the seed.</li>
+<li>If a restore shows zero, check the passphrase first — a wrong or missing passphrase opens a different, empty wallet.</li>
+<li>Buy replacements only from the manufacturer, and never use a device that arrived with a seed already filled in.</li>
+<li>Dead device plus no seed means the coins are gone. No service can change that.</li>
+</ul>
+<p>If you have a broken device, a seed phrase, or neither, and you want to know what is actually recoverable, our <a href="https://lostbitcoin.org/">free assessment</a> is the place to start. It works from evidence, and it will tell you plainly when the answer is \"nothing can be recovered.\"</p>
+""",
+        "faq": [
+            ("My Ledger wiped itself after three wrong PINs. Are my coins gone?",
+             "No. A wipe erases the keys from that device, but the seed phrase you wrote down when you set it up restores everything — on the same device or a replacement. Set the device up again, choose restore, enter the 24 words, and your balances reappear. The wipe is a security feature, not a loss."),
+            ("Can I restore a Ledger seed phrase on a Trezor, or the other way round?",
+             "Yes. Seed phrases follow the open BIP39 standard, so the same words restore the same keys on any compatible wallet, whatever the brand. The receiving addresses are derived from the words, not from the device — which is also why a restore into a software wallet works as a last resort, though typing your seed into a computer carries more risk than restoring onto new hardware."),
+            ("I restored my seed and the balance is zero. What happened?",
+             "The most likely cause is the passphrase — the optional extra word. A seed with no passphrase and the same seed with a passphrase open two different wallets, and a wrong passphrase opens a third, empty one, with no error message. Try the restore with the passphrase field empty, then with the exact passphrase you set, checking spelling, spacing, and capitals. If the coins appear under one of them, that was the problem."),
+            ("Where should I buy a replacement hardware wallet?",
+             "Only direct from the manufacturer. Never buy second-hand or from a marketplace: tampered devices are a well-known attack. Check the tamper-evident packaging when it arrives, and always generate a fresh seed — if a device arrives with a seed phrase already written down, it has been tampered with and must not be used."),
+        ],
+    },
+    {
+        "slug": "watch-only-bitcoin-monitor",
+        "title": "Watch Your Bitcoin Addresses and Get an Email If Coins Move",
+        "description": "Lost Bitcoin's watch-only monitor watches public Bitcoin addresses for you and emails you when coins move. No seed phrases, no keys, no passwords — $50 CAD a year, with a monthly snapshot of every address you watch.",
+        "dek": "You don't have to check a block explorer every week to know whether coins moved. The watch-only monitor keeps an eye on the public addresses you give it, sends you a monthly snapshot, and emails you the moment anything changes. It never asks for anything secret — because watching a public address needs nothing secret.",
+        "body": """
+<h2>What \"watch-only\" means</h2>
+<p>Every Bitcoin address is public. Anyone can look up its balance and its history on a block explorer, free, with no account — that is how the blockchain works. \"Watch-only\" means exactly that: you give us the <b>public addresses</b> you want watched, and we check them for you. There is nothing secret to give us, and we never ask for anything secret: <b>no seed phrases, no private keys, no wallet passwords.</b> A service that asks for any of those in the name of \"monitoring\" is a scam.</p>
+<p>The monitor is for the addresses you already know about — an old address of your own, an address belonging to a late relative, an address named in estate papers. If you do not have an address yet, it cannot help you find one: our <a href="https://lostbitcoin.org/guides/did-i-ever-have-bitcoin">did-I-ever-have-Bitcoin guide</a> covers that search honestly, including the case where no personal address exists.</p>
+<h2>What you get</h2>
+<ul>
+<li><b>A monthly snapshot of every address you watch.</b> Balance, value in Canadian dollars that day, and whether anything has changed since the last snapshot — written in plain English, not blockchain jargon. Even when nothing moves, you have a dated record.</li>
+<li><b>An email the moment coins move.</b> If Bitcoin arrives at, or leaves, a watched address, you get an email saying what changed, the new balance, and what it is worth now. No daily noise: silence means nothing moved.</li>
+<li><b>One price: $50 CAD a year.</b> That covers every address on your watch list, the monthly snapshots, and the alerts. The running cost of watching public addresses is tiny — the fee pays for the service, not for data.</li>
+</ul>
+<h2>What it does — and what it does not do</h2>
+<ul>
+<li><b>It does not prove the coins are yours.</b> A balance on a public address proves the coins exist, never who owns them. Ownership is a matter of who holds the keys, and watching cannot see that.</li>
+<li><b>It cannot move, spend, or recover anything.</b> Watching is read-only. It cannot help you access coins you have lost the keys to — and it never claims to.</li>
+<li><b>It cannot watch what you do not give it.</b> An address nobody knows about is invisible to the monitor, the same as it is to everyone else.</li>
+<li><b>Figures are omitted, never estimated.</b> If a balance or a price cannot be fetched on a given day, that month's snapshot says so plainly instead of guessing.</li>
+</ul>
+<h2>Who it is for</h2>
+<ul>
+<li><b>Executors.</b> You found an address in the estate papers and need to know if anything moves while the estate is being settled — and you need a dated record of the balance. Pair it with our <a href="https://lostbitcoin.org/guides/executor-bitcoin-first-steps">executor's first steps guide</a> and, where a value on the date of death is needed for tax, a Wallet Report with a valuation date. The estate valuation pack turns the same watching into a formal date-of-death valuation for the estate's records.</li>
+<li><b>Families settling an estate.</b> A late relative's known addresses, watched quietly while the paperwork runs its course. Our <a href="https://lostbitcoin.org/guides/leave-bitcoin-instructions-for-family">leaving-instructions guide</a> covers the other half of the job: making sure the next person can find the addresses at all.</li>
+<li><b>Anyone with an old address they care about.</b> An address from years ago that you check \"just in case\" — the monitor does the checking for you.</li>
+<li><b>Anyone keeping records for the estate kit.</b> The kit — our Canadian digital-estate and crypto-inheritance guide — tells you what to write down and where to keep it. The monitor watches what you wrote down.</li>
+</ul>
+<h2>How to start</h2>
+<ul>
+<li><b>Make a list of the addresses.</b> Public addresses only, starting with 1, 3, or bc1q. If you are not sure an address is yours to watch, remember: watching is public information, but the addresses you watch are your business — keep the list private.</li>
+<li><b><a href="https://lostbitcoin.org/watch">Give us the addresses and an email on the watch page</a>.</b> The email is only for the snapshots and the alerts — nothing else.</li>
+<li><b>That is all.</b> The first snapshot arrives with the next monthly run, and the alerts start the moment anything moves.</li>
+</ul>
+<p>One honest note: the watching and the monthly snapshots are ready; the email alerts are the last piece being connected. If you sign up before that piece is live, your watches still run and your snapshots still build — the alert emails start as soon as the email connection is on. We would rather tell you that now than let you find out later.</p>
+<div class="warn"><p><b>Watching never needs your keys.</b> If any service offering \"monitoring\" or \"protection\" asks for a seed phrase, a private key, or a wallet password, it is a scam — full stop. A balance check needs only the public address, and so does our monitor. Run any such message through our free <a href="https://lostbitcoin.org/scam-check">scam checker</a> first.</p></div>
+<h2>The short version</h2>
+<ul>
+<li>Give us public Bitcoin addresses; we watch them and email you when coins move, plus a monthly snapshot of each one. $50 CAD a year.</li>
+<li>Watch-only means nothing secret is ever asked for or stored — no seed phrases, no private keys, no passwords.</li>
+<li>It proves the coins exist, never who owns them, and it cannot move or recover anything.</li>
+<li>It is built for executors, families settling estates, and anyone with an old address worth keeping an eye on.</li>
+</ul>
+<p>If you have addresses you want watched, start on the <a href="https://lostbitcoin.org/watch">watch page</a> — $50 CAD covers a full year. And if you want to know whether monitoring would help your situation, or you are trying to find Bitcoin you have lost access to, our <a href="https://lostbitcoin.org/">free assessment</a> is the place to start — it works from evidence, and it will tell you plainly when the answer is \"nothing can be recovered.\"</p>
+""",
+        "faq": [
+            ("What do you need from me to watch an address?",
+             "Only the public address itself — the string starting with 1, 3, or bc1q — and an email address to send the snapshots and alerts to. Watching a public address uses only public blockchain data, so there is nothing secret to provide. We never ask for seed phrases, private keys, or wallet passwords, and any service that does is a scam."),
+            ("Does the monitor prove the Bitcoin is mine?",
+             "No. A balance on a public address proves the coins exist; it never proves who owns them. Ownership is a matter of who holds the private keys, and watching cannot see that. The monitor is a record-keeping and alerting tool — useful evidence for an executor or a family, not proof of ownership."),
+            ("Can the monitor help me recover Bitcoin I lost access to?",
+             "No. Watching is read-only: it cannot move, spend, or recover coins, and it cannot find addresses you do not already have. If you have lost access, the free assessment is the right starting point — it works from evidence and will tell you plainly when nothing can be recovered."),
+            ("How does the $50 a year work?",
+             "One payment of $50 CAD covers a full year: every address on your watch list, a monthly snapshot of each one, and an email alert whenever coins move in or out. There is no monthly billing and no per-address charge. The email alerts are the last piece being connected — your watches and snapshots run from day one, and the alerts start as soon as the email connection is on."),
+        ],
+    },
 ]
 
 

@@ -38,6 +38,16 @@ STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
 # dashboard. Off = checkout behaves exactly as before.
 STRIPE_TAX_ENABLED = os.environ.get("STRIPE_TAX_ENABLED", "") == "1"
 
+# Estate kit — Canadian Digital-Estate & Crypto-Inheritance Kit.
+# ONE constant each: the price is $35 CAD by default (the 2026-11-29
+# currency brief recommends CAD for this Canada-only product; Mark
+# has NOT confirmed price or currency yet — change these two lines
+# when he does). The kit is sold through its own standalone checkout
+# (estate_kit.py), never through the investigation checkout, because
+# it has no investigation record and no credible-lead gate.
+ESTATE_KIT_PRICE_CENTS = 3500
+ESTATE_KIT_CURRENCY = "cad"
+
 # Optional Stripe catalogue products (created per environment — sandbox
 # and live have different IDs). When set, checkout attaches the amount
 # to the real product instead of creating a throwaway product per sale.
@@ -45,6 +55,8 @@ STRIPE_PRODUCT_IDS = {
     "investigation_report": os.environ.get("STRIPE_PRODUCT_INVESTIGATION_REPORT", ""),
     "ai_walkthrough": os.environ.get("STRIPE_PRODUCT_AI_WALKTHROUGH", ""),
     "wallet_report": os.environ.get("STRIPE_PRODUCT_WALLET_REPORT", ""),
+    "estate_kit": os.environ.get("STRIPE_PRODUCT_ESTATE_KIT", ""),
+    "watch_monitor": os.environ.get("STRIPE_PRODUCT_WATCH_MONITOR", ""),
 }
 DEMO_SECRET = os.environ.get("LOST_BITCOIN_SECRET", "DEV-ONLY-CHANGE-ME").encode()
 
@@ -61,6 +73,19 @@ PRODUCTS = {
         "name": "Lost Bitcoin — Wallet Report",
         "amount_cents": None,  # depends on address count
     },
+    "estate_kit": {
+        "name": "Canadian Digital-Estate & Crypto-Inheritance Kit",
+        "amount_cents": ESTATE_KIT_PRICE_CENTS,
+    },
+    "watch_monitor": {
+        # Amount is None here on purpose: the price lives in
+        # watch_monitor.py (MONITOR_PRICE_CENTS, $50 CAD/year) and
+        # price_for() resolves it with a lazy import, so this module
+        # never imports watch_monitor at load time (watch_monitor
+        # imports estate_kit, which imports this module).
+        "name": "Lost Bitcoin — Watch-Only Wallet Monitor (1 year)",
+        "amount_cents": None,
+    },
 }
 
 
@@ -73,6 +98,9 @@ def price_for(product, address_count=0):
         if address_count < 1:
             raise ValueError("A Wallet Report needs at least one address.")
         return controller.address_report_price_cents(address_count)
+    if product == "watch_monitor":
+        import watch_monitor
+        return watch_monitor.MONITOR_PRICE_CENTS
     if product not in PRODUCTS:
         raise ValueError("Unknown product.")
     return PRODUCTS[product]["amount_cents"]
@@ -146,6 +174,152 @@ def idempotency_key(investigation_id, product, amount):
     each product is sold once per investigation (enforced by gating)."""
     raw = f"lostbitcoin:{investigation_id}:{product}:{amount}"
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def kit_idempotency_key(email, amount):
+    """One kit checkout per email+amount within Stripe's 24h
+    idempotency window: a double-click or a retried request returns
+    the same session instead of creating duplicates."""
+    raw = f"lostbitcoin:kit:{email.strip().lower()}:{amount}"
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def watch_idempotency_key(email, amount):
+    """One monitor checkout per email+amount within Stripe's 24h
+    idempotency window: a double-click or a retried request returns
+    the same session instead of creating duplicates."""
+    raw = f"lostbitcoin:watch:{email.strip().lower()}:{amount}"
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def build_kit_session_form(customer_email, success_url="", cancel_url=""):
+    """
+    Standalone Checkout Session payload for the estate kit — no
+    investigation id, no customer id, no lead check. Mirrors the
+    investigation form's best practices (hosted Checkout, success
+    URL carrying {CHECKOUT_SESSION_ID}, metadata mirrored onto the
+    PaymentIntent) with the kit's own price and currency (CAD).
+    """
+    amount = ESTATE_KIT_PRICE_CENTS
+    form = {
+        "mode": "payment",
+        "success_url": success_url or
+            "https://lostbitcoin.org/kit?paid=1&session_id={CHECKOUT_SESSION_ID}",
+        "cancel_url": cancel_url or "https://lostbitcoin.org/kit",
+        "line_items[0][quantity]": "1",
+        "line_items[0][price_data][currency]": ESTATE_KIT_CURRENCY,
+        "line_items[0][price_data][unit_amount]": str(amount),
+        "line_items[0][price_data][product_data][name]": PRODUCTS["estate_kit"]["name"],
+        "metadata[product]": "estate_kit",
+        "metadata[customer_email]": customer_email,
+        "payment_intent_data[metadata][product]": "estate_kit",
+        "payment_intent_data[metadata][customer_email]": customer_email,
+        "customer_email": customer_email,
+    }
+    if STRIPE_PRODUCT_IDS.get("estate_kit"):
+        del form["line_items[0][price_data][product_data][name]"]
+        form["line_items[0][price_data][product]"] = STRIPE_PRODUCT_IDS["estate_kit"]
+    if STRIPE_TAX_ENABLED:
+        # Small supplier, not GST-registered: this stays OFF unless
+        # Mark registers. Same behaviour as the investigation products.
+        form["automatic_tax[enabled]"] = "true"
+        form["billing_address_collection"] = "required"
+    return form
+
+
+def create_kit_demo_token():
+    """Demo checkout token for the kit (dev only — no Stripe key)."""
+    return _demo_token("kit", "estate_kit", ESTATE_KIT_PRICE_CENTS)
+
+
+def build_watch_session_form(customer_email, success_url="", cancel_url=""):
+    """
+    Standalone Checkout Session payload for the watch-only monitor —
+    no investigation id, no customer id, no lead check. Mirrors the
+    kit form's best practices (hosted Checkout, success URL carrying
+    {CHECKOUT_SESSION_ID}, metadata mirrored onto the
+    PaymentIntent) with the monitor's own price and currency (CAD).
+    """
+    import watch_monitor
+    amount = watch_monitor.MONITOR_PRICE_CENTS
+    form = {
+        "mode": "payment",
+        "success_url": success_url or
+            "https://lostbitcoin.org/watch?paid=1&session_id={CHECKOUT_SESSION_ID}",
+        "cancel_url": cancel_url or "https://lostbitcoin.org/watch",
+        "line_items[0][quantity]": "1",
+        "line_items[0][price_data][currency]": watch_monitor.MONITOR_CURRENCY,
+        "line_items[0][price_data][unit_amount]": str(amount),
+        "line_items[0][price_data][product_data][name]": PRODUCTS["watch_monitor"]["name"],
+        "metadata[product]": "watch_monitor",
+        "metadata[customer_email]": customer_email,
+        "payment_intent_data[metadata][product]": "watch_monitor",
+        "payment_intent_data[metadata][customer_email]": customer_email,
+        "customer_email": customer_email,
+    }
+    if STRIPE_PRODUCT_IDS.get("watch_monitor"):
+        del form["line_items[0][price_data][product_data][name]"]
+        form["line_items[0][price_data][product]"] = STRIPE_PRODUCT_IDS["watch_monitor"]
+    if STRIPE_TAX_ENABLED:
+        # Small supplier, not GST-registered: this stays OFF unless
+        # Mark registers. Same behaviour as the kit and investigation
+        # products.
+        form["automatic_tax[enabled]"] = "true"
+        form["billing_address_collection"] = "required"
+    return form
+
+
+def create_watch_demo_token():
+    """Demo checkout token for the monitor (dev only — no Stripe key)."""
+    import watch_monitor
+    return _demo_token("watch", "watch_monitor", watch_monitor.MONITOR_PRICE_CENTS)
+
+
+def create_watch_checkout(customer_email, success_url="", cancel_url=""):
+    """Return {'mode': 'stripe', 'url': ...} or {'mode': 'demo', 'demo_token': ...}."""
+    import watch_monitor
+    amount = watch_monitor.MONITOR_PRICE_CENTS
+    if stripe_configured():
+        form = build_watch_session_form(customer_email,
+                                        success_url=success_url, cancel_url=cancel_url)
+        request = urllib.request.Request(
+            "https://api.stripe.com/v1/checkout/sessions",
+            data=urllib.parse.urlencode(form).encode(),
+            headers={"Authorization": f"Bearer {STRIPE_SECRET_KEY}",
+                     "Idempotency-Key": watch_idempotency_key(customer_email, amount)},
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            session = json.loads(response.read().decode())
+        return {"mode": "stripe", "url": session["url"], "amount_cents": amount}
+    return {
+        "mode": "demo",
+        "demo_token": create_watch_demo_token(),
+        "amount_cents": amount,
+        "product_name": PRODUCTS["watch_monitor"]["name"],
+    }
+
+
+def create_kit_checkout(customer_email, success_url="", cancel_url=""):
+    """Return {'mode': 'stripe', 'url': ...} or {'mode': 'demo', 'demo_token': ...}."""
+    amount = ESTATE_KIT_PRICE_CENTS
+    if stripe_configured():
+        form = build_kit_session_form(customer_email,
+                                      success_url=success_url, cancel_url=cancel_url)
+        request = urllib.request.Request(
+            "https://api.stripe.com/v1/checkout/sessions",
+            data=urllib.parse.urlencode(form).encode(),
+            headers={"Authorization": f"Bearer {STRIPE_SECRET_KEY}",
+                     "Idempotency-Key": kit_idempotency_key(customer_email, amount)},
+        )
+        with urllib.request.urlopen(request, timeout=20) as response:
+            session = json.loads(response.read().decode())
+        return {"mode": "stripe", "url": session["url"], "amount_cents": amount}
+    return {
+        "mode": "demo",
+        "demo_token": create_kit_demo_token(),
+        "amount_cents": amount,
+        "product_name": PRODUCTS["estate_kit"]["name"],
+    }
 
 
 def create_checkout(investigation_id, customer_id, product, address_count=0,
@@ -280,11 +454,47 @@ def handle_stripe_event(event):
         metadata_keys=sorted(meta.keys()),
         product=meta.get("product"),
         has_customer_id=bool(meta.get("customer_id")),
+        has_customer_email=bool(meta.get("customer_email")),
         has_investigation_id=bool(meta.get("investigation_id")),
     )
     if session.get("payment_status") != "paid":
         _note_diag(outcome="not_paid")
         return None
+    if meta.get("product") == "estate_kit":
+        # Standalone kit sale: no investigation, no customer id — the
+        # buyer is identified by the email on the session. Recorded in
+        # the kit's own table (estate_kit.py), which also mints the
+        # download token. Lazy import: estate_kit imports this module.
+        if not meta.get("customer_email"):
+            _note_diag(outcome="missing_metadata")
+            return None
+        import estate_kit
+        _note_diag(outcome="record_attempted")
+        result = estate_kit.record_kit_purchase(
+            meta["customer_email"],
+            int(session["amount_total"]),
+            (session.get("currency") or "cad").upper(),
+            session["id"])
+        _note_diag(outcome="recorded")
+        return result
+    if meta.get("product") == "watch_monitor":
+        # Standalone monitor sale: no investigation, no customer id —
+        # the buyer is identified by the email on the session.
+        # Recorded in the monitor's own table (watch_site.py), which
+        # activates a year of watching for that email. Lazy import:
+        # watch_site imports this module.
+        if not meta.get("customer_email"):
+            _note_diag(outcome="missing_metadata")
+            return None
+        import watch_site
+        _note_diag(outcome="record_attempted")
+        result = watch_site.record_watch_purchase(
+            meta["customer_email"],
+            int(session["amount_total"]),
+            (session.get("currency") or "cad").upper(),
+            session["id"])
+        _note_diag(outcome="recorded")
+        return result
     if not meta.get("customer_id") or not meta.get("product"):
         # A paid session without our metadata is not one of our sales
         # (e.g. a session created by another tool on the same account).

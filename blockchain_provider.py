@@ -124,7 +124,9 @@ def fetch_balance_on_date(address, date_iso):
     for _page in range(40):
         endpoint = f"/address/{address}/txs"
         if after_txid:
-            endpoint += f"?after_txid={after_txid}"
+            # Esplora paging uses the chain path cursor; the
+            # ?after_txid= query form re-returns page 1 forever.
+            endpoint = f"/address/{address}/txs/chain/{after_txid}"
         txs = _api_request(endpoint) or []
         if not txs:
             break

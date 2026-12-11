@@ -56,6 +56,9 @@ import payments
 import walkthrough
 import guides
 import exchange_guide
+import estate_kit
+import watch_site
+import watch_monitor
 
 BASE_DIR = Path(__file__).resolve().parent
 REPORTS_DIR = Path(os.environ.get("LOST_BITCOIN_REPORTS_DIR")
@@ -203,6 +206,8 @@ def _stats_summary():
             " THEN 1 ELSE 0 END), 0) FROM purchases").fetchone()
         summary["purchases_total"] = row[0]
         summary["purchases_without_investigation"] = row[1]
+        summary["kit_purchases_total"] = estate_kit.kit_purchases_total()
+        summary["watch_purchases_total"] = watch_site.watch_purchases_total()
         detail = conn.execute(
             "SELECT product, amount_minor, currency, status, created_at,"
             " investigation_id, customer_id,"
@@ -458,6 +463,72 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self._count_view(parsed)
                     self._send_text(200, page, "text/html; charset=utf-8")
+            elif parsed.path == "/kit":
+                # Estate kit product page (dev-only until the lawyer
+                # review lands and Mark gives the go-live: NOT in the
+                # sitemap, llms.txt, or linked from the homepage yet).
+                self._count_view(parsed)
+                self._send_text(200, estate_kit.render_product_page(),
+                                "text/html; charset=utf-8")
+            elif parsed.path == "/watch":
+                # Watch-only monitor product page (dev-only until
+                # Resend is set up and Mark gives the go-live: NOT in
+                # the sitemap or llms.txt yet, same as the kit).
+                self._count_view(parsed)
+                self._send_text(200, watch_site.render_product_page(),
+                                "text/html; charset=utf-8")
+            elif parsed.path == "/api/watch/status":
+                # Paid-return check: has the verified webhook recorded
+                # this Stripe session yet? Never trusts the redirect
+                # alone — only a recorded (webhook-verified) purchase
+                # activates watching.
+                session_id = parse_qs(parsed.query).get("session_id", [""])[0]
+                purchase = watch_site.find_watch_purchase_by_session(session_id) if session_id else None
+                if purchase is None:
+                    self._send_json(200, {"paid": False})
+                else:
+                    self._send_json(200, {"paid": True, "email": purchase["email"]})
+            elif parsed.path == "/api/watch/list":
+                # Active watches for one paid email. Unpaid visitors
+                # get a 402, not an empty list — watching is a paid
+                # product, and the page's buy box is the way in.
+                email = parse_qs(parsed.query).get("email", [""])[0]
+                if not watch_site.has_active_watch(email):
+                    self._send_json(402, {
+                        "error": "Watching is $50 CAD for a year. Buy it "
+                                 "on this page first, then add the "
+                                 "addresses you want watched."})
+                else:
+                    self._send_json(200, {"watches": watch_monitor.list_watches(email)})
+            elif parsed.path == "/api/kit/download":
+                token = parse_qs(parsed.query).get("token", [""])[0]
+                purchase_id = estate_kit.consume_download_token(token)
+                if purchase_id is None:
+                    self._send_json(403, {"error": "That download link is invalid, expired, or already used."})
+                elif not estate_kit.KIT_PDF_PATH.exists():
+                    self._send_json(500, {"error": "The kit file is not available yet."})
+                else:
+                    body = estate_kit.KIT_PDF_PATH.read_bytes()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/pdf")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.send_header("Content-Disposition",
+                                     f'attachment; filename="{estate_kit.KIT_PDF_FILENAME}"')
+                    self._security_headers()
+                    self.end_headers()
+                    self.wfile.write(body)
+            elif parsed.path == "/api/kit/status":
+                # Paid-return check: has the verified webhook recorded
+                # this Stripe session yet? Never trusts the redirect
+                # alone — only a recorded (webhook-verified) purchase
+                # mints a download token.
+                session_id = parse_qs(parsed.query).get("session_id", [""])[0]
+                purchase = estate_kit.find_kit_purchase_by_session(session_id) if session_id else None
+                if purchase is None:
+                    self._send_json(200, {"paid": False})
+                else:
+                    token = estate_kit.issue_download_token(purchase["purchase_id"])
+                    self._send_json(200, {"paid": True, "download_token": token})
             elif parsed.path == "/api/stats":
                 key = (self.headers.get("X-Stats-Key") or "").encode()
                 if not hmac.compare_digest(key, SECRET):
@@ -545,7 +616,19 @@ class Handler(BaseHTTPRequestHandler):
             if parsed.path == "/api/stripe/webhook":
                 return self._stripe_webhook()
             data = self._read_json()
-            if parsed.path == "/api/start":
+            if parsed.path == "/api/kit/checkout":
+                self._kit_checkout(data)
+            elif parsed.path == "/api/kit/demo-pay":
+                self._kit_demo_pay(data)
+            elif parsed.path == "/api/watch/checkout":
+                self._watch_checkout(data)
+            elif parsed.path == "/api/watch/demo-pay":
+                self._watch_demo_pay(data)
+            elif parsed.path == "/api/watch/add":
+                self._watch_add(data)
+            elif parsed.path == "/api/watch/remove":
+                self._watch_remove(data)
+            elif parsed.path == "/api/start":
                 self._start(data)
             elif parsed.path == "/api/claim":
                 self._claim(data)
@@ -587,6 +670,92 @@ class Handler(BaseHTTPRequestHandler):
             payments.LAST_EVENT_DIAG["outcome"] = "duplicate_delivery"
         _save_webhook_diag()
         self._send_json(200, {"received": True})
+
+    # -- estate kit (standalone product: no investigation, no lead gate)
+    def _kit_checkout(self, data):
+        """Start a kit checkout. The only field collected is an email,
+        for the receipt and the download link. No investigation id is
+        involved, so the credible-lead gating of /api/checkout does
+        not apply here — and is not touched by this path."""
+        if self._throttled():
+            return self._send_json(429, {"error": "Too many attempts. Please try again later."})
+        email = str(data.get("email", "")).strip()
+        if not estate_kit.valid_email(email):
+            return self._send_json(400, {
+                "error": "Please enter a valid email address — it is only "
+                         "used for the receipt and your download link."})
+        checkout = payments.create_kit_checkout(email)
+        checkout["product"] = "estate_kit"
+        _record_event("kit_checkout_started")
+        self._send_json(200, checkout)
+
+    def _kit_demo_pay(self, data):
+        """Complete a demo kit payment (dev only; disabled the moment
+        Stripe is configured). Records the purchase and returns a
+        single-use download token."""
+        email = str(data.get("email", "")).strip()
+        try:
+            result = estate_kit.complete_kit_demo_payment(
+                str(data.get("demo_token", "")), email)
+        except ValueError as error:
+            return self._send_json(400, {"error": str(error)})
+        _record_event("kit_purchased")
+        self._send_json(200, result)
+
+    # -- watch-only monitor (standalone product: no investigation, no lead gate)
+    def _watch_checkout(self, data):
+        """Start a monitor checkout. The only field collected is an
+        email, for the receipt and the alerts. No investigation id is
+        involved, so the credible-lead gating of /api/checkout does
+        not apply here — and is not touched by this path."""
+        if self._throttled():
+            return self._send_json(429, {"error": "Too many attempts. Please try again later."})
+        email = str(data.get("email", "")).strip()
+        if not watch_site.valid_email(email):
+            return self._send_json(400, {
+                "error": "Please enter a valid email address — it is only "
+                         "used for the receipt and your alerts."})
+        checkout = payments.create_watch_checkout(email)
+        checkout["product"] = "watch_monitor"
+        _record_event("watch_checkout_started")
+        self._send_json(200, checkout)
+
+    def _watch_demo_pay(self, data):
+        """Complete a demo monitor payment (dev only; disabled the moment
+        Stripe is configured). Records the purchase, which activates a
+        year of watching for that email."""
+        email = str(data.get("email", "")).strip()
+        try:
+            result = watch_site.complete_watch_demo_payment(
+                str(data.get("demo_token", "")), email)
+        except ValueError as error:
+            return self._send_json(400, {"error": str(error)})
+        _record_event("watch_purchased")
+        self._send_json(200, result)
+
+    def _watch_add(self, data):
+        """Start watching one address. Paid only: an unpaid visitor
+        gets a 402, not a watch. Address validation (including the
+        protective refusal of seed phrases / private keys) lives in
+        watch_monitor.add_watch and surfaces as a 400 here."""
+        email = str(data.get("email", "")).strip()
+        if not watch_site.has_active_watch(email):
+            return self._send_json(402, {
+                "error": "Watching is $50 CAD for a year. Buy it on the "
+                         "monitor page first, then add the addresses you "
+                         "want watched."})
+        watch = watch_monitor.add_watch(
+            email, str(data.get("address", "")),
+            str(data.get("label", "")) or None)
+        self._send_json(200, watch)
+
+    def _watch_remove(self, data):
+        """Stop watching an address. Ungated on purpose: stopping is a
+        cancellation, and nobody should be trapped in a watch because
+        their year ran out."""
+        removed = watch_monitor.remove_watch(
+            str(data.get("email", "")), str(data.get("address", "")))
+        self._send_json(200, {"removed": removed})
 
     # -- endpoints
     def _click_event(self, data):
