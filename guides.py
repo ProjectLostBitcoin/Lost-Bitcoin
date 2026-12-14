@@ -1640,6 +1640,41 @@ GUIDES = [
              "No. Locating a public balance is free and instant — anyone can do it — and it proves nothing about access. The fee is the product being sold. Real recovered money never needs a toll booth, and no legitimate service asks for a seed phrase or charges a 'release,' 'unlock,' or 'tax' fee. Paste their message into our free scam checker before replying."),
         ],
     },
+    {
+        "slug": "backup-drive-bitcoin-wallet",
+        "title": "Found a Backup Drive in a Drawer? It Might Hold a Bitcoin Wallet",
+        "description": "An old external drive or USB stick from your Bitcoin days can hold a wallet backup, an exported file, or a whole old wallet folder. What to look for, what never to do, and why a backup drive is one of the strongest leads there is.",
+        "dek": "Sorting a drawer, you find an old backup drive or USB stick from the years you bought Bitcoin. It looks like junk. It might be the only surviving copy of your wallet",
+        "body": """
+<h2>Why an old drive matters so much</h2>
+<p>Years ago, many buyers did what the wallet software told them: they made a backup, onto whatever was handy — an external drive, a USB stick, a folder copied off a dying laptop. The computer got replaced and the password faded, but the drive went into a drawer and survived. It can hold a wallet backup, an exported file, or a full old wallet folder. If the right file is there, it is not a hint about your Bitcoin. It may be the wallet itself.</p>
+<h2>First: do not format it, clean it up, or experiment on it</h2>
+<p>The biggest risk to an old drive is not age — it is a well-meaning tidy-up. Do not format it, delete apparent duplicates, or plug it into random "wallet recovery" software: tools that ask you to upload a wallet file or type in secrets are how people lose Bitcoin they had already found. If it clicks, errors, or will not mount, stop powering it on; a failing drive can worsen each time. Preserve exactly what is on it until you know what you have.</p>
+<h2>What to look for</h2>
+<p>When you look — copy the contents first and browse the copy — these names matter:</p>
+<ul>
+<li><b>wallet.dat</b> — the classic Bitcoin Core wallet file. Finding one is a STRONG POSSIBILITY at minimum; it is the file the whole search usually revolves around.</li>
+<li><b>Folders named Bitcoin, Electrum, MultiBit, Armory, or Exodus</b> — a copied wallet folder can hold the wallet file, backups, and settings together.</li>
+<li><b>Files ending in .wallet, .key, .aes, or .json</b> — exported wallet files and keystore files from various wallet apps.</li>
+<li><b>Anything labelled backup, keys, seed, or a date from your buying years</b> — people named these files for their future selves, and the labels are often honest.</li>
+<li><b>Text files, screenshots, or photos of words</b> — handle these with extreme care, never photograph or upload them, and never type them into a website.</li>
+</ul>
+<p>Note file names, sizes, and dates before opening anything — that list alone is real evidence.</p>
+<h2>What a drive backup can and cannot prove</h2>
+<p>A wallet file proves a wallet existed on that device — that can be CONFIRMED. Whether it holds your coins, whether it is encrypted, and whether its password can be remembered are separate questions, classified STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN until the evidence says more. A forgotten password is not always a dead end, but nobody can promise that outcome. The drive turns "I think I had Bitcoin somewhere" into a specific, examinable lead.</p>
+<h2>How we can help, and what it costs</h2>
+<p>Start with the <a href="https://lostbitcoin.org/">free assessment</a>: describe the drive and what you found (file names only — never the files, seed phrases, private keys, or wallet passwords). If that shows a credible lead, the Investigation Report is $9.99 and lays out what the evidence supports and the safest next steps; AI Guided Next Steps is $6.99, and a Wallet Report on a specific address is $4.99 for the first address and $1.99 for each additional address. If there is no credible lead, no paid report is offered at all. We never ask for seed phrases, private keys, or wallet passwords, and recovery is never guaranteed — what we sell is investigation, evidence, and guidance.</p>
+<div class="warn"><p><b>Never upload a wallet file to a website.</b> No legitimate service needs your wallet.dat, your seed phrase, or your password to tell you whether you have a lead. File names and dates are enough to start. Anyone asking for the file itself is asking for the money.</p></div>
+""",
+        "faq": [
+            ("I found an old USB stick but I am afraid to plug it in. What should I do?",
+             "That caution is well placed. Do not format it or run cleanup or recovery software on it. If you look, copy the contents first and browse the copy, and write down file names, sizes, and dates. If the drive clicks, errors, or will not mount, stop powering it on and get advice before trying again — a failing drive can get worse with each attempt."),
+            ("What file names suggest a Bitcoin wallet is on the drive?",
+             "The big one is wallet.dat, the Bitcoin Core wallet file. Also look for folders named Bitcoin, Electrum, MultiBit, Armory, or Exodus, files ending in .wallet, .key, .aes, or .json, and anything labelled backup, keys, or seed. Note the names only — never upload the files or type any words you find into a website."),
+            ("Does finding a wallet file mean my Bitcoin is recovered?",
+             "No, and anyone who promises that is not being honest. A wallet file proves a wallet existed and is one of the strongest leads there is, but whether it holds your coins and whether its password can be remembered are separate questions. That is what an investigation classifies — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — before you spend anything beyond the free assessment."),
+        ],
+    },
 ]
 
 
