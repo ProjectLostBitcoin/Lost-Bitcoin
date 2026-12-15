@@ -129,6 +129,7 @@ GUIDES = [
 </ul>
 <h2>What an executor actually needs</h2>
 <p>An estate needs a documented inventory: what accounts, wallets and addresses are known; what's confirmed on the public blockchain; what's a lead; and what's honestly unknown. That documentation is exactly what an investigation produces — evidence the estate file, the accountant, and the beneficiaries can rely on, without anyone promising the Bitcoin can be recovered. A single address found in the papers can be checked with a Wallet Report ($4.99). This guide is general information, not legal advice — for the estate's legal questions, your estate lawyer is the right call.</p>
+<p>For the practical side, our <a href="https://lostbitcoin.org/checklist">free executor checklist</a> walks through the first 72 hours, first week, and first month in order. And if the papers turn up a public Bitcoin address, the <a href="https://lostbitcoin.org/watch">watch-only monitor</a> ($50 CAD/year) can email you if coins ever move — it only ever needs the public address, never keys or passwords.</p>
 """,
         "faq": [
             ("The will mentions Bitcoin but there are no passwords. Is it gone?",
@@ -283,6 +284,7 @@ GUIDES = [
 <h2>What a Wallet Report actually does</h2>
 <p>A Wallet Report ($4.99) documents the address's complete public story in plain English: when it was first and last used, how much it received and sent in total, what it holds now, and whether the activity pattern fits your story — bought in 2014 and untouched since, say. It's evidence you can act on and share with family or an executor. What it can't do is give you the keys: no report can, and anyone who says otherwise is selling the next step of a scam.</p>
 <div class="warn"><p><b>The classic trap:</b> a "recovery service" shows you an address with a balance — free information — then charges a "release fee" to unlock it. There is nothing to release. Locating was never the hard part.</p></div>
+<p>And if the address does hold coins you can't yet reach, you don't have to keep checking it by hand: the <a href="https://lostbitcoin.org/watch">watch-only monitor</a> ($50 CAD/year, up to 25 addresses) emails you if the coins move. It only needs the public address — never a seed phrase, private key, or password.</p>
 """,
         "faq": [
             ("Someone showed me an address and said it's my recovered Bitcoin. Is it?",
@@ -662,6 +664,7 @@ GUIDES = [
 <h2>Expect scam approaches aimed at estates</h2>
 <p>Estates are targeted. Families who mention inherited crypto in public receive direct messages from fake "recovery" services within hours. Ignore all DMs. No legitimate service contacts you first, guarantees recovery, charges a "release" fee, or asks for a seed phrase, private key, or wallet password. For the fuller family walkthrough, read <a href="https://lostbitcoin.org/guides/spouse-parent-passed-away-bitcoin">Your Spouse or Parent Passed Away and Had Bitcoin: First Steps for Families and Executors</a>.</p>
 <p>Start with our free assessment. It organizes what the statements show and classifies whether a credible lead exists. An Investigation Report ($9.99) is only offered when a credible lead exists; the AI Guided Next Steps walkthrough ($6.99) is likewise only for cases with a real lead. If there is no credible lead, you pay nothing — and the estate still has a clear record of what was checked.</p>
+<p>Before any of that, the <a href="https://lostbitcoin.org/checklist">free executor checklist</a> lays out the first 72 hours, first week, and first month — what to preserve, what to document, and what can safely wait.</p>
 """,
         "faq": [
             ("The statements prove Bitcoin was bought. Does that mean the estate can still access it?",
@@ -1045,6 +1048,7 @@ GUIDES = [
 <h2>What your executor will need it for</h2>
 <p>In Canada, subsection 70(5) of the Income Tax Act generally deems capital property disposed of at fair market value immediately before death, so the estate needs a dated inventory: what existed, and what it was worth that day. A roadmap with addresses makes that inventory buildable — balances are public, and a Wallet Report with a valuation date documents an address's balance and Canadian-dollar value on a specific date for the estate's accountant. What the estate must report is that accountant's call; this guide is general information, not tax or legal advice. Our <a href=\"https://lostbitcoin.org/guides/lost-bitcoin-tax-loss-documentation\">tax documentation guide</a> covers the records side.</p>
 <div class=\"warn\"><p><b>Beware \u201cinheritance vault\u201d and \u201ccrypto estate\u201d services that ask for your seed phrase.</b> The planning-side scam asks you to \u201csecure\u201d your coins by sending a seed phrase, private key, or wallet file to a company that will \u201crelease\u201d them to your family later. That is not estate planning; that is handing a stranger the money. No legitimate service needs your keys to help you write a roadmap, and none should ever hold them for you outside a regulated arrangement your own lawyer has reviewed. Run any such pitch through our free <a href=\"https://lostbitcoin.org/scam-check\">scam checker</a>, read the <a href=\"https://lostbitcoin.org/guides/bitcoin-recovery-service-scams\">9 Red Flags guide</a>, and check our <a href=\"https://lostbitcoin.org/guides/when-we-refuse-your-money\">when-we-refuse-your-money page</a> before paying anyone in this space — including us. And if the planning never happened and a family is starting from zero, an investigation classifies what the records show — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — with an Investigation Report ($9.99) only offered when a credible lead exists. Recovery is never guaranteed.</p></div>
+<p>One practical addition to the roadmap: list the public addresses your family should keep an eye on. A <a href="https://lostbitcoin.org/watch">watch-only monitor</a> ($50 CAD/year) can email them if coins move, using only public addresses — it gives your family an early warning without giving anyone the keys.</p>
 """,
         "faq": [
             ("Should I put my seed phrase in my will?",
@@ -1205,6 +1209,7 @@ GUIDES = [
 <li>Document what existed — including accounts with nothing left in them — before memories fade and accounts are closed.</li>
 </ul>
 <p>If you are earlier in this than an executor's paperwork stage — a spouse or parent has just died — start with our gentler <a href="https://lostbitcoin.org/guides/spouse-parent-passed-away-bitcoin">first steps for families guide</a> instead. It can wait until you are ready. And if the estate includes crypto more broadly, our <a href="https://lostbitcoin.org/guides/leave-bitcoin-instructions-for-family">leaving instructions for family guide</a> and the <a href="https://lostbitcoin.org/guides/executor-bitcoin-first-steps">executor's first steps guide</a> sit alongside this one.</p>
+<p>And for the whole sequence in one printable page, start with our <a href="https://lostbitcoin.org/checklist">free executor checklist</a> — first 72 hours, first week, first month.</p>
 """,
         "faq": [
             ("Do I need probate, or is the will enough?",
