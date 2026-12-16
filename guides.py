@@ -1680,6 +1680,39 @@ GUIDES = [
              "No, and anyone who promises that is not being honest. A wallet file proves a wallet existed and is one of the strongest leads there is, but whether it holds your coins and whether its password can be remembered are separate questions. That is what an investigation classifies — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — before you spend anything beyond the free assessment."),
         ],
     },
+    {
+        "slug": "bank-statement-exchange-charge-bitcoin",
+        "title": "That Old Bank Statement Charge Might Be Your Bitcoin Trail",
+        "description": "An old Interac e-transfer or card charge to a Bitcoin exchange proves a purchase happened, names the exchange, and dates it. How to read that charge — and what it decides next.",
+        "dek": "You cannot remember which exchange you used, or even whether you really bought Bitcoin. Your bank may remember for you: one old statement line can name the exchange, the date, and the amount.",
+        "body": """
+<h2>Why one statement line matters so much</h2>
+<p>Buying Bitcoin almost always started with ordinary money leaving an ordinary account. In Canada that was often an Interac e-transfer to an exchange; elsewhere it might be a card charge, a wire, or a bank transfer. Years later, that line is evidence: money went to a named exchange on a specific date, turning \u201cI think I bought some Bitcoin once\u201d into a confirmed starting point with a company name attached.</p>
+<p>That name decides the next step. If the exchange still operates, the route is usually account recovery through its own sign-in process, using the email you had then. If it shut down, the route is records: statements, purchase emails, tax filings, and any withdrawal address. Guessing wastes weeks; a statement charge ends the guessing.</p>
+<h2>Where to look</h2>
+<ul>
+<li><b>Online banking first.</b> Most banks keep several years of statements and transaction history online. Search for exchange names you half-remember, and for words like \u201cInterac e-transfer\u201d around the years you think you bought.</li>
+<li><b>Credit card statements too.</b> Some early purchases went on a card, and the charge may show a parent company or payment processor name rather than the exchange brand you remember.</li>
+<li><b>Ask the bank for older records.</b> Banks can usually retrieve archived statements for a fee — a normal request for your own records.</li>
+<li><b>Check the other side of the paper trail.</b> Tax returns, an accountant's file, and old email confirmations often date the same purchase and can confirm which exchange the charge belonged to.</li>
+</ul>
+<p>Write down the date, amount, and name exactly as they appear — the exact name identifies the company, including ones that later rebranded or closed.</p>
+<h2>What the charge proves — and what it does not</h2>
+<p>A statement charge can be <b>CONFIRMED</b> evidence that money went to that exchange on that date. It does not by itself prove how much Bitcoin you bought, whether you later sold it, or whether it is still in an account. Those are separate questions, and an honest investigation classifies each one: <b>CONFIRMED</b>, <b>STRONG POSSIBILITY</b>, <b>POSSIBLE LEAD</b>, or <b>UNKNOWN</b>. A charge plus a matching purchase-confirmation email is a strong trail. A charge alone is still a real lead — it names where to look next.</p>
+<p>If the trail turns up a Bitcoin address — in a withdrawal email, for example — that address can be checked against the public blockchain. A Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents what it received, what it sent, and what it holds now, in plain English. A balance alone never proves ownership or access.</p>
+<h2>How we can help, and what it costs</h2>
+<p>Start with the <a href=\"https://lostbitcoin.org/\">free assessment</a> and bring what the statement shows: the exchange name, dates, and amounts — never seed phrases, private keys, or wallet passwords, which we never ask for. If that shows a credible lead, the Investigation Report is $9.99 and lays out what the evidence supports and the safest next steps; AI Guided Next Steps is $6.99. If there is no credible lead, no paid report is offered at all. Lost Bitcoin sells investigation, evidence, and guidance — recovery is never guaranteed.</p>
+<div class=\"warn\"><p><b>One warning:</b> a statement charge is your evidence, for your eyes. Never send full bank statements to anyone who messages you offering to \u201ctrace\u201d your Bitcoin, and never pay a fee to \u201crelease\u201d funds someone claims to have found. Legitimate help starts with the free assessment and never needs your banking login.</p></div>
+""",
+        "faq": [
+            ("The charge name does not match any exchange I remember. Is it still useful?",
+             "Yes. Exchanges often billed through a parent company or payment processor, so the statement name can look unfamiliar while still identifying the company. Note it exactly as it appears, with the date and amount — matching that name to the right exchange is part of the investigation."),
+            ("My bank only shows a few years online. Can I get older statements?",
+             "Usually, yes. Banks keep archived records beyond what online banking displays and can retrieve older statements, sometimes for a fee. Credit card statements, tax returns, and old purchase-confirmation emails can fill the same gap."),
+            ("Does a statement charge prove my Bitcoin is still there?",
+             "No. It confirms money went to a named exchange on a date — a genuine, dated lead. Whether Bitcoin was bought, sold, withdrawn, or is still in an account are separate questions, classified CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN as the evidence comes in. Recovery is never guaranteed."),
+        ],
+    },
 ]
 
 
