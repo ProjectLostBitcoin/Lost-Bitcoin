@@ -1713,6 +1713,39 @@ GUIDES = [
              "No. It confirms money went to a named exchange on a date — a genuine, dated lead. Whether Bitcoin was bought, sold, withdrawn, or is still in an account are separate questions, classified CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN as the evidence comes in. Recovery is never guaranteed."),
         ],
     },
+    {
+        "slug": "bitcoin-marketplace-shut-down",
+        "title": "Bought Bitcoin on a Marketplace That's Gone? Your Options",
+        "description": "Peer-to-peer marketplaces like LocalBitcoins have closed, but the trail survives: trade emails, payment records, and any withdrawal to your own wallet address. What to look for and what each record proves.",
+        "dek": "The marketplace where you bought Bitcoin years ago no longer exists. That closes a website, not your history — the records of those trades usually survive somewhere else.",
+        "body": """
+<h2>The marketplace closed. The records didn't.</h2>
+<p>Plenty of early Bitcoin changed hands on peer-to-peer marketplaces — LocalBitcoins, which closed in 2023, was the best known — where buyers and sellers found each other and traded directly. If that is how you bought, there may be no company left to email and no account to sign back into. Usually it is not a dead end: a peer-to-peer trade left records in your inbox, your bank, and the blockchain itself.</p>
+<h2>What survives a marketplace shutdown</h2>
+<ul>
+<li><b>Trade and notification emails.</b> Marketplaces emailed confirmations for trades, deposits, and withdrawals. Search every old inbox you still control for the marketplace name, and for words like \u201ctrade complete,\u201d \u201cwithdrawal,\u201d and \u201cdeposit.\u201d A single confirmation can date the purchase and name the amount.</li>
+<li><b>Payment records.</b> On a peer-to-peer marketplace you paid the seller directly — by bank transfer, Interac e-transfer, cash deposit, or another method. Your bank statements from those years can show who you paid, when, and how much, </li>
+<li><b>Chat logs and screenshots.</b> Trade conversations, saved usernames, and screenshots of your balance or trade history are all evidence. Check old phones and photo backups.</li>
+<li><b>Tax records.</b> If you reported a purchase or a sale, your tax file or your accountant's copy may hold dates and amounts.</li>
+</ul>
+<h2>The record that matters most: a withdrawal to your own wallet</h2>
+<p>Many marketplace buyers moved their Bitcoin off the platform into a wallet they controlled. If you did, the withdrawal confirmation — or any note where you wrote down the destination — names a Bitcoin address. That address is a live lead: it can be checked against the public blockchain to see what it received, what it sent, and what it holds today. A Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents that history in plain English. An address does not prove access, but it turns \u201cI bought some Bitcoin somewhere\u201d into a specific, examinable trail.</p>
+<p>If you never withdrew and left a balance on the marketplace, the honest answer is harder: when a platform closes, balances left on it are usually gone with it, and no investigation can reopen the company. Even then, records are worth gathering first — some people who believe they left coins on a platform actually withdrew them and forgot.</p>
+<h2>What the evidence can and cannot prove</h2>
+<p>An honest investigation classifies each finding: <b>CONFIRMED</b> (a record or the blockchain shows it directly), <b>STRONG POSSIBILITY</b>, <b>POSSIBLE LEAD</b>, or <b>UNKNOWN</b>. A trade email can confirm a purchase happened. A withdrawal address can confirm where coins went. Whether the wallet that received them can still be opened is a separate question, and nobody can promise that outcome.</p>
+<h2>How we can help, and what it costs</h2>
+<p>Start with the <a href=\"https://lostbitcoin.org/\">free assessment</a> and bring what survives: the marketplace name, approximate years, and any emails, payment records, or addresses you find. If that shows a credible lead, the Investigation Report is $9.99 — offered only when a credible lead exists — and AI Guided Next Steps is $6.99. If there is no credible lead, no paid report is offered at all. We never ask for seed phrases, private keys, or wallet passwords. Lost Bitcoin sells investigation, evidence, and guidance — recovery is never guaranteed.</p>
+<div class=\"warn\"><p><b>Beware anyone claiming to reopen a closed marketplace.</b> Scammers impersonate defunct platforms and offer to \u201crelease\u201d old balances for a fee, or ask for a seed phrase to \u201cverify\u201d your account. A closed marketplace has no staff emailing former users. Never pay a release fee, and never share a seed phrase, private key, or wallet password with anyone.</p></div>
+""",
+        "faq": [
+            ("LocalBitcoins closed. Is my Bitcoin gone?",
+             "It depends where the Bitcoin was when it closed. If you withdrew it to a wallet you controlled, the marketplace closing does not affect it — the withdrawal address is a live lead that can be checked on the public blockchain. If a balance was left on the platform, it is usually gone with the company. Records come first: many people who think they left coins behind actually withdrew them."),
+            ("What records should I look for first?",
+             "Search old inboxes for the marketplace name and for trade, deposit, and withdrawal confirmations. Check bank statements from your buying years for payments to sellers. Look for chat logs, screenshots, and tax records. The single most valuable find is a withdrawal confirmation naming the wallet address your Bitcoin went to."),
+            ("Can you get my balance back from a closed marketplace?",
+             "No one can promise that, and anyone who does is not being honest. A closed company cannot be reopened by an investigation. What an investigation can do is establish what the surviving records prove — classified CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — including whether you withdrew the coins to your own wallet, which is where a real lead usually lives."),
+        ],
+    },
 ]
 
 
