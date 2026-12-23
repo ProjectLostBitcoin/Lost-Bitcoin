@@ -1746,6 +1746,39 @@ GUIDES = [
              "No one can promise that, and anyone who does is not being honest. A closed company cannot be reopened by an investigation. What an investigation can do is establish what the surviving records prove — classified CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — including whether you withdrew the coins to your own wallet, which is where a real lead usually lives."),
         ],
     },
+    {
+        "slug": "cant-remember-which-exchange-bitcoin",
+        "title": "Can't Remember Which Exchange You Used? Location and Records Can Tell You",
+        "description": "You bought Bitcoin years ago but cannot remember which exchange. Where you lived and when you bought narrows the list fast, and bank records and old emails can name it. Here is how that narrowing works.",
+        "dek": "You know roughly when you bought Bitcoin, and where you were living — but the exchange name is gone. That is more to work with than you think: place and year cut the possibilities down to a short list.",
+        "body": """
+<h2>Start with where and when, not with the name</h2>
+<p>Most people try to remember the exchange name directly, and draw a blank. Work backwards instead. In any given country and year, only a handful of exchanges were realistically available to an ordinary buyer — they needed local bank transfers, local currency, and a way for you to sign up. Buying in Canada around 2017 gives a very different short list from the United States in 2013. Place and year usually narrow dozens of possibilities to three or four names — exactly how the exchange suggestions in our free assessment work.</p>
+<h2>Records that can name the exchange</h2>
+<ul>
+<li><b>Bank and card statements.</b> Buying started with ordinary money leaving an ordinary account — an Interac e-transfer, a card charge, a wire. The statement line names the company, the date, and the amount, even if it billed through a parent company or payment processor.</li>
+<li><b>Old emails.</b> Search every inbox you still control for words like \u201cwelcome,\u201d \u201cverify your account,\u201d \u201cdeposit,\u201d and \u201cpurchase confirmation,\u201d plus the names on your short list. A single confirmation email can settle the question outright.</li>
+<li><b>Tax records.</b> If you reported a purchase or a sale, your tax file or your accountant's copy may hold the exchange name, dates, and amounts.</li>
+<li><b>Browser and app traces.</b> Old bookmarks, saved logins, authenticator entries, and phone backups sometimes preserve the name even when memory does not.</li>
+</ul>
+<h2>Once it is identified, the road is the exchange's own</h2>
+<p>Knowing the exchange changes everything, because the next step is usually not an investigation trick — it is that exchange's own account-recovery process. If it still operates, sign-in usually starts with the email address you had then and a password reset, done only on the official site you type yourself, never through an old email link. If the exchange has shut down, the road runs through records and any claims process instead: statements, purchase emails, and any withdrawal address.</p>
+<p>If your records turn up a Bitcoin address, a Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents its history on the public blockchain in plain English. A balance alone never proves ownership or access.</p>
+<h2>What the evidence can and cannot prove</h2>
+<p>An honest investigation classifies each finding: <b>CONFIRMED</b> (a record shows it directly), <b>STRONG POSSIBILITY</b>, <b>POSSIBLE LEAD</b>, or <b>UNKNOWN</b>. A short list built from place and year is a POSSIBLE LEAD. A statement charge or confirmation email naming the exchange is CONFIRMED. Whether the account still holds anything, and whether you can get back into it, are separate questions — and nobody can promise that outcome.</p>
+<h2>How we can help, and what it costs</h2>
+<p>Start with the <a href=\"https://lostbitcoin.org/\">free assessment</a> and bring what you remember: the country, the approximate years, and any statement lines or emails you find. If that shows a credible lead, the Investigation Report is $9.99 — offered only when a credible lead exists — and AI Guided Next Steps is $6.99. If there is no credible lead, no paid report is offered at all. We never ask for seed phrases, private keys, or wallet passwords. Lost Bitcoin sells investigation, evidence, and guidance — recovery is never guaranteed.</p>
+<div class=\"warn\"><p><b>Beware anyone who claims they can check \u201call exchanges\u201d for you.</b> There is no master list an agent can search, and no legitimate service needs a fee, a seed phrase, or your banking login to tell you which exchange you used. The short list comes from your place, your years, and your own records — anyone selling a shortcut around that is selling a scam.</p></div>
+""",
+        "faq": [
+            ("I only remember the year and the country. Is that enough to start?",
+             "Yes — that is exactly how the narrowing works. In a given country and year, only a handful of exchanges were realistically available to an ordinary buyer, so place and era cut the possibilities to a short list. Bank statements and old emails then confirm which name on that list was yours."),
+            ("What records are most likely to name the exchange?",
+             "Bank or card statements from your buying years, showing an e-transfer, charge, or wire to the exchange, and old emails — welcome messages, verification notices, deposit and purchase confirmations. Tax records and old bookmarks or authenticator entries can help too. Note names and dates exactly as they appear."),
+            ("Once I know the exchange, can you get me back into my account?",
+             "No one can promise that. If the exchange still operates, account recovery runs through its own process, starting with the email you had then, on the official site only. If it shut down, the path is records and any claims process. An investigation classifies what the evidence proves — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — before you spend anything beyond the free assessment."),
+        ],
+    },
 ]
 
 
