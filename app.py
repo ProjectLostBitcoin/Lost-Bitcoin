@@ -791,16 +791,21 @@ class Handler(BaseHTTPRequestHandler):
         - hero_click (kind: lost_bitcoin / bitcoin_address) — did a
           visitor reach for the start button at all?
         - assessment_step (kind: "1".."10", the question being shown) —
-          where do starters drop off?
+          where do starters drop off? (Order changed 2026-12-26
+          overhaul: step 1 is now the device question; 9 questions.)
+        - assessment_skip (kind: "1".."9") — which questions get skipped?
+        - assessment_back / assessment_early_results (kind:
+          lost_bitcoin) — back-button and see-results-early use.
         - results_viewed (kind: lost_bitcoin / bitcoin_address) — did a
           starter reach their free results?
         Anything else is refused and records nothing."""
         event = str(data.get("event", ""))
         kind = str(data.get("kind", ""))
-        if event in ("hero_click", "results_viewed"):
+        if event in ("hero_click", "results_viewed",
+                     "assessment_back", "assessment_early_results"):
             if kind not in ("lost_bitcoin", "bitcoin_address"):
                 return self._send_json(400, {"error": "Unknown event."})
-        elif event == "assessment_step":
+        elif event in ("assessment_step", "assessment_skip"):
             if kind not in {str(n) for n in range(1, 11)}:
                 return self._send_json(400, {"error": "Unknown event."})
         else:

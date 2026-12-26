@@ -618,6 +618,28 @@ input:focus {
 
 }
 
+
+/* ---- Questionnaire overhaul 2026-12-26 ---- */
+.q-clues { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+.q-clue-chip { background:rgba(240,185,11,.14); border:1px solid rgba(240,185,11,.5); color:#f0b90b;
+  border-radius:20px; padding:6px 12px; font-size:13px; font-weight:700; }
+.q-clue-chip.none { background:#1b2a47; border-color:#2a3f66; color:#9aa7bd; font-weight:400; }
+.q-feedback { background:#0e2038; border-left:4px solid #f0b90b; border-radius:8px;
+  padding:12px 16px; margin:0 0 18px; font-size:15px; line-height:1.55; color:#dbe4f3; }
+.q-why { font-size:13px; color:#7d8dab; margin:2px 0 16px; }
+.q-why b { color:#9aa7bd; }
+.q-nav { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; align-items:center; }
+.q-nav .button { margin-top:0; }
+.q-skip { background:none; border:none; color:#9aa7bd; font-size:15px; cursor:pointer;
+  text-decoration:underline; padding:12px 6px; min-height:48px; }
+.q-skip:hover { color:#f0b90b; }
+.q-early { margin-top:26px; border-top:1px solid #1c2c4e; padding-top:16px; font-size:14px; }
+.option { min-height:58px; line-height:1.45; }
+.option:active { border-color:#f0b90b; background:#16294d; }
+.q-trust-row { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:#9aa7bd; margin-top:14px; }
+.q-trust-row span::before { content:"✓ "; color:#f0b90b; font-weight:800; }
+@media(max-width:600px){ .option{font-size:16px;padding:16px 14px} h2{font-size:24px;line-height:1.3} }
+
 .hidden { display: none; }
 
 footer {
@@ -681,6 +703,10 @@ footer {
     <p>You don't need to remember everything. Tell us what you can, and we'll help you investigate the rest. The check is free, takes about two minutes, and you see your results before we ask for anything.</p>
 
     <button class="button" style="font-size:19px;padding:18px 30px" onclick="startFlow('lost_bitcoin')">START THE FREE CHECK →</button>
+
+    <div class="q-trust-row" style="justify-content:center">
+        <span>9 quick questions</span><span>See your clues as you go</span><span>No email needed to see results</span><span>Never ask for seed phrases</span>
+    </div>
 
     <br>
 
@@ -766,9 +792,11 @@ footer {
 
     <div class="eyebrow">Your investigation</div>
 
-    <p class="q-intro">About 2 minutes · Plain questions, no wrong answers · We never ask for seed phrases or passwords.</p>
+    <p class="q-intro">About 2 minutes · "I don't know" is always a fine answer · We never ask for seed phrases or passwords.</p>
 
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
+
+    <div id="clueBar"></div>
 
     <div id="questionArea"></div>
 
@@ -871,180 +899,141 @@ footer {
 
 const answers = {};
 
+/* Questionnaire overhaul 2026-12-26 (Mark: "people are interested
+   but we aren't grabbing them"). Funnel showed the biggest drop at
+   Q1->Q2: the old Q1 was abstract ("How did the Bitcoin come into
+   your life?", 6 options) with no payoff for answering. New order
+   front-loads concrete clue questions people can answer instantly
+   (device, records, email), shows each clue as it's found, and
+   drops the old final question, which repeated Q1. Question keys
+   and stored values are UNCHANGED where they existed, so server-side
+   lead detection (investigation_controller._LEAD_SIGNALS) and the
+   results page keep working exactly as before. */
 const questions = [
 
     {
-
-        key:"source",
-
-        title:"How did the Bitcoin come into your life?",
-
-        help:"Pick the closest one. It's okay if you're not sure — most people aren't, at first.",
-
-        options:[
-
-            {label:"I bought it on a website or app (like Coinbase)", value:"I bought it through an exchange"},
-
-            {label:"It was in a wallet program on my computer", value:"I stored it in a wallet on a computer"},
-
-            {label:"I used a wallet app on my phone, or a website", value:"I used a mobile or online wallet"},
-
-            {label:"Someone sent it to me", value:"Someone sent Bitcoin to me"},
-
-            {label:"I mined it (my computer created it)", value:"I mined Bitcoin"},
-
-            {label:"I'm honestly not sure", value:"I'm not sure"}
-
-        ]
-
-    },
-
-    {
-
-        key:"email",
-
-        title:"Can you still get into the email account you used back then?",
-
-        help:"Old purchase emails are one of the best clues there is. It's fine if the answer is no.",
-
-        options:["Yes","No","I'm not sure"]
-
-    },
-
-    {
-
         key:"device",
-
-        title:"Do you still have the computer, phone, or backup drive from back then?",
-
-        help:"Even if it won't turn on, keep it — don't wipe it or throw it out. It may hold the key clue.",
-
-        options:["Yes","No","I have an external drive or backup","I'm not sure"]
-
-    },
-
-    {
-
-        key:"year",
-
-        title:"Roughly when was that?",
-
-        help:"A guess is fine. Pick the closest range — or \"I don't remember\".",
-
+        part:"Part 1 of 3 · Your clues",
+        title:"Do you still have the old computer, phone, or backup drive from back then?",
+        help:"Even if it won't turn on — don't wipe it or throw it out.",
+        why:"An old device is the single most common place a lost wallet still exists.",
+        skipValue:"I'm not sure",
         options:[
-
-            "2009–2011","2012–2013","2014–2015",
-
-            "2016–2017","2018–2020","2021 or later",
-
-            "I don't remember"
-
+            {label:"Yes, I still have it", value:"Yes"},
+            {label:"I have an external drive or backup", value:"I have an external drive or backup"},
+            {label:"No, it's gone", value:"No"},
+            {label:"I'm not sure", value:"I'm not sure"}
         ]
-
     },
 
     {
-
-        key:"exchange",
-
-        title:"Do you remember the name of the website or app where you bought it?",
-
-        condition:()=>answers.source==="I bought it through an exchange",
-
-        type:"text",
-
-        placeholder:"For example, Mt. Gox, Coinbase or Bitstamp",
-
-        help:"Type what you remember — or type \"not sure\". If a name below rings a bell, you can tap it."
-
-    },
-
-    {
-
         key:"records",
-
-        title:"Do you have any old records from back then?",
-
-        help:"Emails, bank statements, screenshots — anything at all helps. It's fine if you have none.",
-
+        part:"Part 1 of 3 · Your clues",
+        title:"Do you have any old records — emails, bank statements, screenshots?",
+        help:"Anything at all helps. It's completely fine if you have none.",
+        why:"One old purchase email can name the exchange, the date, and the amount.",
+        skipValue:"I'm not sure",
         options:[
-
             "Purchase confirmation emails",
-
             "Bank or credit card statements",
-
             {label:"Transaction IDs or wallet addresses (long codes from back then)", value:"Transaction IDs or wallet addresses"},
-
             "Several of these",
-
             "None that I know of",
-
             "I'm not sure"
-
         ]
-
     },
 
     {
-
-        key:"account",
-
-        title:"Can you still log in to that old account?",
-
-        help:"If you haven't tried yet, that's fine — just say so.",
-
-        options:["Yes","No","I haven't tried","The service may no longer exist"]
-
-    },
-
-    {
-
-        key:"withdrawal",
-
-        title:"Did you ever move the Bitcoin somewhere else?",
-
-        help:"For example, from the website to a wallet app or a small device like a Ledger. \"I don't remember\" is a fine answer.",
-
-        options:["Yes","No","Possibly","I don't remember"]
-
-    },
-
-    {
-
-        key:"amount",
-
-        title:"Roughly how much was it?",
-
-        type:"text",
-
-        placeholder:"For example, 2 BTC, $500 worth, or I don't know",
-
-        help:"A rough guess is plenty. If you have no idea, type \"I don't know\"."
-
-    },
-
-    {
-
-        key:"purchase",
-
-        title:"Last one — just to double-check, how did you get the Bitcoin?",
-
-        help:"This helps us double-check the trail. \"I don't remember\" is fine.",
-
+        key:"email",
+        part:"Part 1 of 3 · Your clues",
+        title:"Can you still get into the email account you used back then?",
+        help:"That's where purchase confirmations and account-recovery links live.",
+        why:"Email access is often the fastest route back into an old account.",
+        skipValue:"I'm not sure",
         options:[
-
-            "I purchased it with money",
-
-            "Someone transferred it to me",
-
-            "I mined it",
-
-            "A combination of these",
-
-            "I don't remember"
-
+            {label:"Yes, I can still open it", value:"Yes"},
+            {label:"No, I can't get in", value:"No"},
+            {label:"I'm not sure", value:"I'm not sure"}
         ]
+    },
 
+    {
+        key:"source",
+        part:"Part 2 of 3 · What happened",
+        title:"How did the Bitcoin come into your life?",
+        help:"Pick the closest one. Most people aren't 100% sure — that's normal.",
+        why:"This decides where the trail starts: an exchange account, a wallet, or a person.",
+        skipValue:"I'm not sure",
+        options:[
+            {label:"I bought it on a website or app (like Coinbase)", value:"I bought it through an exchange"},
+            {label:"It was in a wallet program on my computer", value:"I stored it in a wallet on a computer"},
+            {label:"I used a wallet app on my phone, or a website", value:"I used a mobile or online wallet"},
+            {label:"Someone sent it to me", value:"Someone sent Bitcoin to me"},
+            {label:"I mined it (my computer created it)", value:"I mined Bitcoin"},
+            {label:"I'm honestly not sure", value:"I'm not sure"}
+        ]
+    },
+
+    {
+        key:"year",
+        part:"Part 2 of 3 · What happened",
+        title:"Roughly when was that?",
+        help:"A guess is fine — pick the closest range.",
+        why:"The year narrows which exchanges and wallets even existed then.",
+        skipValue:"I don't remember",
+        options:[
+            "2009–2011","2012–2013","2014–2015",
+            "2016–2017","2018–2020","2021 or later",
+            "I don't remember"
+        ]
+    },
+
+    {
+        key:"exchange",
+        part:"Part 2 of 3 · What happened",
+        title:"Do you remember the name of the website or app?",
+        condition:()=>answers.source==="I bought it through an exchange",
+        type:"text",
+        placeholder:"For example, Mt. Gox, Coinbase or Bitstamp",
+        help:"Type what you remember — or tap a name below if it rings a bell.",
+        why:"A named exchange means a concrete account-recovery or claims route to check.",
+        skipValue:"not sure"
+    },
+
+    {
+        key:"account",
+        part:"Part 3 of 3 · Where it stands",
+        title:"Can you still log in to that old account?",
+        help:"Haven't tried yet? That's a useful answer too — say so.",
+        why:"If the account still opens, the answer may be sitting right there.",
+        skipValue:"I'm not sure",
+        options:["Yes","No","I haven't tried","The service may no longer exist"]
+    },
+
+    {
+        key:"withdrawal",
+        part:"Part 3 of 3 · Where it stands",
+        title:"Did you ever move the Bitcoin somewhere else?",
+        help:"For example, from the website to a wallet app or a small device like a Ledger.",
+        why:"A withdrawal leaves a permanent public record — often the strongest trail there is.",
+        skipValue:"I don't remember",
+        options:["Yes","No","Possibly","I don't remember"]
+    },
+
+    {
+        key:"amount",
+        part:"Part 3 of 3 · Where it stands",
+        title:"Last one — roughly how much was it?",
+        help:"A rough guess is plenty. This only helps us judge what's worth chasing.",
+        why:"It never changes the free assessment — it just helps prioritize next steps.",
+        skipValue:"I don't know",
+        options:[
+            "Under $500 worth",
+            "$500–$5,000 worth",
+            "Over $5,000 worth",
+            "1 BTC or more",
+            "I don't know"
+        ]
     }
 
 ];
@@ -1075,6 +1064,111 @@ function start() {
 
 }
 
+/* Instant payoff: after each answer, the next screen opens by
+   naming what that answer means — a possible lead, or honestly
+   "that closes one door, here's the next". Based ONLY on the
+   visitor's own answers; nothing here is a blockchain finding.
+   Classification language stays POSSIBLE LEAD / UNKNOWN. */
+let lastFeedback = "";
+
+function clueFeedback(key, value) {
+    const lead = t => "<b>Possible lead.</b> " + t;
+    const unknown = t => "<b>Still unknown — and that's okay.</b> " + t;
+    switch (key) {
+        case "device":
+            if (value === "Yes" || value === "I have an external drive or backup")
+                return lead("That device or backup may hold the original wallet. Keep it exactly as it is — don't wipe, update, or keep using it.");
+            if (value === "No") return unknown("Plenty of cases are solved from records instead. Let's check those next.");
+            return unknown("Worth a look in drawers and closets later. For now, let's check your records.");
+        case "records":
+            if (["Purchase confirmation emails","Bank or credit card statements",
+                 "Transaction IDs or wallet addresses","Several of these"].includes(value))
+                return lead("Old records can pin down the exchange, the date, and sometimes an address. That's real evidence to work from.");
+            if (value === "None that I know of") return unknown("Records often turn up once you know what to search for. Your email is the next place to look.");
+            return unknown("Most people find records they forgot they had. Email access is next.");
+        case "email":
+            if (value === "Yes") return lead("Your old inbox is a goldmine — purchase confirmations and recovery links usually live there.");
+            if (value === "No") return unknown("Email providers sometimes restore old accounts. Either way, the trail doesn't end here.");
+            return unknown("Worth testing later — an old inbox can change the whole picture.");
+        case "source":
+            if (value === "I bought it through an exchange") return lead("An exchange purchase leaves a paper trail — account records, emails, statements.");
+            if (value === "I'm not sure") return unknown("The year and any records usually reveal how it started.");
+            return "<b>Good — that narrows it down.</b> Now let's place it in time.";
+        case "year":
+            if (value === "I don't remember") return unknown("Records and statements carry dates, so the timeline can be rebuilt.");
+            return "<b>That helps.</b> " + esc(value) + " narrows which services and wallets were even around then.";
+        case "exchange":
+            if (value && value.toLowerCase() !== "not sure")
+                return lead("You named " + esc(value) + ". Whether it still operates — and its official recovery route — is a concrete thing to check.");
+            return unknown("Bank statements and old emails usually name the exchange even when memory doesn't.");
+        case "account":
+            if (value === "Yes") return lead("If that account still opens, check it carefully — balances and history may be right there.");
+            if (value === "I haven't tried") return lead("An untried account is an open door. The official sign-in and recovery route is worth testing.");
+            return unknown("Closed accounts still leave records — and sometimes a claims process.");
+        case "withdrawal":
+            if (value === "Yes" || value === "Possibly")
+                return lead("A withdrawal is a permanent public record. If we find the destination address, it can be checked today.");
+            return unknown("If it never moved, the original account is where the trail lives.");
+        default: return "";
+    }
+}
+
+/* Live clue counter: only the visitor's own answers, labelled as
+   possible leads — never presented as confirmed findings. */
+function currentClues() {
+    const clues = [];
+    if (["Yes","I have an external drive or backup"].includes(answers.device)) clues.push("Old device / backup");
+    if (["Purchase confirmation emails","Bank or credit card statements",
+         "Transaction IDs or wallet addresses","Several of these"].includes(answers.records)) clues.push("Old records");
+    if (answers.email === "Yes") clues.push("Email access");
+    if (answers.exchange && answers.exchange.toLowerCase() !== "not sure") clues.push("Named exchange");
+    if (["Yes","I haven't tried"].includes(answers.account)) clues.push("Account may open");
+    if (["Yes","Possibly"].includes(answers.withdrawal)) clues.push("Possible withdrawal trail");
+    return clues;
+}
+
+function renderClueBar() {
+    const bar = document.getElementById("clueBar");
+    if (!bar) return;
+    const clues = currentClues();
+    if (!clues.length) {
+        bar.innerHTML = `<div class="q-clues"><span class="q-clue-chip none">Your clues will appear here as we find them</span></div>`;
+        return;
+    }
+    bar.innerHTML = `<div class="q-clues">` +
+        clues.map(c => `<span class="q-clue-chip">✓ Possible lead: ${esc(c)}</span>`).join("") +
+        `</div>`;
+}
+
+/* Save/resume in this browser: answers + position survive a closed
+   tab even before the visitor saves with name/email. */
+function saveProgress() {
+    try { localStorage.setItem("lb_progress", JSON.stringify({ answers, current })); } catch (e) {}
+}
+function clearProgress() {
+    try { localStorage.removeItem("lb_progress"); } catch (e) {}
+}
+
+function goBack() {
+    countEvent("assessment_back", "lost_bitcoin");
+    let prev = current - 1;
+    while (prev > 0 && questions[prev].condition && !questions[prev].condition()) prev--;
+    current = Math.max(0, prev);
+    lastFeedback = "";
+    renderQuestion();
+}
+
+function skipQuestion() {
+    const q = questions[current];
+    countEvent("assessment_skip", String(current + 1));
+    answer(q.key, q.skipValue || "I'm not sure");
+}
+
+function seeResultsEarly() {
+    countEvent("assessment_early_results", "lost_bitcoin");
+    buildReport();
+}
+
 function renderQuestion() {
 
     while(current<questions.length &&
@@ -1090,10 +1184,7 @@ function renderQuestion() {
     if(current>=questions.length) {
 
         // All questions answered: show the results FIRST (2026-12-01).
-        // Asking for name/email before showing anything was where
-        // starters stopped. The results view carries the save prompt,
-        // and buying still requires a saved record (enforced by
-        // /api/checkout server-side).
+        clearProgress();
         buildReport();
 
         return;
@@ -1102,35 +1193,33 @@ function renderQuestion() {
 
     const q=questions[current];
 
-    // Anonymous per-step counter: which question is being shown, so
-    // /api/stats shows exactly where starters drop off.
+    // Anonymous per-step counter (unchanged event name; step order
+    // changed 2026-12-26 — step 1 is now the device question).
     countEvent("assessment_step", String(current + 1));
 
     document.getElementById("bar").style.width =
 
-        (current/questions.length*100)+"%";
+        ((current+1)/questions.length*100)+"%";
 
-    let html=`<div class="q-step">Question ${current + 1} of ${questions.length}</div><h2>${q.title}</h2>`;
+    renderClueBar();
+    saveProgress();
 
-    if(q.help) {
+    const left = questions.length - current;
+    let html = "";
+    if (lastFeedback) html += `<div class="q-feedback">${lastFeedback}</div>`;
+    html += `<div class="q-step">${q.part || ""} · Question ${current + 1} of ${questions.length}${left > 1 ? ` · about ${left} to go` : " · almost done"}</div><h2>${q.title}</h2>`;
 
-        html+=`<p class="q-help">${q.help}</p>`;
-
-    }
+    if(q.help) html+=`<p class="q-help">${q.help}</p>`;
+    if(q.why) html+=`<p class="q-why"><b>Why we ask:</b> ${q.why}</p>`;
 
     if(q.options) {
 
         q.options.forEach(option=>{
 
-            // Options may be plain strings, or {label, value} where the
-            // label is plainer wording for the same stored value. The
-            // stored values must stay identical — server-side lead
-            // detection and the results page match on them.
             const label = (typeof option === "object") ? option.label : option;
-
             const value = (typeof option === "object") ? option.value : option;
-
-            html+=`<button class="option" data-key="${q.key}" data-value="${encodeURIComponent(value)}">${label}</button>`;
+            const chosen = answers[q.key] === value ? ' style="border-color:#f0b90b;background:#111f3c"' : "";
+            html+=`<button class="option" data-key="${q.key}" data-value="${encodeURIComponent(value)}"${chosen}>${label}</button>`;
 
         });
 
@@ -1140,6 +1229,18 @@ function renderQuestion() {
 
         <button class="button" onclick="submitText('${q.key}')">CONTINUE →</button>`;
 
+    }
+
+    html += `<div class="q-nav">`;
+    if (current > 0) html += `<button class="button secondary" onclick="goBack()">← BACK</button>`;
+    html += `<button class="q-skip" onclick="skipQuestion()">I don't know — skip this one</button>`;
+    html += `</div>`;
+
+    // Early exit: once the clue questions are done, impatient
+    // visitors can see free results without finishing. The report
+    // already handles partial answers honestly.
+    if (current >= 3) {
+        html += `<div class="q-early">In a hurry? <a href="#" onclick="seeResultsEarly();return false;">See my free results so far →</a> You can come back and answer more anytime.</div>`;
     }
 
     document.getElementById("questionArea").innerHTML=html;
@@ -1216,6 +1317,8 @@ async function answer(key,value) {
 
     answers[key]=value;
 
+    lastFeedback = clueFeedback(key, value);
+
     current++;
 
     renderQuestion();
@@ -1226,13 +1329,7 @@ async function submitText(key) {
 
     const value=document.getElementById("textAnswer").value.trim();
 
-    if(!value) {
-
-        alert("Please enter an answer, or type 'I don't know'.");
-
-        return;
-
-    }
+    if(!value) { skipQuestion(); return; }
 
     // Save to the server like answer() does — without this, typed
     // answers (exchange name, amount) never reached the record, so
@@ -1240,6 +1337,8 @@ async function submitText(key) {
     try { await saveAnswerToServer(key, value); } catch(e) { return; }
 
     answers[key]=value;
+
+    lastFeedback = clueFeedback(key, value);
 
     current++;
 
@@ -1357,7 +1456,22 @@ async function startFlow(kind) {
         }
     }
     if (kind === "bitcoin_address") { show("address"); }
-    else { current = 0; show("questions"); renderQuestion(); }
+    else {
+        // Resume where this browser left off, if progress exists.
+        let resumed = false;
+        try {
+            const prog = JSON.parse(localStorage.getItem("lb_progress") || "null");
+            if (prog && prog.answers && Object.keys(prog.answers).length) {
+                Object.keys(answers).forEach(k => delete answers[k]);
+                Object.assign(answers, prog.answers);
+                current = Math.min(prog.current || 0, questions.length - 1);
+                lastFeedback = "<b>Welcome back.</b> We saved your place — pick up right where you left off.";
+                resumed = true;
+            }
+        } catch (e) {}
+        if (!resumed) { current = 0; lastFeedback = ""; }
+        show("questions"); renderQuestion();
+    }
 }
 
 /* ---- Save step: name + email + consent, at the END of the flow ---- */
@@ -1848,7 +1962,6 @@ function buildReport() {
 
         <p><b>Estimated amount:</b> ${esc(answers.amount||"Unknown")}</p>
 
-        <p><b>Acquisition:</b> ${esc(answers.purchase||"Unknown")}</p>
 
     </div>
 
