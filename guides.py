@@ -1779,6 +1779,38 @@ GUIDES = [
              "No one can promise that. If the exchange still operates, account recovery runs through its own process, starting with the email you had then, on the official site only. If it shut down, the path is records and any claims process. An investigation classifies what the evidence proves — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — before you spend anything beyond the free assessment."),
         ],
     },
+    {
+        "slug": "mined-bitcoin-old-computer",
+        "title": "Mined Bitcoin on an Old Computer? Where Those Coins Live",
+        "description": "You mined Bitcoin years ago on a home computer. Those coins were paid into a wallet on that same machine — so the computer or its drive may be the wallet. Here is what to look for without risking the file.",
+        "dek": "If you mined Bitcoin at home when it was worth almost nothing, there was usually no exchange account and no company holding your coins. The reward was paid to a wallet on that same computer — which means the machine in the closet may matter far more than it looks.",
+        "body": """
+<h2>Early mining paid the machine, not an account</h2>
+<p>In the early years, most people mined with the original Bitcoin software — today called Bitcoin Core — on an ordinary home computer. Mining rewards were paid to an address controlled by the wallet inside that software. There was no sign-up, no account number, and nobody to email for a password reset. The keys lived in a file on that computer, most often called <b>wallet.dat</b>. The coins sit on the public blockchain, but moving them depends on whether that file, or a backup, survived.</p>
+<h2>The computer — or its drive — is the wallet</h2>
+<p>Treat the machine as evidence, not junk. <b>Do not wipe it, recycle it, or let anyone “clean it up” or reinstall the operating system</b> — any of those can erase the one file that matters. The same goes for a loose hard drive from that era: it may be the only place the wallet still exists. And a computer that will not turn on is not the end: a dead power supply does not mean the drive inside is dead.</p>
+<h2>What to look for, without risking the file</h2>
+<ul>
+<li><b>Look, don't tinker.</b> Note what you have — computer, loose drives, USB sticks, backup discs — and roughly when you mined. Photograph labels.</li>
+<li><b>Don't run “recovery tools” or forum scripts</b> against the original drive. Work happens on copies, never the only original.</li>
+<li><b>Search your records too.</b> Old emails, forum posts, and screenshots sometimes preserve a mining address or pool account name. An address alone can be checked on the public blockchain.</li>
+<li><b>Write password memories on paper.</b> Fragments you remember are real leads — on paper, not typed repeatedly into the original wallet, and never shared.</li>
+</ul>
+<h2>What the evidence can and cannot prove</h2>
+<p>An honest investigation classifies each finding: <b>CONFIRMED</b> (a record shows it directly), <b>STRONG POSSIBILITY</b>, <b>POSSIBLE LEAD</b>, or <b>UNKNOWN</b>. Remembering that you mined in 2011 is a POSSIBLE LEAD. Finding the wallet file on the surviving drive is much stronger. An address from your records showing an untouched balance is CONFIRMED as a balance — but a balance alone never proves ownership or that the coins can be moved. If an address turns up, a Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents its history in plain English.</p>
+<h2>How we can help, and what it costs</h2>
+<p>Start with the <a href="https://lostbitcoin.org/">free assessment</a> and bring what you remember: when you mined, what machine you used, and whether the computer or drive still exists. If that shows a credible lead, the Investigation Report is $9.99 — offered only when a credible lead exists — and AI Guided Next Steps is $6.99. If there is no credible lead, no paid report is offered at all. We never ask for seed phrases, private keys, or wallet passwords. Lost Bitcoin sells investigation, evidence, and guidance — recovery is never guaranteed.</p>
+<div class="warn"><p><b>Beware anyone who offers to “extract” your mined coins for a fee.</b> The moment you post about an old mining computer, “recovery experts” appear asking for the wallet file, your password, or remote access to your screen. Handing over any of those hands over everything. A legitimate investigation starts with records and evidence — never with your keys.</p></div>
+""",
+        "faq": [
+            ("Where exactly would my mined Bitcoin be?",
+             "The coins sit on the public blockchain, paid to an address controlled by the wallet on your mining computer — usually Bitcoin Core's wallet.dat file. There was no exchange account. If that file or a backup of it survived, it may hold the keys; if it is gone, the balance can still be visible on the blockchain but nobody can move it."),
+            ("The old computer won't turn on. Is it hopeless?",
+             "Not necessarily. A computer that will not start can still contain a readable hard drive, and the drive is what matters. Do not wipe, recycle, or experiment on it. Note what you have, keep it somewhere safe and dry, and get the evidence assessed before anyone tries to read the drive."),
+            ("I found the wallet file but forgot the password. Now what?",
+             "Do not keep guessing into the original file, and do not send the file or your password guesses to anyone. Make copies, write down every fragment you remember, and have the situation assessed first. An investigation classifies what the evidence proves — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — and recovery is never guaranteed."),
+        ],
+    },
 ]
 
 
