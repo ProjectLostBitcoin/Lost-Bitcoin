@@ -640,6 +640,28 @@ input:focus {
 .q-trust-row span::before { content:"✓ "; color:#f0b90b; font-weight:800; }
 @media(max-width:600px){ .option{font-size:16px;padding:16px 14px} h2{font-size:24px;line-height:1.3} }
 
+
+/* ---- Conversion Option A 2026-12-28 ---- */
+header{position:sticky;top:0;z-index:40;padding:13px 7%}
+.header-cta{margin-top:0;padding:11px 18px;font-size:15px;white-space:nowrap}
+main{max-width:980px;margin:34px auto 90px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:30px;align-items:center}
+.hero-dek{font-size:19px;color:#c7d2e4;line-height:1.6}
+.hero-cta{font-size:19px;padding:18px 30px;min-height:58px}
+.clue-card{background:#12233f;border:1px solid #f0b90b;border-radius:14px;padding:22px}
+.clue-card h3{margin-top:0}.clue-chip{display:inline-block;background:#16294d;border:1px solid #2b4470;border-radius:999px;padding:7px 12px;margin:4px 4px 4px 0;color:#dbe6f7;font-size:14px}
+.price-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.price-cell{background:#0a1526;border:1px solid #1c2c4e;border-radius:12px;padding:14px;text-align:center}
+.price-cell b{color:#fff;display:block}.price-cell strong{color:#f0b90b;font-size:22px;display:block;margin:4px 0}.price-cell small{color:#9aa7bd;line-height:1.4;display:block}
+.price-note{font-size:13px;text-align:center}
+.situations{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.sit{display:block;width:100%;text-align:left;background:#0a1526;border:1px solid #1c2c4e;border-radius:12px;padding:16px;color:#fff;cursor:pointer;font:inherit;font-weight:700;min-height:96px}
+.sit span{display:block;color:#9aa7bd;font-weight:400;font-size:14px;margin-top:6px;line-height:1.5}.sit:hover{border-color:#f0b90b}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(8,17,32,.97);border-top:1px solid #f0b90b;padding:10px 14px;display:flex;justify-content:center;gap:14px;align-items:center}
+.sticky-cta p{margin:0}.sticky-cta .button{margin-top:0;padding:13px 22px}
+.resume-small{margin-top:28px;border-top:1px solid #1c2c4e;padding-top:16px}
+@media(max-width:700px){.hero-grid,.price-strip,.situations{grid-template-columns:1fr}.header-label{display:none}.hero-cta{width:100%}.sticky-cta p{display:none}.sticky-cta .button{width:100%;text-align:center}main{margin-top:18px}}
+
 .hidden { display: none; }
 
 footer {
@@ -685,6 +707,7 @@ footer {
     <div class="logo"><img class="logo-img" src="/logo.png" alt="Lost Bitcoin logo">LOST <span>BITCOIN</span></div>
 
     <div class="header-label">Your personal Bitcoin investigation</div>
+    <button class="button header-cta" onclick="startFlow('lost_bitcoin','sticky')">Free check →</button>
 
 </header>
 
@@ -693,27 +716,32 @@ footer {
 <!-- HOMEPAGE -->
 
 <section class="card" id="home">
-
-    <div class="eyebrow">Project Lost Bitcoin</div>
-
-    <h1 id="heroTitle">Think you might have <span class="gold">Bitcoin</span> you've forgotten about?</h1>
-
-    <p id="heroSub">Maybe you bought Bitcoin years ago. Maybe you lost access to an old wallet or exchange account.</p>
-
-    <p>You don't need to remember everything. Tell us what you can, and we'll help you investigate the rest. The check is free, takes about two minutes, and you see your results before we ask for anything.</p>
-
-    <button class="button" style="font-size:19px;padding:18px 30px" onclick="startFlow('lost_bitcoin')">START THE FREE CHECK →</button>
-
-    <div class="q-trust-row" style="justify-content:center">
-        <span>9 quick questions</span><span>See your clues as you go</span><span>No email needed to see results</span><span>Never ask for seed phrases</span>
-    </div>
-
-    <br>
-
-    <button class="button secondary" onclick="startFlow('bitcoin_address')">I HAVE A BITCOIN ADDRESS →</button>
-
-    <p style="font-size:14px;margin-top:18px">Not sure you ever had Bitcoin at all? <a href="/guides/did-i-ever-have-bitcoin">Find out for sure →</a></p>
-
+<div class="hero-grid"><div>
+    <div class="eyebrow">Free Bitcoin investigation check</div>
+    <h1 id="heroTitle">Find out if your lost <span class="gold">Bitcoin</span> left a trail.</h1>
+    <p class="hero-dek" id="heroSub">Answer 9 plain questions. See your clues classified as you go — possible lead, strong possibility, or honestly unknown.</p>
+    <button class="button hero-cta" onclick="startFlow('lost_bitcoin')">Check my clues — free →</button>
+    <div class="q-trust-row"><span>About 2 minutes</span><span>No email to see results</span><span>Never ask for seed phrases</span><span>Recovery never guaranteed</span></div>
+    <p style="font-size:14px">Have a Bitcoin address instead? <a href="#" onclick="startFlow('bitcoin_address');return false;">Check an address — Wallet Report $4.99 →</a></p>
+</div><div class="clue-card"><h3>What you'll see</h3>
+<span class="clue-chip">✓ Possible lead: old laptop</span><span class="clue-chip">✓ Possible lead: purchase email</span><span class="clue-chip">? Unknown: exchange account</span>
+<p><b style="color:#fff">First step:</b> preserve the device — don't wipe it.</p>
+<p style="font-size:13px">Sample — fictional example. Your clues come only from your answers.</p></div></div>
+<div class="price-strip" aria-label="Prices">
+<div class="price-cell"><b>Free check</b><strong>$0</strong><small>9 questions, clues + first step</small></div>
+<div class="price-cell"><b>Investigation Report</b><strong>$9.99</strong><small>Only if a credible lead is found</small></div>
+<div class="price-cell"><b>AI Guided Next Steps</b><strong>$6.99</strong><small>Walkthrough of your next steps</small></div>
+<div class="price-cell"><b>Wallet Report</b><strong>$4.99</strong><small>First address · +$1.99 each extra</small></div>
+</div>
+<p class="price-note">Watch-only monitor $50 CAD/year · Prices public before signup · Payment by Stripe · <a href="/guides/when-we-refuse-your-money">When we refuse your money</a></p>
+<div class="report-section"><h3>Which one sounds like you?</h3><div class="situations">
+<button class="sit" onclick="startFlow('lost_bitcoin','situation')">Old laptop or phone<span>It may hold the wallet. Don't wipe it — start here.</span></button>
+<button class="sit" onclick="startFlow('lost_bitcoin','situation')">Exchange shut down<span>QuadrigaCX, Mt. Gox, others — the paper trail matters.</span></button>
+<button class="sit" onclick="startFlow('lost_bitcoin','situation')">Family member died<span>Document the trail for the estate file.</span></button>
+<button class="sit" onclick="startFlow('bitcoin_address','situation')">I have an address<span>See what the public blockchain shows — $4.99 report.</span></button>
+<button class="sit" onclick="startFlow('lost_bitcoin','situation')">Not sure I ever had any<span>Purchase emails and bank records can tell us.</span></button>
+<button class="sit" onclick="startFlow('lost_bitcoin','situation')">Someone promised recovery<span>That's red flag #1. Check safely first.</span></button>
+</div></div>
     <div class="report-section" style="margin-top:22px;text-align:left">
         <h3>What the free check gives you</h3>
         <span class="sample-tag">SAMPLE — FICTIONAL EXAMPLE</span>
@@ -726,35 +754,9 @@ footer {
         <p>Your check works the same way: a few plain questions, then your clues organized — what looks like a real lead, what's still unknown, and what to do first. We never promise recovery, and we only offer a paid report when a credible lead is found.</p>
     </div>
 
-    <div id="resumeBox" style="margin-top:30px">
-        <p style="font-size:14px">Already started? Resume with your email — your answers are saved.</p>
-        <input id="resumeEmail" type="email" placeholder="Your email address">
-        <button class="button secondary" onclick="resumeFlow()">RESUME MY INVESTIGATION</button>
-        <p id="resumeMsg" style="font-size:13px"></p>
-    </div>
-
-    <p style="font-size:13px;margin-top:25px">
-
-        Simple questions. Personalized guidance. No technical knowledge required.
-
-    </p>
-
     <div class="notice" style="margin-top:26px">
 
         <b>Trust first:</b> we will never ask for your seed phrase, private key, or wallet password — anyone who does is trying to steal your Bitcoin. The assessment is free, our prices are on this page, and payments are handled securely by Stripe. And here is <a href="/guides/when-we-refuse-your-money">exactly when we will refuse your money</a>.
-
-    </div>
-
-    <div class="report-section" style="margin-top:10px">
-
-        <h3>Common situations we investigate</h3>
-
-        <p>• <a href="/guides/quadrigacx-lost-bitcoin">You bought Bitcoin on an exchange that later shut down — QuadrigaCX, Mt. Gox and others</a><br>
-        • <a href="/guides/old-laptop-lost-bitcoin">An old laptop, phone or backup drive may hold your wallet</a><br>
-        • <a href="/guides/did-i-ever-have-bitcoin">Purchase confirmation emails or bank statements survive from when you bought</a><br>
-        • <a href="/guides/bitcoin-address-balance-access">You have a Bitcoin address and want to know what the blockchain shows</a><br>
-        • <a href="/guides/spouse-parent-passed-away-bitcoin">A spouse or parent who owned Bitcoin has died, and the family or executor needs the trail documented</a><br>
-        • You're a senior who bought years ago and wants plain-English help</p>
 
     </div>
 
@@ -784,6 +786,12 @@ footer {
 
     </div>
 
+    <div id="resumeBox" class="resume-small">
+        <p style="font-size:14px">Already started? Resume with your email — your answers are saved.</p>
+        <input id="resumeEmail" type="email" placeholder="Your email address">
+        <button class="button secondary" onclick="resumeFlow()">RESUME MY INVESTIGATION</button>
+        <p id="resumeMsg" style="font-size:13px"></p>
+    </div>
 </section>
 
 <!-- QUESTIONNAIRE -->
@@ -885,6 +893,7 @@ footer {
 
 </main>
 
+<div class="sticky-cta" id="stickyCta"><p><b style="color:#fff">Lost Bitcoin?</b> Free 2-minute clue check.</p><button class="button" onclick="startFlow('lost_bitcoin','sticky')">Check my clues — free →</button></div>
 <footer>
 
     PROJECT LOST BITCOIN · Investigate with confidence.<br><br>
@@ -1049,6 +1058,7 @@ function show(id) {
     });
 
     document.getElementById(id).classList.remove("hidden");
+    const sc=document.getElementById("stickyCta"); if(sc) sc.style.display=(id==="home")?"flex":"none";
 
     window.scrollTo(0,0);
 
@@ -1433,14 +1443,20 @@ function countEvent(event, kind) {
     } catch (e) { /* headline stays default — never block the page */ }
 })();
 
-async function startFlow(kind) {
+document.addEventListener("DOMContentLoaded", function(){
+    try { const p=new URLSearchParams(window.location.search);
+      if (p.get("guide_bridge")==="1") startFlow("lost_bitcoin","guide_bridge");
+    } catch(e) {}
+});
+async function startFlow(kind, source) {
     pendingStart = kind;
     // Anonymous click counter only: tells us whether visitors reach for
     // the hero button at all. Fire-and-forget; a failed count must
     // never block the flow.
-    try { fetch("/api/event", { method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ event: "hero_click", kind }) }).catch(() => {}); } catch (e) {}
+    countEvent("hero_click", kind);
+    if (source === "sticky") countEvent("sticky_click", kind);
+    if (source === "situation") countEvent("situation_click", kind);
+    if (source === "guide_bridge") countEvent("guide_bridge_click", kind);
     // Questions first (founder decision, 2026-11-22): no form up front.
     // Begin an anonymous investigation and go straight in; name, email
     // and consent are collected at the save step near the end. A

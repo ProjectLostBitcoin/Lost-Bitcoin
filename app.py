@@ -796,13 +796,18 @@ class Handler(BaseHTTPRequestHandler):
         - assessment_skip (kind: "1".."9") — which questions get skipped?
         - assessment_back / assessment_early_results (kind:
           lost_bitcoin) — back-button and see-results-early use.
+        - sticky_click / situation_click / guide_bridge_click (kind:
+          lost_bitcoin / bitcoin_address) — which Option A entry
+          point started the flow? (2026-12-28)
         - results_viewed (kind: lost_bitcoin / bitcoin_address) — did a
           starter reach their free results?
         Anything else is refused and records nothing."""
         event = str(data.get("event", ""))
         kind = str(data.get("kind", ""))
         if event in ("hero_click", "results_viewed",
-                     "assessment_back", "assessment_early_results"):
+                     "assessment_back", "assessment_early_results",
+                     "sticky_click", "situation_click",
+                     "guide_bridge_click"):
             if kind not in ("lost_bitcoin", "bitcoin_address"):
                 return self._send_json(400, {"error": "Unknown event."})
         elif event in ("assessment_step", "assessment_skip"):

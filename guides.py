@@ -20,7 +20,7 @@ h1{font-size:32px;color:#ffffff;line-height:1.25}p,li{line-height:1.7;color:#9aa
 .dek{font-size:18px;color:#c7d2e4}.warn{background:rgba(240,185,11,.10);border:1px solid #f0b90b;border-radius:10px;padding:16px 18px;margin:22px 0}.warn p{margin:6px 0;color:#e8dfc0}
 .cta{background:#12233f;border:1px solid #f0b90b;border-radius:12px;padding:20px 22px;margin:30px 0}.cta p{color:#c7d2e4;margin:6px 0}
 .guide-link{display:block;background:#0d1830;border:1px solid #1c2c4e;border-radius:14px;padding:22px 24px;margin:16px 0;text-decoration:none}.guide-link b{color:#ffffff;font-size:19px}.guide-link span{display:block;color:#9aa7bd;margin-top:6px;line-height:1.6}
-.crumb{font-size:14px}"""
+.crumb{font-size:14px}.bridge{background:#12233f;border:1px solid #f0b90b;border-radius:14px;padding:22px;margin:26px 0}.bridge h3{color:#fff;margin-top:0}.gbutton{display:inline-block;background:#f0b90b;color:#181a20;padding:16px 26px;border-radius:10px;font-size:17px;font-weight:800;text-decoration:none;min-height:52px}.gtrust{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#9aa7bd;margin-top:12px}.gtrust span:before{content:"✓ ";color:#f0b90b;font-weight:800}.guide-sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(8,17,32,.97);border-top:1px solid #f0b90b;padding:10px 14px;display:flex;justify-content:center;gap:14px;align-items:center}.guide-sticky p{margin:0;color:#eaecef}.guide-sticky .gbutton{padding:12px 20px;font-size:15px}main{padding-bottom:90px}@media(max-width:700px){.card{padding:26px 20px}.gbutton{width:100%;text-align:center;box-sizing:border-box}.guide-sticky p{display:none}}"""
 
 
 def _page(title, description, path, body, extra_head=""):
@@ -70,7 +70,29 @@ what is confirmed, what is a possible lead, and what is honestly
 unknown. A full Investigation Report is $9.99 and is only offered
 when a credible lead exists. <b>We never ask for seed phrases,
 private keys, or wallet passwords.</b> Recovery is never guaranteed.</p>
-<p><a href="/">Start the free assessment →</a></p></div>"""
+<p><a class="gbutton" href="/?guide_bridge=1&utm_source=guide&utm_medium=bridge">Check my clues — free →</a></p><p>Investigation Report $9.99 only if a credible lead is found · AI Guided Next Steps $6.99 · Wallet Report $4.99 first address (+$1.99 each extra) · Watch-only monitor $50 CAD/year.</p></div>"""
+
+def _bridge(slug, heading="Is this your situation?"):
+    href = (f"/?guide_bridge=1&utm_source=guide&utm_medium=bridge"
+            f"&utm_campaign={slug}")
+    return f"""<div class="bridge"><h3>{heading}</h3>
+<p>Run the free check: 9 plain questions, see your clues classified
+as possible lead, strong possibility, or honestly unknown, and get
+your safest first step.</p>
+<p><a class="gbutton" href="{href}">Check my clues — free →</a></p>
+<div class="gtrust"><span>About 2 minutes</span><span>No email to see results</span><span>Never ask for seed phrases</span><span>Recovery never guaranteed</span></div>
+<p style="font-size:13px">Investigation Report $9.99 only if a credible lead is found · Wallet Report $4.99/address</p></div>"""
+
+
+def _with_mid_bridge(body, slug):
+    parts = body.split("<h2>")
+    if len(parts) >= 3:
+        return "<h2>".join(parts[:2]) + _bridge(slug, "Before you go further — check your clues") + "<h2>" + "<h2>".join(parts[2:])
+    paras = body.split("</p>")
+    if len(paras) >= 4:
+        mid = len(paras) // 2
+        return "</p>".join(paras[:mid]) + "</p>" + _bridge(slug, "Before you go further — check your clues") + "</p>".join(paras[mid:])
+    return body + _bridge(slug, "Before you go further — check your clues")
 
 
 GUIDES = [
@@ -1839,10 +1861,15 @@ def render_post(slug):
             rel = ('<h2>Keep reading</h2><ul>' + "".join(
                 f'<li><a href="/guides/{r["slug"]}">{html.escape(r["title"])}</a></li>'
                 for r in related) + '</ul>')
+            sticky = ('<div class="guide-sticky"><p><b>Lost Bitcoin?</b> '
+                      'Free 2-minute clue check.</p>'
+                      f'<a class="gbutton" href="/?guide_bridge=1&utm_source=guide&utm_medium=sticky&utm_campaign={slug}">Check my clues — free →</a></div>')
             body = (f"<h1>{html.escape(g['title'])}</h1>\n"
                     f'<p class="dek">{html.escape(g["dek"])}</p>\n'
-                    + g["body"] + _faq_html(g["faq"]) + rel + _CTA
-                    + '<p><a href="/guides">← All guides</a></p>')
+                    + _bridge(slug)
+                    + _with_mid_bridge(g["body"], slug)
+                    + _faq_html(g["faq"]) + rel + _CTA
+                    + '<p><a href="/guides">← All guides</a></p>' + sticky)
             return _page(g["title"], g["description"],
                          f"/guides/{slug}", body,
                          extra_head=_faq_ld(g["faq"]))
