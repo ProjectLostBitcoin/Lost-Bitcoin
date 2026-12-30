@@ -1833,6 +1833,38 @@ GUIDES = [
              "Do not keep guessing into the original file, and do not send the file or your password guesses to anyone. Make copies, write down every fragment you remember, and have the situation assessed first. An investigation classifies what the evidence proves — CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN — and recovery is never guaranteed."),
         ],
     },
+    {
+        "slug": "someone-sent-me-bitcoin-email",
+        "title": "Someone Sent You Bitcoin Years Ago? That Email Is a Lead",
+        "description": "A years-old 'you received Bitcoin' email or message often names the service, the address, or the transaction. Here is how to find that email first, and what the trail can and cannot show.",
+        "dek": "Years ago, someone sent you Bitcoin — a friend repaying a debt, a relative, a customer — and a notification landed in your inbox. You may never have done anything with it. That old email could be the strongest lead you have, because it often names exactly where the Bitcoin went.",
+        "body": """
+<h2>Find the email before you do anything else</h2>
+<p>Start with the inbox you used back then, if you can still open it. Search for words like <b>Bitcoin</b>, <b>BTC</b>, <b>received</b>, <b>deposit</b>, and the name of anyone who might have sent it. Check old folders, archived mail, and any second email account from that era. A text or screenshot works too. When you find it, <b>do not delete it, and do not click old links in it</b>. Screenshot it, forward a copy to yourself, and write down the date, the sender, and the service named in it.</p>
+<h2>What that email can tell us</h2>
+<p>A “you received Bitcoin” notification usually contains at least one of three things, and each one opens a different door:</p>
+<ul>
+<li><b>The service name.</b> If the email came from an exchange or wallet company, it tells us where an account in your name may exist. That gives you a specific place to check — on the official site, typed in yourself.</li>
+<li><b>A Bitcoin address.</b> An address is public information, safe to share and safe to look up. It identifies where the coins landed, and the blockchain shows whether they are still there or moved on.</li>
+<li><b>A transaction ID.</b> This is the receipt number for that one transfer. It leads to the same public record: the date, the amount, and the addresses involved.</li>
+</ul>
+<h2>What the trail can and cannot show</h2>
+<p>The blockchain keeps the rest of the story: whether the coins still sit at that address, when they moved, and where they went next. What it cannot show is who controlled the address, or whether that person was you. An honest investigation classifies each finding: <b>CONFIRMED</b> (a record shows it directly), <b>STRONG POSSIBILITY</b>, <b>POSSIBLE LEAD</b>, or <b>UNKNOWN</b>. The email confirming a deposit to a named service is CONFIRMED evidence of that deposit. What controlled the receiving address is the investigation that follows. A balance alone never proves ownership, and it never proves the coins can be moved.</p>
+<h2>If the email is gone</h2>
+<p>No email does not mean no trail. The person who sent the Bitcoin may still have their own record — a transaction ID or the address they sent to. Bank and card statements from that period can show a related purchase. And if you remember roughly when it happened and who sent it, that memory itself is a POSSIBLE LEAD worth writing down before it fades further.</p>
+<h2>How we can help, and what it costs</h2>
+<p>Start with the <a href="https://lostbitcoin.org/">free assessment</a> and bring what the email shows: the service, the date, and any address or transaction ID — never any password. If an address turns up, a Wallet Report ($4.99 for the first address, $1.99 for each additional address) documents its history in plain English. If the assessment shows a credible lead, the Investigation Report is $9.99 — offered only when a credible lead exists — and AI Guided Next Steps is $6.99. We never ask for seed phrases, private keys, or wallet passwords. Lost Bitcoin sells investigation, evidence, and guidance — recovery is never guaranteed.</p>
+<div class="warn"><p><b>Beware “you received Bitcoin” messages that arrive today.</b> A fresh message claiming Bitcoin is waiting for you, with a link to claim it, is a classic scam — especially if it asks for a fee or a seed phrase. The email in this guide is the opposite: an old record from when the transfer actually happened. When in doubt, do not click; check the service by typing its address yourself.</p></div>
+""",
+        "faq": [
+            ("The email names a service I don't remember joining. Is that normal?",
+             "Yes. Someone sending you Bitcoin years ago may have used a service that created an account for you, or you may have signed up to receive it and forgotten. The email naming the service is CONFIRMED evidence of where to look first — check that service on its official site, typed in yourself, never through a link in an old message."),
+            ("Can I share the address or transaction ID from the email?",
+             "Yes — addresses and transaction IDs are public blockchain information, and sharing them cannot move your coins. What you must never share is a seed phrase, a private key, or a wallet password. A Wallet Report ($4.99 for the first address, $1.99 for each additional address) can document what that address shows."),
+            ("The coins moved years ago. Does that mean they're gone?",
+             "Not necessarily — it means the trail continues. Coins often moved because you transferred them to another wallet or service of your own. The blockchain shows where they went next, and an investigation classifies what that proves: CONFIRMED, STRONG POSSIBILITY, POSSIBLE LEAD, or UNKNOWN. Recovery is never guaranteed, but a moved balance is a lead, not a dead end."),
+        ],
+    },
 ]
 
 
